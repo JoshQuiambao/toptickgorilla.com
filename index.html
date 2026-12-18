@@ -2281,8 +2281,8 @@ draw();
   setInterval(loadFearGreed, 300000);
 
   // ---------- Key levels (live) ----------
-  // A GitHub Action recomputes these from futures data every 15 min and commits levels.json
-  // to the "data" branch when a level changes. The page re-reads it every 5 min while open.
+  // key_levels_publisher.py (in the trading bot) computes these from Rithmic futures data and
+  // uploads levels.json to the "data" branch when a level changes. The page re-reads it every 5 min.
   const KL_URL = 'https://raw.githubusercontent.com/JoshQuiambao/toptickgorilla.com/data/levels.json';
 
   function renderLevels(d) {
@@ -2298,7 +2298,10 @@ draw();
       const day = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       const anyPrev = Object.values(d.instruments || {})[0];
       const upd = d.updated ? new Date(d.updated).toLocaleString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : '--';
-      st.textContent = 'Session ' + day(d.session) + (anyPrev ? ' · prev day ' + day(anyPrev.prev_session) : '') + ' · last change ' + upd + ' · front-month futures';
+      const ageH = d.updated ? (Date.now() - new Date(d.updated)) / 36e5 : Infinity;
+      const stale = ageH > 30 ? ' · not refreshed in ' + Math.round(ageH) + 'h' : '';
+      st.textContent = 'Session ' + day(d.session) + (anyPrev ? ' · prev day ' + day(anyPrev.prev_session) : '') + ' · last change ' + upd + ' · Rithmic' + stale;
+      st.style.color = stale ? 'var(--gold)' : '';
     }
   }
 
@@ -2309,7 +2312,7 @@ draw();
       renderLevels(await res.json());
     } catch (err) {
       const st = document.getElementById('klStatus');
-      if (st && st.textContent.startsWith('Loading')) st.textContent = 'Levels feed unavailable right now · try again shortly';
+      if (st && st.textContent.startsWith('Loading')) st.textContent = 'Waiting for levels from the trading bot';
     }
   }
   loadLevels();
