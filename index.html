@@ -13,7 +13,7 @@
   
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Futures Trading Hub</title>
+<title>TopTickGorilla — Futures Trading Hub</title>
 <meta name="description" content="Free Futures Price Action Tools and Resources">
 <meta name="keywords" content="josh, joshua, josh m quiambao, josh macaraeg quiambao, josh quiambao, joshua quiambao, joshua m quiambao, joshua nacaraeg quiambao, jet quiambao, jet, wet, j. quiamvao,futures trading, prop firm, TopStep, Lucid Trading, ES trading, NQ trading, Gold futures, ICT setups, Silver Bullet, trading dashboard, key levels, funded trader">
 <meta name="author" content="Joshua Macaraeg Quiambao,Joshua Quiambao, Joshua M Quiambao, Josh Quiambao, Josh m Quiambao, Josh macaraeg quiambao">
@@ -32,7 +32,6 @@
 <meta name="twitter:description" content="Free live futures dashboard with key levels, earnings, economic calendar and trading resources.">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/favicon.ico">
-<title>No Dents</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -51,7 +50,7 @@
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
- html, body { max-width: 100%; overflow-x: hidden; touch-action: pan-y; }
+ html, body { max-width: 100%; overflow-x: hidden; }
 
   body {
     background: var(--bg);
@@ -59,7 +58,6 @@
     font-family: 'DM Sans', sans-serif;
     font-weight: 300;
     overflow-x: hidden;
-    cursor: none;
   }
 
   .cursor {
@@ -310,7 +308,7 @@
   .btn-primary {
     padding: 14px 32px;
     background: var(--gold);
-    color: var(--white);
+    color: var(--bg);
     font-family: 'Space Mono', monospace;
     font-size: 12px;
     font-weight: 700;
@@ -318,7 +316,7 @@
     text-transform: uppercase;
     text-decoration: none;
     border: none;
-    cursor: none;
+    
     transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
@@ -347,7 +345,7 @@
     text-transform: uppercase;
     text-decoration: none;
     border: 1px solid var(--border);
-    cursor: none;
+    
     transition: all 0.2s ease;
   }
 
@@ -736,7 +734,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;
-    cursor: none;
+    
     transition: all 0.3s ease;
     white-space: nowrap;
   }
@@ -766,7 +764,7 @@
     font-size: 12px;
     letter-spacing: 0.05em;
     transition: all 0.3s ease;
-    cursor: none;
+    
   }
 
   .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.04); }
@@ -781,7 +779,7 @@
     transition: color 0.2s;
     display: block;
     margin-bottom: 12px;
-    cursor: none;
+    
   }
 
   .contact-email:hover { color: var(--gold); }
@@ -853,7 +851,7 @@
   }
 
   .reveal.visible { opacity: 1; transform: translateY(0); }
-  .open-dashboard-btn { display:flex; align-items:center; gap:10px; padding:10px 20px; background:transparent; border:1px solid rgba(201,168,76,0.4); color:var(--gold); font-family:'Space Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; cursor:none; transition:all 0.3s ease; position:relative; overflow:hidden; }
+  .open-dashboard-btn { display:flex; align-items:center; gap:10px; padding:10px 20px; background:transparent; border:1px solid rgba(201,168,76,0.4); color:var(--gold); font-family:'Space Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;  transition:all 0.3s ease; position:relative; overflow:hidden; }
   .open-dashboard-btn::before { content:''; position:absolute; inset:0; background:var(--gold); transform:translateX(-100%); transition:transform 0.3s ease; z-index:0; }
   .open-dashboard-btn:hover::before { transform:translateX(0); }
   .open-dashboard-btn:hover { color:var(--bg); }
@@ -861,7 +859,7 @@
   .btn-dot { width:6px; height:6px; background:var(--green); border-radius:50%; animation:pulse 2s infinite; position:relative; z-index:1; }
   .dashboard-overlay { position:fixed; inset:0; overflow:hidden; background:rgba(4,6,10,0.97); backdrop-filter:blur(24px); z-index:5000; display:flex; flex-direction:column; opacity:0; pointer-events:none; transition:opacity 0.4s ease; }
   .dashboard-overlay.active { opacity:1; pointer-events:all; }
-  .dash-panel { width:100%; height:100%; display:flex; flex-direction:column; transform:translateY(24px); transition:transform 0.4s ease; overflow-y:auto: }
+  .dash-panel { width:100%; height:100%; display:flex; flex-direction:column; transform:translateY(24px); transition:transform 0.4s ease; overflow-y:auto; }
   .dashboard-overlay.active .dash-panel { transform:translateY(0); }
   .dash-header { display:flex; align-items:center; justify-content:space-between; padding:18px 32px; border-bottom:1px solid var(--border); background:rgba(8,12,18,0.9); flex-shrink:0; position:sticky; top:0; z-index:100; }
   .dash-header-left { display:flex; align-items:center; gap:14px; }
@@ -872,7 +870,7 @@
   .live-badge { display:flex; align-items:center; gap:6px; font-family:'Space Mono',monospace; font-size:10px; color:var(--green); letter-spacing:0.1em; text-transform:uppercase; }
   .live-dot { width:6px; height:6px; background:var(--green); border-radius:50%; animation:pulse 1.5s infinite; }
   .dash-time { font-family:'Space Mono',monospace; font-size:13px; color:var(--white); }
-  .close-btn { width:34px; height:34px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:16px; cursor:none; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+  .close-btn { width:34px; height:34px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:16px;  display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
   .close-btn:hover { border-color:var(--red); color:var(--red); }
   .dash-body { flex:1; display:grid; grid-template-columns:1fr; overflow:hidden; min-height:0; }
   .dash-main { display:flex; flex-direction:column; overflow-y:auto; }
@@ -966,8 +964,6 @@
    .sparkline { height: 18px; }
     .dash-section { padding: 16px; }
    .price-grid { grid-template-columns: 1fr; }
-.tradingview-widget-container { height: 120px !important; }
-.tradingview-widget-container iframe { height: 120px !important; }
  }
 
   .chart-overlay { position:fixed; inset:0; background:rgba(4,6,10,0.97); backdrop-filter:blur(24px); z-index:6000; display:flex; flex-direction:column; opacity:0; pointer-events:none; transition:opacity 0.4s ease; }
@@ -1010,121 +1006,177 @@
   transform: translate(-1px, -1px);
 }
 
+  /* ===== POLISH: shared ===== */
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .cursor, .cursor-ring { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+    body.has-cursor .cursor, body.has-cursor .cursor-ring { display: block; }
+  }
+  .btn-primary:hover { color: var(--bg); }
+  .nav-left a { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .nav-right { display:flex; align-items:center; gap:20px; }
+  .menu-toggle { display:none; width:36px; height:36px; background:transparent; border:1px solid var(--border); color:var(--white); font-size:16px; align-items:center; justify-content:center; }
+  .mobile-menu { display:none; }
+
+  /* ===== POLISH: hero ===== */
+  .hero { gap: 64px; }
+  .hero-inner { position:relative; z-index:2; width:100%; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(320px,0.9fr); gap:64px; align-items:center; }
+  .hero-content { max-width: 700px; min-width: 0; }
+  .hero-name { font-size: clamp(40px, 6vw, 84px); letter-spacing: -2px; }
+  .hero-sub { color: var(--text); }
+  .hero-desc { font-size: 15px; line-height: 1.7; color: var(--muted); margin-bottom: 20px; }
+  .hero-desc-highlight { font-size: 15px; margin-bottom: 36px; }
+  .hero-desc-highlight strong { color: var(--white); font-weight: 400; }
+  .hero-ctas { margin-bottom: 48px; }
+  .hero-stats { position: static; justify-content: flex-start; gap: 0; border-top: 1px solid var(--border); padding-top: 28px; }
+  .stat-item { text-align: left; padding-right: 24px; margin-right: 24px; border-right: 1px solid var(--border); white-space: nowrap; }
+  .stat-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+  .stat-value { font-size: 24px; }
+
+  .pulse-panel { background: rgba(13,17,23,0.85); border: 1px solid rgba(201,168,76,0.2); backdrop-filter: blur(8px); opacity:0; animation: fadeUp 0.8s ease 0.9s forwards; }
+  .pulse-head { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--border); }
+  .pulse-title { font-family:'Space Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:0.2em; text-transform:uppercase; }
+  .pulse-clock { font-family:'Space Mono',monospace; font-size:12px; color:var(--white); }
+  .pulse-orb { padding:22px 20px; border-bottom:1px solid var(--border); text-align:center; }
+  .pulse-orb .orb-count { font-size:36px; margin:0 0 4px; }
+  .pulse-sessions { display:grid; grid-template-columns:1fr 1fr; }
+  .pulse-sess { padding:14px 20px; border-bottom:1px solid var(--border); position:relative; }
+  .pulse-sess:nth-child(odd) { border-right:1px solid var(--border); }
+  .pulse-sess .sess-bar { width:2px; }
+  .pulse-sess .sess-hours { font-size:13px; }
+  .pulse-cta { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:16px; background:transparent; border:none; color:var(--gold); font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.2s, color 0.2s; }
+  .pulse-cta:hover { background:var(--gold); color:var(--bg); }
+  .market-note { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:0.08em; text-align:center; padding:10px 20px; border-bottom:1px solid var(--border); display:none; }
+  .market-note.show { display:block; }
+
+  /* ===== POLISH: resources ===== */
+  .journal-banner { flex-direction: column; align-items: stretch; }
+  .journal-desc { max-width: 720px; }
+  .resource-group-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:0.2em; text-transform:uppercase; margin:8px 0 12px; position:relative; }
+  .resource-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; position:relative; }
+  .resource-grid .btn-journal { text-align:center; }
+  .btn-journal.solid { background: var(--gold); color: var(--bg); }
+  .btn-journal.solid:hover { background: var(--white); border-color: var(--white); }
+
+  /* ===== POLISH: about ===== */
+  .story-more { display:none; }
+  .story-more.open { display:block; }
+  .story-toggle { margin: 8px 0 24px; }
+  .about-cards { position: sticky; top: 100px; }
+
+  /* ===== POLISH: dashboard ===== */
+  .card-overlay { position:absolute; inset:0; z-index:2; cursor:pointer; }
+  .price-grid { grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .price-card { overflow:hidden; }
+  .price-card:hover { border-color: rgba(201,168,76,0.4); }
+  .price-card .open-hint { position:absolute; bottom:8px; right:10px; font-family:'Space Mono',monospace; font-size:8px; color:var(--gold); letter-spacing:0.1em; opacity:0; transition:opacity 0.2s; }
+  .price-card:hover .open-hint { opacity:1; }
+  .dash-top { display:grid; grid-template-columns: minmax(0,3fr) minmax(220px,1fr); border-bottom:1px solid var(--border); }
+  .dash-top > .dash-section { border-bottom:none; }
+  .dash-top .orb-wrap { border-bottom:none; border-left:1px solid var(--border); display:flex; flex-direction:column; justify-content:center; }
+  .dash-cols { display:grid; grid-template-columns: minmax(0,1.6fr) minmax(320px,1fr); }
+  .dash-col { min-width:0; }
+  .dash-col + .dash-col { border-left:1px solid var(--border); }
+  .dash-body { overflow-y:auto; display:block; }
+  .levels-updated { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.05em; margin-bottom:12px; }
+  .levels-head { font-family:'Space Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; margin:0 0 10px; }
+  .levels-grid + .levels-head { margin-top:20px; }
+  .calc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+  .calc-input { width:100%; background:var(--panel); border:1px solid var(--border); color:var(--white); font-family:'Space Mono',monospace; font-size:12px; padding:9px; outline:none; border-radius:0; }
+  .calc-input:focus { border-color: var(--gold); }
+  .calc-btn { width:100%; background:var(--gold); border:none; color:var(--bg); font-family:'Space Mono',monospace; font-size:11px; font-weight:700; padding:10px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; }
+  .calc-btn:hover { opacity:0.85; }
+  .calc-result { display:none; background:var(--panel); border:1px solid rgba(201,168,76,0.2); padding:16px; margin-top:4px; }
+  .calc-result.show { display:block; }
+  .calc-row { display:grid; gap:10px; }
+  .calc-cell { background:#0A0E14; padding:12px; }
+  .calc-big { font-family:'Space Mono',monospace; font-size:20px; font-weight:700; }
+  .calc-small { font-family:'Space Mono',monospace; font-size:14px; color:var(--text); }
+  .calc-error { font-family:'Space Mono',monospace; font-size:10px; color:var(--red); margin-top:8px; min-height:12px; }
+  .news-item { text-decoration:none; display:block; padding:10px; border-bottom:1px solid var(--border); transition:background 0.2s; }
+  .news-item:hover { background:rgba(201,168,76,0.05); }
+  .news-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; font-family:'Space Mono',monospace; font-size:9px; }
+  .news-src { color:var(--gold); letter-spacing:0.15em; }
+  .news-time { color:var(--muted); }
+  .news-head { font-size:13px; color:var(--white); line-height:1.5; }
+  .dash-empty { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); }
+
+  @media (max-width: 1100px) {
+    .hero-inner { grid-template-columns: minmax(0,1fr); gap: 48px; }
+    .pulse-panel { max-width: 560px; }
+    .dash-cols { grid-template-columns: 1fr; }
+    .dash-col + .dash-col { border-left:none; border-top:1px solid var(--border); }
+  }
+  @media (max-width: 900px) {
+    .price-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .dash-top { grid-template-columns: 1fr; }
+    .dash-top .orb-wrap { border-left:none; border-top:1px solid var(--border); }
+  }
+  @media (max-width: 768px) {
+    .menu-toggle { display:flex; }
+    .nav-right { gap: 10px; }
+    .mobile-menu { position:fixed; top:68px; left:0; right:0; z-index:99; background:rgba(8,12,18,0.97); border-bottom:1px solid var(--border); flex-direction:column; padding:8px 24px 16px; }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { font-family:'Space Mono',monospace; font-size:13px; color:var(--text); text-decoration:none; letter-spacing:0.1em; text-transform:uppercase; padding:14px 0; border-bottom:1px solid var(--border); }
+    .mobile-menu a:last-child { border-bottom:none; }
+    .hero { min-height: auto; padding: 110px 24px 56px; }
+    .hero-name { font-size: clamp(40px, 14vw, 64px); letter-spacing: -1px; }
+    .hero-name .gold { display: block; }
+    .hero-tag { font-size: 10px; }
+    .hero-stats { display:grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+    .stat-item { border-right:none; margin-right:0; padding-right:0; }
+    .stat-value { font-size: 22px; }
+    .stat-label { font-size: 9px; }
+    .hero-ctas .btn-primary, .hero-ctas .btn-secondary { flex: 1 1 100%; text-align: center; }
+    .verse-corner { display: none; }
+    .open-dashboard-btn { max-width:none; font-size:9px; padding:8px 10px; }
+    .about-cards { position: static; }
+    .price-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .calc-grid { grid-template-columns: 1fr; }
+    .levels-grid { grid-template-columns: repeat(2, 1fr); }
+    .tradingview-widget-container { height: auto !important; }
+    .price-card .tradingview-widget-container { height: 80px !important; }
+  }
+  @media (max-width: 420px) {
+    .open-dashboard-btn span { font-size: 8px; }
+    nav { padding: 14px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
 </style>
 <script>
-
+  // Full-screen chart symbols (keys match the openChart() calls on the dashboard cards)
   const tvSymbols = {
-    GC:  { sym:'TVC:GOLD',    name:'Gold Futures',    interval:'15' },
-    MGC: { sym:'TVC:SILVER',      name:'Silver',        interval:'15' },
-     ES:  { sym:'CAPITALCOM:US500', name:'E-mini S&P',    interval:'15' },
-    MES: { sym:'TVC:USOIL',       name:'Crude Oil',     interval:'15' },
-    NQ:  { sym:'CAPITALCOM:US100', name:'E-mini Nasdaq', interval:'15' },
-    MNQ: { sym:'CME_MINI:LE1!',   name:'Live Cattle',   interval:'15' },
+    GC: { sym:'TVC:GOLD',         name:'Gold' },
+    SI: { sym:'TVC:SILVER',       name:'Silver' },
+    ES: { sym:'CAPITALCOM:US500', name:'S&P 500' },
+    CL: { sym:'TVC:USOIL',        name:'Crude Oil' },
+    NQ: { sym:'CAPITALCOM:US100', name:'Nasdaq 100' },
   };
+  ['NVDA','AAPL','META','GOOGL','MSFT','TSLA','AMZN'].forEach(t => { tvSymbols[t] = { sym:'NASDAQ:'+t, name:t }; });
 
-  let tvWidget = null;
-
-  function openChart(sym) {
-    const info = tvSymbols[sym];
-    if(!info) return;
-    document.getElementById('chartTitle').innerHTML = ' <span>' + info.name + '</span>';
-    document.getElementById('chartOverlay').classList.add('active');
-    document.body.style.overflow = 'hidden';
-    document.getElementById('tv_chart').innerHTML = '';
-    const script = document.createElement('script');
-    script.src = 'https://s3.tradingview.com/tv.js';
-    script.onload = function() {
-      new TradingView.widget({
-        width: '100%',
-        height: '100%',
-        symbol: info.sym,
-        interval: info.interval,
-        timezone: 'America/New_York',
-        theme: 'dark',
-        style: '1',
-        locale: 'en',
-        toolbar_bg: '#080C12',
-        backgroundColor: '#080C12',
-        gridColor: 'rgba(201,168,76,0.05)',
-        enable_publishing: false,
-        hide_top_toolbar: false,
-        save_image: false,
-        container_id: 'tv_chart',
-      });
-    };
-    if(window.TradingView) {
-      new TradingView.widget({
-        width: '100%',
-        height: '100%',
-        symbol: info.sym,
-        interval: info.interval,
-        timezone: 'America/New_York',
-        theme: 'dark',
-        style: '1',
-        locale: 'en',
-        toolbar_bg: '#080C12',
-        backgroundColor: '#080C12',
-        gridColor: 'rgba(201,168,76,0.05)',
-        enable_publishing: false,
-        hide_top_toolbar: false,
-        save_image: false,
-        container_id: 'tv_chart',
-      });
-    } else {
-      document.head.appendChild(script);
-    }
-  }
-
-  function closeChart() {
-    document.getElementById('chartOverlay').classList.remove('active');
-    document.body.style.overflow = '';
-    document.getElementById('tv_chart').innerHTML = '';
-}
-
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeChart(); });
-  
-  function loadMag7(sym) {
-    document.querySelectorAll('.mag7-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('mag7-'+sym).classList.add('active');
-    document.getElementById('tv_mag7').innerHTML = '';
- const widget = () => new TradingView.widget({
-      width: '100%',
-      height: window.innerWidth <= 768 ? 350 : 600,
-      symbol: 'NASDAQ:' + sym,
-      interval: '15',
-      timezone: 'America/New_York',
-      theme: 'dark',
-      style: '1',
-      locale: 'en',
-      toolbar_bg: '#080C12',
-      backgroundColor: '#080C12',
-      gridColor: 'rgba(201,168,76,0.05)',
-      enable_publishing: false,
-      save_image: false,
-  container_id: 'tv_mag7',
-      hide_legend: false,
-    });
-    if(window.TradingView) { widget(); }
-    else {
-      const s = document.createElement('script');
+  function withTradingView(cb) {
+    if (window.TradingView) return cb();
+    let s = document.getElementById('tvjs');
+    if (!s) {
+      s = document.createElement('script');
+      s.id = 'tvjs';
       s.src = 'https://s3.tradingview.com/tv.js';
-      s.onload = widget;
       document.head.appendChild(s);
     }
+    s.addEventListener('load', cb);
   }
 
-  function openChart(sym) {
-    const info = tvSymbols[sym];
-    if(!info) return;
-document.getElementById('chartTitle').innerHTML = '<span>' + info.name + '</span>';
-    document.getElementById('chartOverlay').classList.add('active');
-    document.body.style.overflow = 'hidden';
-    document.getElementById('tv_chart').innerHTML = '';
-    const load = () => new TradingView.widget({
+  function tvWidget(containerId, symbol, height) {
+    return new TradingView.widget({
       width: '100%',
-      height: '100%',
-      symbol: info.sym,
-      interval: info.interval,
+      height: height,
+      symbol: symbol,
+      interval: '15',
       timezone: 'America/New_York',
       theme: 'dark',
       style: '1',
@@ -1135,30 +1187,42 @@ document.getElementById('chartTitle').innerHTML = '<span>' + info.name + '</span
       enable_publishing: false,
       hide_top_toolbar: false,
       save_image: false,
-      container_id: 'tv_chart',
+      container_id: containerId,
     });
-    if(window.TradingView) { load(); }
-    else {
-      const s = document.createElement('script');
-      s.src = 'https://s3.tradingview.com/tv.js';
-      s.onload = load;
-      document.head.appendChild(s);
-    }
+  }
+
+  function openChart(sym) {
+    const info = tvSymbols[sym];
+    if (!info) return;
+    document.getElementById('chartTitle').innerHTML = '<span>' + info.name + '</span>';
+    document.getElementById('chartOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('tv_chart').innerHTML = '';
+    withTradingView(() => tvWidget('tv_chart', info.sym, '100%'));
   }
 
   function closeChart() {
-    document.getElementById('chartOverlay').classList.remove('active');
-    document.body.style.overflow = '';
+    const overlay = document.getElementById('chartOverlay');
+    if (!overlay.classList.contains('active')) return false;
+    overlay.classList.remove('active');
     document.getElementById('tv_chart').innerHTML = '';
+    if (!document.getElementById('dashOverlay').classList.contains('active')) document.body.style.overflow = '';
+    return true;
   }
 
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeChart(); });
-  
+  function loadMag7(sym) {
+    document.querySelectorAll('.mag7-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('mag7-' + sym).classList.add('active');
+    document.getElementById('tv_mag7').innerHTML = '';
+    withTradingView(() => tvWidget('tv_mag7', 'NASDAQ:' + sym, window.innerWidth <= 768 ? 380 : 560));
+  }
+
+  let mag7Loaded = false;
   function initMag7() {
-  if(document.getElementById('tv_mag7')) {
+    if (mag7Loaded || !document.getElementById('tv_mag7')) return;
+    mag7Loaded = true;
     loadMag7('NVDA');
   }
-}
 
   // Animated candles in nav
 document.addEventListener('DOMContentLoaded', function() {
@@ -1231,24 +1295,37 @@ draw();
 <!-- NAV -->
 <nav>
   <div class="nav-left">
-    <img src="favicon.ico" class="gorilla-logo" alt="TopTickGorilla">
-    <a href="/" style="text-decoration:none; display:flex; align-items:center; gap:8px;">   <canvas id="candleAnim" width="32" height="28" style="display:block;"></canvas>
+    <a href="/" aria-label="TopTickGorilla home">
+      <img src="favicon.ico" class="gorilla-logo" alt="">
+      <canvas id="candleAnim" width="32" height="28" style="display:block;" aria-hidden="true"></canvas>
+    </a>
   </div>
 
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
+    <li><a href="#journal">Resources</a></li>
     <li><a href="#setups">Setups</a></li>
     <li><a href="#tech">Tech</a></li>
+    <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-<button class="open-dashboard-btn" onclick="openDash()"><div class="btn-dot"></div><span>Live Dashboard</span></button>
-  <div class="nav-status" id="navTime">--:-- EST</div>
+  <div class="nav-right">
+    <button class="open-dashboard-btn" onclick="openDash()"><div class="btn-dot"></div><span>Live Dashboard</span></button>
+    <div class="nav-status" id="navTime">--:-- ET</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">&#9776;</button>
+  </div>
 </nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#journal">Resources</a>
+  <a href="#setups">Setups</a>
+  <a href="#tech">Tech</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <svg class="hero-chart" viewBox="0 0 800 400" preserveAspectRatio="none">
+  <svg class="hero-chart" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">
     <path class="chart-line" d="M0,300 L50,280 L100,290 L150,240 L200,260 L250,200 L300,220 L350,160 L400,180 L450,120 L500,140 L550,80 L600,100 L650,60 L700,40 L750,20 L800,10"/>
     <path class="chart-line-2" d="M0,350 L80,330 L160,340 L240,290 L320,310 L400,250 L480,270 L560,200 L640,220 L720,160 L800,140"/>
     <line x1="0" y1="100" x2="800" y2="100" stroke="rgba(201,168,76,0.1)" stroke-width="1" stroke-dasharray="4,8"/>
@@ -1256,43 +1333,63 @@ draw();
     <line x1="0" y1="300" x2="800" y2="300" stroke="rgba(201,168,76,0.1)" stroke-width="1" stroke-dasharray="4,8"/>
   </svg>
 
- <div class="hero-content">
-    <div class="hero-tag">|| Futures Market Data Platform</div>
-    <div class="hero-name">TOPTICK<span class="gold">GORILLA</span></div>
-    <div class="hero-sub">Trader Hub.<br>Price Action Tools.</div>
-    <p class="hero-desc">
-      A former Process Engineer turned full-time Futures trading cowboy; specializing in Equities & Commodities. Combining technical psychology, catalyst managment & market structure
-      to execute strictly high probability setups.
-    </p>
-   <p class="hero-desc-highlight">Welcome to a seamless central point for daily updated intraday <strong>Key Levels</strong>, 
-      weekly updated <strong>Economic Calendar/Data</strong>, built-in <strong>P&L Calculator</strong>, a weekly updated <strong>Earnings Calendar/Reports</strong>, 
-      live updated <strong>Ticker Prices</strong>, & a trading <strong>Resource Jungle</strong>
-       for all levels.</p>
-      <p></p>
-    <div class="hero-ctas" style="margin-bottom: 60px;">
-      <a href="#journal" class="btn-primary">Trading Resources</a>
-      <a href="#about" class="btn-secondary">About</a>
-    </div>
-  </div>
-  <p></p>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">|| Futures Market Data Platform</div>
+      <h1 class="hero-name">TOPTICK<span class="gold">GORILLA</span></h1>
+      <div class="hero-sub">Trader Hub.<br>Price Action Tools.</div>
+      <p class="hero-desc">
+        A former process engineer turned full-time futures trading cowboy, specializing in equities &amp; commodities.
+        Combining trading psychology, catalyst management &amp; market structure to execute strictly high-probability setups.
+      </p>
+      <p class="hero-desc-highlight">One free hub for intraday <strong>Key Levels</strong>, the <strong>Economic Calendar</strong>,
+        a built-in <strong>P&amp;L Calculator</strong>, the <strong>Earnings Calendar</strong>, live <strong>Ticker Prices</strong>,
+        &amp; a trading <strong>Resource Jungle</strong> for all levels.</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn-primary" onclick="openDash()">Open Live Dashboard</button>
+        <a href="#journal" class="btn-secondary">Free Resources</a>
+      </div>
 
-  <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-value">6<span>+</span></div>
-      <div class="stat-label">Years in Markets</div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-value">6<span>+</span></div>
+          <div class="stat-label">Years in Markets</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">GC<span>/</span>ES</div>
+          <div class="stat-label">Primary Markets</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value"><span>80x</span></div>
+          <div class="stat-label">Funded Accounts</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value"><span>Copy Trading</span></div>
+          <div class="stat-label">Technician</div>
+        </div>
+      </div>
     </div>
-    <div class="stat-item">
-      <div class="stat-value">GC<span>/</span>ES</div>
-      <div class="stat-label">Primary Markets</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-value"><span>80x</span></div>
-      <div class="stat-label">Funded Accounts</div>
-    </div>
-     <div class="stat-item">
-      <div class="stat-value"><span>Copy Trading</span></div>
-      <div class="stat-label">Technician</div>
-    </div>
+
+    <!-- SESSION PULSE: live preview of the dashboard -->
+    <aside class="pulse-panel" aria-label="Session status">
+      <div class="pulse-head">
+        <div class="pulse-title">// Session Pulse</div>
+        <div class="pulse-clock" id="pulseClock">--:--:-- ET</div>
+      </div>
+      <div class="market-note" id="pulseNote">Futures closed for the weekend · reopens Sunday 6PM ET</div>
+      <div class="pulse-orb">
+        <div class="orb-lbl">8AM ORB Killzone</div>
+        <div class="orb-count" id="pulseOrbCount">00:00:00</div>
+        <div class="orb-lbl" id="pulseOrbLbl">Loading...</div>
+      </div>
+      <div class="pulse-sessions">
+        <div class="pulse-sess"><div class="sess-bar" data-sess-bar="asian"></div><div class="sess-name">Asian</div><div class="sess-hours">6PM–2AM</div><div class="sess-status" data-sess-status="asian">--</div></div>
+        <div class="pulse-sess"><div class="sess-bar" data-sess-bar="london"></div><div class="sess-name">London</div><div class="sess-hours">2AM–8AM</div><div class="sess-status" data-sess-status="london">--</div></div>
+        <div class="pulse-sess"><div class="sess-bar" data-sess-bar="pre"></div><div class="sess-name">Pre-Market</div><div class="sess-hours">8AM–9:30AM</div><div class="sess-status" data-sess-status="pre">--</div></div>
+        <div class="pulse-sess"><div class="sess-bar" data-sess-bar="rth"></div><div class="sess-name">RTH New York</div><div class="sess-hours">9:30AM–4PM</div><div class="sess-status" data-sess-status="rth">--</div></div>
+      </div>
+      <button type="button" class="pulse-cta" onclick="openDash()"><span class="btn-dot"></span>Levels · Calendar · Calculator →</button>
+    </aside>
   </div>
 </section>
 
@@ -1338,17 +1435,17 @@ draw();
         The <a href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot" target="_blank" style="color:var(--gold); text-decoration:none;"><strong>Order Flow ORB Strategy Bot</strong></a> is a fully automated trading system
         built from scratch, connecting directly to Rithmic via API,
         watching every tick from 8:00 AM, locking the opening range at 8:15,
-        & firing bracket orders the moment when the confluences of a breakout is confirmed after New York opening bell (elaborted in the README)
+        &amp; firing bracket orders the moment a breakout's confluences are confirmed after the New York opening bell (elaborated in the README).
       </p>
       <p>
         Every trade is automatically logged to CSV & synced with a custom
-        trading journal. Risk management is hardcoded bitch; the bot cannot revenge trade,
+        trading journal. Risk management is hardcoded: the bot cannot revenge trade,
         cannot overtrade, and shuts itself down when the daily loss limit is hit.
       </p>
       <p>
-        The full source code is open to the public on my GitHub linked on the bottom of this <a href="#contact" style="color:var(--gold); text-decoration:none;">page</a>.
-    Feel free to fork it, build on it, or use it as a foundation for your own strategy. 
-    The only ask, don't call it lucky. Put in the work.</p>
+        The full source code is public on <a href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:none;">my GitHub</a>.
+        Feel free to fork it, build on it, or use it as a foundation for your own strategy.
+        The only ask: don't call it lucky. Put in the work.</p>
       
 
       <div class="tech-stack">
@@ -1430,38 +1527,31 @@ draw();
 
 <div class="divider"></div>
 <section id="journal">
-
-  
-<!-- FREE RESOURCE BIZTCH -->
 <div class="journal-banner reveal">
   <div class="journal-banner-text">
     <div class="journal-label">|| You want it, you got it.</div>
-    <div class="journal-title">Trading Journal System & Futures Beginner's Guide</div>
+    <div class="journal-title">Trading Journal System &amp; Futures Beginner's Guide</div>
     <div class="journal-desc">
-      Download the same journal system I use every trade, session & day. Also, a free foundational beginners futures trading guide you should keep on your desk if you were just getting into the markets. Covers GC, ES, NQ, all micros, BTC & more.
-      Journal has auto-calculated & formulated P&L, R-multiple, tick & point values, performance dashboard, mindset tracker,
-      & edge library. I don't want your money. No email required.
+      Download the same journal system I use every trade, session &amp; day, plus a free foundational futures guide to keep on your desk if you're just getting into the markets. Covers GC, ES, NQ, all micros, BTC &amp; more.
+      The journal auto-calculates P&amp;L, R-multiple, tick &amp; point values, and includes a performance dashboard, mindset tracker &amp; edge library.
+      I don't want your money. No email required.
     </div>
   </div>
-  <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
-  <a href="/Beginners_Futures_Guide.pdf" class="btn-journal" target="_blank">↓ Trading Guide</a>
-  <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
-  <a href="/Trading_&_Mindset_Journal.xlsx" class="btn-journal" target="_blank">↓ Trading Journal</a>
-  <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
-  <a href="https://www.youtube.com/watch?v=01YtlF94Ttw" class="btn-journal" target="_blank">▶ What are Futures?</a>
-     <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
-  <a href="https://www.youtube.com/watch?v=I2QHb8_hIyo" class="btn-journal" target="_blank">▶ What are Prop Firms?</a> 
-       <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
-  <a href="https://www.youtube.com/watch?v=JMObz0Dgq7M" class="btn-journal" target="_blank">▶ History of Gold</a> 
-       <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
-  <a href="https://www.youtube.com/watch?v=ErXqLgV_ToI" class="btn-journal" target="_blank">▶ Market Psychology</a>
-    <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
-  <a href="https://www.youtube.com/watch?v=ialr7YxrBTU" class="btn-journal" target="_blank">▶ Involving Yahweh</a>
+  <div>
+    <div class="resource-group-label">Downloads</div>
+    <div class="resource-grid">
+      <a href="/Beginners_Futures_Guide.pdf" class="btn-journal solid" target="_blank" rel="noopener">↓ Beginner's Futures Guide (PDF)</a>
+      <a href="/Trading_&_Mindset_Journal.xlsx" class="btn-journal solid" download>↓ Trading &amp; Mindset Journal (XLSX)</a>
     </div>
-  </div>    
-         </div>
-    </div>  
-</div>
+    <div class="resource-group-label" style="margin-top:24px;">Watch</div>
+    <div class="resource-grid">
+      <a href="https://www.youtube.com/watch?v=01YtlF94Ttw" class="btn-journal" target="_blank" rel="noopener">▶ What are Futures?</a>
+      <a href="https://www.youtube.com/watch?v=I2QHb8_hIyo" class="btn-journal" target="_blank" rel="noopener">▶ What are Prop Firms?</a>
+      <a href="https://www.youtube.com/watch?v=JMObz0Dgq7M" class="btn-journal" target="_blank" rel="noopener">▶ History of Gold</a>
+      <a href="https://www.youtube.com/watch?v=ErXqLgV_ToI" class="btn-journal" target="_blank" rel="noopener">▶ Market Psychology</a>
+      <a href="https://www.youtube.com/watch?v=ialr7YxrBTU" class="btn-journal" target="_blank" rel="noopener">▶ Involving Yahweh</a>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -1470,7 +1560,7 @@ draw();
 
     <!-- SETUPS -->
 <section id="setups">
-  <div class="section-label">02 Setups</div>
+  <div class="section-label">Setups</div>
   <h2 class="section-title">The Playbook<span>.</span></h2>
 
   <div class="setups-grid reveal">
@@ -1580,52 +1670,54 @@ draw();
         I didn't come from Wall Street, I'm a Bay Area gentleman with a tech & legal background; debugging internal systems as a <strong>Process Q3 Engineer</strong> at <strong>Salesforce</strong> while 
         quietly watching the markets like they owed me something. Turns out, all that obsession with patterns, 
         automation, & catching problems before they blow up? That's just trading with a different interface.
-        A year & some change ago, I made the switch to full-time futures trading. Hours on end of screen time, back & foward testing order flow, journaling, & relentless pattern recognition. Strictly data driven.
+        A year & some change ago, I made the switch to full-time futures trading. Hours on end of screen time, back &amp; forward testing order flow, journaling, & relentless pattern recognition. Strictly data driven.
         The technical background helped me see the market differently, as a system with rules, 
         not a casino with luck. Every setup has logic. Every loss has a lesson. Every edge compounds with time.
       </p>
+      <button type="button" class="btn-secondary story-toggle" id="storyToggle" aria-expanded="false" aria-controls="storyMore">Read the full story ↓</button>
+      <div class="story-more" id="storyMore">
       <p>
-        Late 2021, I relocated from San Francisco to New York City for work. North to a year in,
-        the Q3 department downsized, which means the reduction in force was including me. In a snap, the reason moving 3,000 miles away,  was damn near in the rear view mirrior.
-        Should I move back to California, or double the risk here in NYC? So I pivoted, in-between jobs, being a floating Dev Freelancer, my property manager at that time, Alex, was fortunately very close to these two men who were
-        hiring. She unknowingly shifted the trajectory, & one of my great friends til this day. She vouched, I pounced; I took a position as a <strong>Project Estimator</strong> at <strong>Monaco Group US</strong> & a <strong>Software QA</strong> at Alumitech Systems a horizontal company under the Greek big dog himself, Pano Sereti, in Midtown-East, Manhattan; 
-        simultaneously taking a <strong>Electrical Estimator</strong> position
-        at <strong>Einstein Electrical</strong> under Ivan Butkovic, a Croatian gorilla, in Astoria, Queens. Can't complain that my plates was full if wanted to eat. No experience in any construction, electrical or finance, but every conversation 
-        with <strong>Pano</strong> & <strong>Ivan</strong> just mutually made sense. They knew my skills were transferable for the direction they wanted to take their companies. They wanted someone ,head above waters. Their
-        visions? The white-collars in their offices moving forward: younger, sleeker, caught up with updated internal & external communication softwares. Newer ways to bid,
-        utlizing newer takeoff softwares, & automating obtaining materials for our guys on the field; I was their man to
-        assist getting the systems running from the ground up, with the help of tight-knit team. I'm in. Time to learn the game of zoning, premitting, NY's Department of Buildings codes, Local Law compliances, OSHA safety standards, union jurisdictions, Con Edison coordination of services, scopes, take-offs, reading & interpreting architechural, single-line drawings, RFI's, different vendor specs, pricing of material & labor volatility, the whole fucking nine yards.
+        Late 2021, I relocated from San Francisco to New York City for work. Nearly a year in,
+        the Q3 department downsized, which means the reduction in force was including me. In a snap, the reason I moved 3,000 miles away was damn near in the rearview mirror.
+        Should I move back to California, or double the risk here in NYC? So I pivoted. In between jobs, while freelancing as a developer, my property manager at the time, Alex, happened to be very close with two men who were
+        hiring. She unknowingly shifted my trajectory, &amp; she's one of my great friends to this day. She vouched, I pounced; I took a position as a <strong>Project Estimator</strong> at <strong>Monaco Group US</strong> & a <strong>Software QA</strong> at Alumitech Systems, a horizontal company under the Greek big dog himself, Pano Sereti, in Midtown-East, Manhattan; 
+        simultaneously taking an <strong>Electrical Estimator</strong> position
+        at <strong>Einstein Electrical</strong> under Ivan Butkovic, a Croatian gorilla, in Astoria, Queens. Can't complain that my plate was full if I wanted to eat. No experience in any construction, electrical or finance, but every conversation 
+        with <strong>Pano</strong> & <strong>Ivan</strong> just mutually made sense. They knew my skills were transferable for the direction they wanted to take their companies. They wanted someone with their head above water. Their
+        visions? The white-collars in their offices moving forward: younger, sleeker, caught up with updated internal & external communication software. Newer ways to bid,
+        utilizing newer takeoff software, & automating obtaining materials for our guys on the field; I was their man to
+        assist getting the systems running from the ground up, with the help of a tight-knit team. I'm in. Time to learn the game of zoning, permitting, NY's Department of Buildings codes, Local Law compliances, OSHA safety standards, union jurisdictions, Con Edison coordination of services, scopes, take-offs, reading & interpreting architectural, single-line drawings, RFI's, different vendor specs, pricing of material & labor volatility, the whole fucking nine yards.
         I've already learned long time ago the construction industry in New York has always had its own rules. Union or non-union, it didn't matter. There's a certain energy to it. Raw. I was initially terrified. 
         There were handshakes happening before any contract was signed, relationships that went back decades,
         & certain names you just didn't question. I wasn't naive to it. If anything, it made the whole thing more interesting to navigate.
         I'll tell you now, the New York M**** families haven't gone anywhere. That world is very much alive. Certain subcontractors get the call. Certain ones don't. Nobody asks why. That's just New York.
        </p>
        <p>
-        Meanwhile the tech job market was suffocating. Oversaturated. Getting an interview was starting to feel like trying to hit a 9-leg flex parlay with FanDuel's dumbass thin margins. Regardless, after one of my favorite & interesting work experieces (the connectetions 
-        I've bridged with GC's, subcontractors, vendors, architects, designers, estimators, PM's, business owners, building managments & certain family members) under those two men, was coming to an end, for now; it's opened endless doors for me that I'm still walking through til this day. Will hold that era near to my heart. However, one Tuesday afternoon while I was working on a take-off from this beautiful floor plan, I recieved an email, then followed up with a call half & hour after. The job I've applyed for a half year before.
-        I just landed a seat in the finance department at <strong>Equinox Corporate</strong> as a <strong>Disput Processor</strong>,
-        Midtown Manhattan. Ivan & Pano knew it was my time, but insisted that I'm welcome back to the teams, anytime. My heart. My professions & hobbies just collided; Tech/Fitness/Finance. My careered profession fell back in place. Not only that, I'm at my dream company, in retrospec. Employee access across all clubs around the globe. Hybrid. & had a young team working on my side.
+        Meanwhile the tech job market was suffocating. Oversaturated. Getting an interview was starting to feel like trying to hit a 9-leg flex parlay with FanDuel's dumbass thin margins. Regardless, after one of my favorite & interesting work experiences (the connections 
+        I've bridged with GC's, subcontractors, vendors, architects, designers, estimators, PM's, business owners, building management & certain family members) under those two men, was coming to an end, for now; it's opened endless doors for me that I'm still walking through til this day. Will hold that era near to my heart. However, one Tuesday afternoon while I was working on a take-off from this beautiful floor plan, I received an email, followed by a call half an hour later. The job I'd applied for half a year before.
+        I just landed a seat in the finance department at <strong>Equinox Corporate</strong> as a <strong>Dispute Processor</strong>,
+        Midtown Manhattan. Ivan & Pano knew it was my time, but insisted that I'm welcome back to the teams, anytime. My heart. My professions & hobbies just collided; Tech/Fitness/Finance. My careered profession fell back in place. Not only that, I'm at my dream company, in retrospect. Employee access across all clubs around the globe. Hybrid. & had a young team working on my side.
         Eleven months in, best time I've had in New York so far, the best coworkers I've ever worked with & the individuals I've met lifting in all the clubs in NY. The networks I've connected with just being present at any of those gyms, & I made sure to utilize every club in the city; the whispers started. Layoffs. You could feel it in the air before anyone said a word. I already knew, I'd been through this before. So I locked in on trading harder,
         treating it less like a hobby & more like my exit plan. Then it happened. Half the team got cut. Including me.
       </p>
       <p>
-        Between jobs I kept applying pressure in the job market while freelancing. <strong>Front-End Development</strong> & <strong>Estimating</strong> gigs through Fiverr & Gun.io. I still had more hunger in me with the lifestyle I was living in New York. During this time, I built, ran & overseen all operations for <strone>Gorillaware</strone>, an e-commerce platform; & for two quarters, it ran postive ROI's across all meterics, I was in & out. See money, take money. With that being said, as a Digital Nomad, 
-        finding a good cafe or lobby with soilid WiFi was essiantial for our livelyhoods, & to not be cooped up working in our apartments. Remote working New Yorkers & implants knew about these gems, & if you are new to the city or just passing through; I myself will vouch for them: ACE Hotel Lobby, an amazing open work space with 
-        a lovely happy hour menu. Any WeWork offices - but my personal go-to's were in MidTown on 42nd & the Brooklyn Navy Yard. Talera Beer never fails to let the creative juices flow, but espically 
+        Between jobs I kept applying pressure in the job market while freelancing. <strong>Front-End Development</strong> & <strong>Estimating</strong> gigs through Fiverr & Gun.io. I still had more hunger in me with the lifestyle I was living in New York. During this time, I built, ran &amp; oversaw all operations for <strong>Gorillaware</strong>, an e-commerce platform; & for two quarters, it ran positive ROI across all metrics, I was in & out. See money, take money. With that being said, as a Digital Nomad, 
+        finding a good cafe or lobby with solid WiFi was essential for our livelihoods, & to not be cooped up working in our apartments. Remote working New Yorkers & implants knew about these gems, & if you are new to the city or just passing through; I myself will vouch for them: ACE Hotel Lobby, an amazing open work space with 
+        a lovely happy hour menu. Any WeWork offices - but my personal go-to's were in Midtown on 42nd & the Brooklyn Navy Yard. Talera Beer never fails to let the creative juices flow, but especially 
         ending your day towards happy hour - the buns (bar menu item...). Last but not least - Freehold Brooklyn, the Brooklyn nights those work days led to was beyond me, yes the productivity in there 
-        skyrockets before then too fyi; I digress. I landed  DevOps contract at <strong>GitHub</strong> through Robert Half Technology Staffing Agency. Worked on internal <strong>TEAM</strong> tools that were never scheduled to deploy, worse assignment I have ever took.
+        skyrockets before then too fyi; I digress. I landed a DevOps contract at <strong>GitHub</strong> through Robert Half Technology Staffing Agency. Worked on internal <strong>TEAM</strong> tools that were never scheduled to deploy, worst assignment I have ever taken.
         Then from sheer irony; one Saturday night vibing & having a heck of a time at The Delancey, my group of friends end up talking shop with another group who has a table next to ours, <strong>TLDR</strong>; one of the guys I was talking shop with offered me a <strong>Marketing & 
         Social Media Specialist</strong> role at <strong>Joonbug Presents</strong>, a nightlife company
-        in Midtown, Manhattan. No marketing experience, I don't even have a social media presence.. just vibed with cool ass guy on the rooftop of The Delancey. Damn, it's who you network at the end of the day right? The lifestyle I was running away from since I was in my early 20s, reeled me back in.
-        But I knew in my heart I was not meant taking this route again. Yet, being connected with individuals intertwined with New York Nightlife; you recieve too much motion, too much wickedness. I saw self destruction a borough away. At that time I knew, this, & corporate America was a 
+        in Midtown, Manhattan. No marketing experience, I don't even have a social media presence.. just vibed with a cool ass guy on the rooftop of The Delancey. Damn, it's who you network at the end of the day right? The lifestyle I was running away from since I was in my early 20s, reeled me back in.
+        But I knew in my heart I was not meant to take this route again. Yet, being connected with individuals intertwined with New York Nightlife; you receive too much motion, too much wickedness. I saw self destruction a borough away. At that time I knew, this, & corporate America was a 
         rat race that I knew I had to stray away from. For my own good.
-        Taking the N & transfering trains, trading my time for money, working on someone else's dream, days when my social battery was at 3%, looking at my watch to tell me when to go to lunch. North of a decade of this, & my I still had no fulfillment.
+        Taking the N &amp; transferring trains, trading my time for money, working on someone else's dream, days when my social battery was at 3%, looking at my watch to tell me when to go to lunch. North of a decade of this, &amp; I still had no fulfillment.
       </p>
       <p>
         The turning point came on a random Sunday in <strong>Chelsea</strong>, Lower Manhattan.
         Me & some old Equinox coworkers were heading to Hoboken for the day when, a mutual then & now one of my best friends, Jared, casually showed me his brokerage P&L on his phone. He knew I was trading, we talked about it, but we both knew I was not really focused on it.
         I had no experience with Futures at that point. But he knew I can find my edge like himself. His numbers were real.
-        His lifestyle was real. The random weekday sidequest he was doing was real. Everytime we all linked up for a night, he was generiously paying for all our dinners, drinks, tables with no hesitation or even entertaining the idea of a Venmo request. On top of that, he probably had the best 
+        His lifestyle was real. The random weekday sidequest he was doing was real. Everytime we all linked up for a night, he was generously paying for all our dinners, drinks, tables with no hesitation or even entertaining the idea of a Venmo request. On top of that, he probably had the best 
         brownstone apartment I've been in. Yup. I was inspired. I looked up to him. Be like J. My guy has always been good to me, & after these past few years. I'm in his debt.
         J then introduced me to the world of <strong>prop firms</strong>.
       </p>
@@ -1642,20 +1734,20 @@ draw();
         At the time I was already dabbling with <strong>ETF options</strong>. Bought into some discord communities, signal groups, you name it. Trying to use someone else's edge, trying to skip the process.
         Buying eval after eval. <strong>Blew account after account.</strong> Kept coming back. Kept studying. Kept putting in the screen time through Asia & London session even checking & executing the charts 
         during New York session while at the office.
-        One morning, on my TopStep 150k XFA; a "Silver Bullet" set-up presented itself on NQ during the 10AM killzone. The trade lasted 80 minutes. Trimmed. Trailed Stop. Managed risked like a professional.
+        One morning, on my TopStep 150k XFA; a "Silver Bullet" set-up presented itself on NQ during the 10AM killzone. The trade lasted 80 minutes. Trimmed. Trailed Stop. Managed risk like a professional.
         <span class="highlight">$11.3k. First real big hit.</span> I put in my notice the same week.
       </p>
       <p>
         For a few months I was unemployed, trade after trade, sleepless nights, tired mornings, just betting on myself. Like always.
         Then the numbers started stacking. Payout after payout on my live & express accounts. I wanted to expand my horizons. I dipped my feet in investing seed money towards 
-        a few buddies who planned on opening & operating two Smoke Shops. One in Jackson Heights, Queens & another Propect Park in Brooklyn. More oppurtunities came, introduction as seed investor for a cultivation grow-op in Pennyslvania - my first big man investments.
-        When returns was endlessly depositing; I packed my apartment, subletted it to a friend of a friend, & took another risk,
+        a few buddies who planned on opening & operating two Smoke Shops. One in Jackson Heights, Queens & another in Prospect Park, Brooklyn. More opportunities came, including an introduction as a seed investor for a cultivation grow-op in Pennsylvania - my first big man investments.
+        When returns were endlessly depositing, I packed my apartment, sublet it to a friend of a friend, & took another risk,
         moved to <strong>South Beach, Miami</strong>. Finding the right bachelor pad within my budget close to Publix & a Pura Vida in Miami Beach
         is harder than it sounds. We made it work. I digress.
       </p>
-      <p></p>
+      </div>
       <p>I built this platform from scratch. No freelancers, no pre-built framework/infrastructure, no shortcuts; just late nights, 
-      hazy ipa's, & a vision of what I wished existed when I was starting out. This was initially a personal pre-session dashboard. Somewhere to pull up key levels, 
+      hazy IPAs, & a vision of what I wished existed when I was starting out. This was initially a personal pre-session dashboard. Somewhere to pull up key levels, 
       check the economic calendar, scan earnings, & get my head right before the open. 
       One day in the middle of cooking dinner, vision became something bigger.</p>
 
@@ -1670,10 +1762,8 @@ draw();
       or signals. Everything is free. Always will be. </p>
 
      <p>This is for the love of the game.</p>
-  <p></p>
     <p><em>My lines are open on the bottom of this page. If you have ideas on better data integrations, UI improvements, 
     or anything that makes this more useful, I want to hear it.</em></p>
-      <p></p>
     <p>God Bless.</p>
       <p>🦍</p>
     </div>
@@ -1691,8 +1781,8 @@ draw();
       </div>
       <div class="about-card">
         <div class="card-icon">⚙️</div>
-        <div class="card-title">Former Careered Engineer</div>
-        <div class="card-desc">Process engineering at Salesforce, DevOp at GitHub. Systems thinking & automation mindset applied directly to trading.</div>
+        <div class="card-title">Former Corporate Engineer</div>
+        <div class="card-desc">Process engineering at Salesforce, DevOps at GitHub. Systems thinking & automation mindset applied directly to trading.</div>
       </div>
       <div class="about-card">
         <div class="card-icon">🤖</div>
@@ -1739,7 +1829,7 @@ draw();
       </a>
     </div>
 
-    <a href="mailto:joshua@toptickgorilla.com class="contact-email">joshua@toptickgorilla.com</a>
+    <a href="mailto:joshua@toptickgorilla.com" class="contact-email">joshua@toptickgorilla.com</a>
     <p style="font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.05em; margin-top: 12px;">
       Not financial advice. For educational purposes only.
     </p>
@@ -1749,305 +1839,250 @@ draw();
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">
-    <img src="favicon.ico" width="20" height="20" alt="TopTickGorilla">
-      <ellipse cx="32" cy="28" rx="18" ry="16" stroke="#C9A84C" stroke-width="1.5"/>
-      <ellipse cx="14" cy="26" rx="5" ry="6" stroke="#C9A84C" stroke-width="1.5"/>
-      <ellipse cx="50" cy="26" rx="5" ry="6" stroke="#C9A84C" stroke-width="1.5"/>
-      <path d="M18 20 Q32 15 46 20" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" fill="none"/>
-      <circle cx="25" cy="26" r="2.5" fill="#C9A84C" opacity="0.8"/>
-      <circle cx="39" cy="26" r="2.5" fill="#C9A84C" opacity="0.8"/>
-      <ellipse cx="32" cy="32" rx="5" ry="3.5" stroke="#C9A84C" stroke-width="1.2"/>
-      <path d="M26 37 Q32 41 38 37" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-    </svg>
+    <img src="favicon.ico" width="20" height="20" alt="">
     J<span>.</span>QUIAMBAO
   </div>
   <div class="footer-copy">© 2026 ALL RIGHTS RESERVED</div>
   <div class="footer-disclaimer">NFA</div>
 </footer>
 <!-- DASHBOARD OVERLAY -->
-<div class="dashboard-overlay" id="dashOverlay">
+<div class="dashboard-overlay" id="dashOverlay" role="dialog" aria-modal="true" aria-label="Live market dashboard">
   <div class="dash-panel">
     <div class="dash-header">
       <div class="dash-header-left">
-        <div class="dash-logo" onclick="closeDash()" style="cursor:pointer;">TOPTICK<span>GORILLA</span></div>
+        <div class="dash-logo">TOPTICK<span>GORILLA</span></div>
         <div class="dash-subtitle">Market Dashboard</div>
       </div>
       <div class="dash-header-right">
         <div class="live-badge"><div class="live-dot"></div>Live</div>
-        <div class="dash-time" id="dashTime">--:--:-- EST</div>
-        <button class="close-btn" onclick="closeDash()">&#10005;</button>
+        <div class="dash-time" id="dashTime">--:--:-- ET</div>
+        <button type="button" class="close-btn" onclick="closeDash()" aria-label="Close dashboard">&#10005;</button>
       </div>
     </div>
     <div class="dash-body">
-      <div class="dash-main">
-          <div class="dash-section">
-          <div class="dash-section-title">// Sessions (EST)</div>
-          <div class="sessions-grid">
-            <div class="sess-card"><div class="sess-bar" id="sb-asian"></div><div class="sess-name">Asian</div><div class="sess-hours">6PM-2AM</div><div class="sess-status closed" id="ss-asian">CLOSED</div></div>
-            <div class="sess-card"><div class="sess-bar" id="sb-london"></div><div class="sess-name">London</div><div class="sess-hours">2AM-8AM</div><div class="sess-status closed" id="ss-london">CLOSED</div></div>
-            <div class="sess-card"><div class="sess-bar" id="sb-pre"></div><div class="sess-name">Pre-Market</div><div class="sess-hours">8AM-9:30AM</div><div class="sess-status closed" id="ss-pre">CLOSED</div></div>
-            <div class="sess-card"><div class="sess-bar" id="sb-rth"></div><div class="sess-name">RTH New York</div><div class="sess-hours">9:30AM-4PM</div><div class="sess-status closed" id="ss-rth">CLOSED</div></div>
-          </div>
+      <div class="market-note" id="dashNote">Futures closed for the weekend · reopens Sunday 6PM ET</div>
+
+      <div class="dash-top">
         <div class="dash-section">
-            <div class="dash-section-title">// Instruments</div>
-      <div class="price-grid">
-
-  <!-- GC Gold -->
-<div class="price-card" style="cursor:pointer;">
-    <div class="card-overlay" onclick="openChart('GC')"></div>
-    <div class="price-badge">FULL</div>
-    <div class="price-sym">GC</div>
-    <div class="tradingview-widget-container" style="height:80px;">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-      {"symbol":"TVC:GOLD","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
-      </script>
-    </div>
-  </div>
-
-  <!-- MGC Silver -->
-<div class="price-card" style="cursor:pointer;">
-    <div class="card-overlay" onclick="openChart('MGC')"></div>
-    <div class="price-badge">MICRO</div>
-    <div class="price-sym">SI</div>
-    <div class="tradingview-widget-container" style="height:80px;">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-      {"symbol":"TVC:SILVER","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
-      </script>
-    </div>
-  </div>
-
-  <!-- ES S&P -->
- <div class="price-card" style="cursor:pointer;">
-    <div class="card-overlay" onclick="openChart('ES')"></div>
-    <div class="price-badge">FULL</div>
-    <div class="price-sym">ES</div>
-    <div class="tradingview-widget-container" style="height:80px;">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-      {"symbol":"CAPITALCOM:US500","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
-      </script>
-    </div>
-  </div>
-
-  <!-- MES Crude Oil -->
-<div class="price-card" style="cursor:pointer;">
-    <div class="card-overlay" onclick="openChart('MES')"></div>
-    <div class="price-badge">MICRO</div>
-    <div class="price-sym">CL</div>
-    <div class="tradingview-widget-container" style="height:80px;">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-      {"symbol":"TVC:USOIL","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
-      </script>
-    </div>
-  </div>
-
-  <!-- NQ Nasdaq -->
-<div class="price-card" style="cursor:pointer;">
-    <div class="card-overlay" onclick="openChart('NQ')"></div>
-    <div class="price-badge">FULL</div>
-    <div class="price-sym">NQ</div>
-    <div class="tradingview-widget-container" style="height:80px;">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-      {"symbol":"CAPITALCOM:US100","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
-      </script>
-    </div>
-  </div>
-
-</div>
-
-
-         
-<!-- MAG 7 CHART -->
-<div class="dash-section">
-  <div class="dash-section-title">// Mag 7</div>
-  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-    <button onclick="loadMag7('NVDA')" class="mag7-btn active" id="mag7-NVDA">NVDA</button>
-    <button onclick="loadMag7('AAPL')" class="mag7-btn" id="mag7-AAPL">AAPL</button>
-    <button onclick="loadMag7('META')" class="mag7-btn" id="mag7-META">META</button>
-    <button onclick="loadMag7('GOOGL')" class="mag7-btn" id="mag7-GOOGL">GOOGL</button>
-    <button onclick="loadMag7('MSFT')" class="mag7-btn" id="mag7-MSFT">MSFT</button>
-    <button onclick="loadMag7('TSLA')" class="mag7-btn" id="mag7-TSLA">TSLA</button>
-    <button onclick="loadMag7('AMZN')" class="mag7-btn" id="mag7-AMZN">AMZN</button>
-  </div>
-<div class="tradingview-widget-container" style="position:relative;overflow:hidden;">
-    <div id="tv_mag7" style="height:600px; width:100%; min-height:600px;"></div>
-    <div class="card-overlay" onclick="const active=document.querySelector('.mag7-btn.active'); if(active) openChart(active.id.replace('mag7-',''));" style="position:absolute;inset:0;z-index:1;cursor:pointer;"></div>
-</div>
-</div>
-
-             <!-- POSITION SIZE CALCULATOR -->
-<div class="dash-section">
-  <div class="dash-section-title">// P&L Calculator</div>
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-    <div>
-      <div class="level-label">Instrument</div>
-      <select id="calc-instrument" style="width:100%; background:var(--panel); border:1px solid var(--border); color:var(--white); font-family:'Space Mono',monospace; font-size:11px; padding:8px; outline:none;">
-        <option value="ES">ES — E-mini S&P</option>
-        <option value="MES">MES — Micro S&P</option>
-        <option value="GC">GC — Gold</option>
-        <option value="MGC">MGC — Micro Gold</option>
-        <option value="NQ">NQ — E-mini Nasdaq</option>
-        <option value="MNQ">MNQ — Micro Nasdaq</option>
-      </select>
-    </div>
-    <div>
-      <div class="level-label">Contracts</div>
-      <input id="calc-contracts-in" type="number" inputmode="decimal" placeholder="2" min="1" style="width:100%; background:var(--panel); border:1px solid var(--border); color:var(--white); font-family:'Space Mono',monospace; font-size:11px; padding:8px; outline:none;"/>
-    </div>
-    <div>
-      <div class="level-label">Entry Price</div>
-      <input id="calc-entry" type="number" inputmode="decimal" placeholder="6374.75" style="width:100%; background:var(--panel); border:1px solid var(--border); color:var(--white); font-family:'Space Mono',monospace; font-size:11px; padding:8px; outline:none;"/>
-    </div>
-    <div>
-      <div class="level-label">Stop Loss Price</div>
-      <input id="calc-stop" type="number" inputmode="decimal" placeholder="6350.20" style="width:100%; background:var(--panel); border:1px solid var(--border); color:var(--white); font-family:'Space Mono',monospace; font-size:11px; padding:8px; outline:none;"/>
-    </div>
-    <div>
-      <div class="level-label">Take Profit Price</div>
-      <input id="calc-tp" type="number" inputmode="decimal" placeholder="6450.00" style="width:100%; background:var(--panel); border:1px solid var(--border); color:var(--white); font-family:'Space Mono',monospace; font-size:11px; padding:8px; outline:none;"/>
-    </div>
-    <div style="display:flex; align-items:flex-end;">
-      <button onclick="calcPnL()" style="width:100%; background:var(--gold); border:none; color:var(--bg); font-family:'Space Mono',monospace; font-size:11px; font-weight:700; padding:8px; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; transition: opacity 0.2s;">CALCULATE</button>
-    </div>
-  </div>
-
-  <div id="calc-result" style="display:none; background:var(--panel); border:1px solid rgba(201,168,76,0.2); padding:16px; margin-top:4px;">
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-      <div style="background:#0A0E14; padding:12px;">
-        <div class="level-label" style="margin-bottom:6px;">If TP Hits 🟢</div>
-        <div id="calc-win" style="font-family:'Space Mono',monospace; font-size:20px; font-weight:700; color:var(--green);">--</div>
-      </div>
-      <div style="background:#0A0E14; padding:12px;">
-        <div class="level-label" style="margin-bottom:6px;">If SL Hits 🔴</div>
-        <div id="calc-loss" style="font-family:'Space Mono',monospace; font-size:20px; font-weight:700; color:var(--red);">--</div>
-      </div>
-    </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
-      <div style="background:#0A0E14; padding:12px;">
-        <div class="level-label" style="margin-bottom:6px;">R:R Ratio</div>
-        <div id="calc-rr" style="font-family:'Space Mono',monospace; font-size:14px; color:var(--gold);">--</div>
-      </div>
-      <div style="background:#0A0E14; padding:12px;">
-        <div class="level-label" style="margin-bottom:6px;">Point Value</div>
-        <div id="calc-pointval" style="font-family:'Space Mono',monospace; font-size:14px; color:var(--text);">--</div>
-      </div>
-      <div style="background:#0A0E14; padding:12px;">
-        <div class="level-label" style="margin-bottom:6px;">Tick Value</div>
-        <div id="calc-tickval" style="font-family:'Space Mono',monospace; font-size:14px; color:var(--text);">--</div>
-      </div>
-    </div>
-  </div>
-</div>
+          <div class="dash-section-title">// Sessions (ET)</div>
+          <div class="sessions-grid">
+            <div class="sess-card"><div class="sess-bar" data-sess-bar="asian"></div><div class="sess-name">Asian</div><div class="sess-hours">6PM–2AM</div><div class="sess-status" data-sess-status="asian">--</div></div>
+            <div class="sess-card"><div class="sess-bar" data-sess-bar="london"></div><div class="sess-name">London</div><div class="sess-hours">2AM–8AM</div><div class="sess-status" data-sess-status="london">--</div></div>
+            <div class="sess-card"><div class="sess-bar" data-sess-bar="pre"></div><div class="sess-name">Pre-Market</div><div class="sess-hours">8AM–9:30AM</div><div class="sess-status" data-sess-status="pre">--</div></div>
+            <div class="sess-card"><div class="sess-bar" data-sess-bar="rth"></div><div class="sess-name">RTH New York</div><div class="sess-hours">9:30AM–4PM</div><div class="sess-status" data-sess-status="rth">--</div></div>
+            </div>
         </div>
-
-                   <div class="orb-wrap">
-          <div class="dash-section-title" style="padding:0;margin-bottom:8px;">// ORB KILLZONE</div>
+        <div class="orb-wrap">
+          <div class="dash-section-title" style="padding:0;margin-bottom:8px;">// ORB Killzone</div>
           <div class="orb-count" id="orbCount">00:00:00</div>
           <div class="orb-lbl" id="orbLbl">Loading...</div>
         </div>
-            
-        <div class="dash-section">
+      </div>
+
+      <div class="dash-section">
+        <div class="dash-section-title">// Instruments</div>
+        <div class="price-grid">
+      <div class="price-card">
+        <div class="card-overlay" onclick="openChart('GC')" role="button" tabindex="0" aria-label="Open full Gold chart"></div>
+        <div class="price-badge">GOLD</div>
+        <div class="price-sym">GC</div>
+        <div class="tradingview-widget-container" style="height:80px;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"TVC:GOLD","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
+          </script>
+        </div>
+        <div class="open-hint">EXPAND ↗</div>
+      </div>
+      <div class="price-card">
+        <div class="card-overlay" onclick="openChart('SI')" role="button" tabindex="0" aria-label="Open full Silver chart"></div>
+        <div class="price-badge">SILVER</div>
+        <div class="price-sym">SI</div>
+        <div class="tradingview-widget-container" style="height:80px;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"TVC:SILVER","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
+          </script>
+        </div>
+        <div class="open-hint">EXPAND ↗</div>
+      </div>
+      <div class="price-card">
+        <div class="card-overlay" onclick="openChart('ES')" role="button" tabindex="0" aria-label="Open full S&amp;P 500 chart"></div>
+        <div class="price-badge">S&amp;P</div>
+        <div class="price-sym">ES</div>
+        <div class="tradingview-widget-container" style="height:80px;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"CAPITALCOM:US500","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
+          </script>
+        </div>
+        <div class="open-hint">EXPAND ↗</div>
+      </div>
+      <div class="price-card">
+        <div class="card-overlay" onclick="openChart('CL')" role="button" tabindex="0" aria-label="Open full Crude Oil chart"></div>
+        <div class="price-badge">CRUDE</div>
+        <div class="price-sym">CL</div>
+        <div class="tradingview-widget-container" style="height:80px;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"TVC:USOIL","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
+          </script>
+        </div>
+        <div class="open-hint">EXPAND ↗</div>
+      </div>
+      <div class="price-card">
+        <div class="card-overlay" onclick="openChart('NQ')" role="button" tabindex="0" aria-label="Open full Nasdaq 100 chart"></div>
+        <div class="price-badge">NASDAQ</div>
+        <div class="price-sym">NQ</div>
+        <div class="tradingview-widget-container" style="height:80px;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"CAPITALCOM:US100","width":"100%","height":120,"locale":"en","dateRange":"1D","colorTheme":"dark","isTransparent":true,"autosize":false,"largeChartUrl":""}
+          </script>
+        </div>
+        <div class="open-hint">EXPAND ↗</div>
+      </div>
+        </div>
+      </div>
+
+      <div class="dash-cols">
+        <div class="dash-col">
+          <!-- KEY LEVELS -->
           <div class="dash-section">
-  <div class="dash-section">
-  <div class="dash-section-title">// Key Levels <span style="font-size:9px; color:var(--muted); font-family:'Space Mono',monospace;">INTRADAY</span></div>
-  <div style="font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); margin-bottom:12px; letter-spacing:0.05em;">Liquidity Hunt</div>
-
-<!-- ES LEVELS -->
-  <div style="font-family:'Space Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; margin:0 0 10px;">ES &nbsp;/&nbsp; MES</div>
-  <div class="levels-grid" style="margin-bottom:20px;">
-    <div class="level-card"><div class="level-label">Prev Day High</div><div class="level-val" id="kl-ES-PDH" contenteditable="true">7,584.25</div></div>
-    <div class="level-card"><div class="level-label">Prev Day Low</div><div class="level-val" id="kl-ES-PDL" contenteditable="true">7,534.00</div></div>
-    <div class="level-card"><div class="level-label">Overnight High</div><div class="level-val" id="kl-ES-ONH" contenteditable="true">7,532.25</div></div>
-    <div class="level-card"><div class="level-label">Overnight Low</div><div class="level-val" id="kl-ES-ONL" contenteditable="true">7,475.50</div></div>
-    <div class="level-card"><div class="level-label">Weekly High</div><div class="level-val" id="kl-ES-WH" contenteditable="true">7,480.75</div></div>
-    <div class="level-card"><div class="level-label">Weekly Low</div><div class="level-val" id="kl-ES-WL" contenteditable="true">7,231.25</div></div>
-  </div>
-
-  <!-- GC LEVELS -->
-  <div style="font-family:'Space Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; margin:0 0 10px;">GC &nbsp;/&nbsp; MGC</div>
-  <div class="levels-grid" style="margin-bottom:20px;">
-    <div class="level-card"><div class="level-label">Prev Day High</div><div class="level-val" id="kl-GC-PDH" contenteditable="true">4,391.20</div></div>
-    <div class="level-card"><div class="level-label">Prev Day Low</div><div class="level-val" id="kl-GC-PDL" contenteditable="true">4,284.30</div></div>
-    <div class="level-card"><div class="level-label">HTF Trigger</div><div class="level-val" id="kl-GC-ONH" contenteditable="true">--</div></div>
-    <div class="level-card"><div class="level-label">Point of Control</div><div class="level-val" id="kl-GC-ONL" contenteditable="true">4,355.80</div></div>
-    <div class="level-card"><div class="level-label">Weekly High</div><div class="level-val" id="kl-GC-WH" contenteditable="true">4,391.20</div></div>
-    <div class="level-card"><div class="level-label">Weekly Low</div><div class="level-val" id="kl-GC-WL" contenteditable="true">4,056.80</div></div>
-  </div>
-
-  <!-- NQ LEVELS -->
-  <div style="font-family:'Space Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; margin:0 0 10px;">NQ &nbsp;/&nbsp; MNQ</div>
-  <div class="levels-grid">
-    <div class="level-card"><div class="level-label">Prev Day High</div><div class="level-val" id="kl-NQ-PDH" contenteditable="true">30,192.25</div></div>
-    <div class="level-card"><div class="level-label">Prev Day Low</div><div class="level-val" id="kl-NQ-PDL" contenteditable="true">29,876.00</div></div>
-    <div class="level-card"><div class="level-label">Overnight High</div><div class="level-val" id="kl-NQ-ONH" contenteditable="true">30,247.75</div></div>
-    <div class="level-card"><div class="level-label">Overnight Low</div><div class="level-val" id="kl-NQ-ONL" contenteditable="true">30,056.00</div></div>
-    <div class="level-card"><div class="level-label">Weekly High</div><div class="level-val" id="kl-NQ-WH" contenteditable="true">30,377.50</div></div>
-    <div class="level-card"><div class="level-label">Weekly Low</div><div class="level-val" id="kl-NQ-WL" contenteditable="true">29,745.75</div></div>
-  </div>
-<br>
-      <!-- CL  LEVELS -->
-  <div style="font-family:'Space Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:0.15em; text-transform:uppercase; margin:0 0 10px;">CL &nbsp;/&nbsp; MCL</div>
-  <div class="levels-grid">
-    <div class="level-card"><div class="level-label">Prev Day High</div><div class="level-val" id="kl-CL-PDH" contenteditable="true">93.65</div></div>
-    <div class="level-card"><div class="level-label">Prev Day Low</div><div class="level-val" id="kl-CL-PDL" contenteditable="true">87.74</div></div>
-    <div class="level-card"><div class="level-label">HTF Trigger</div><div class="level-val" id="kl-CL-ONH" contenteditable="true">--</div></div>
-    <div class="level-card"><div class="level-label">Point of Control</div><div class="level-val" id="kl-CL-ONL" contenteditable="true">90.12</div></div>
-    <div class="level-card"><div class="level-label">Weekly High</div><div class="level-val" id="kl-CL-WH" contenteditable="true">105.18</div></div>
-    <div class="level-card"><div class="level-label">Weekly Low</div><div class="level-val" id="kl-CL-WL" contenteditable="true">94.70</div></div>
-  </div>
-</div>
-          <!-- EARNINGS CALENDAR -->
-<div class="dash-section" style="border-top:1px solid var(--border);">
-  <div class="dash-section-title">// Earnings This Week</div>
-  <div id="earningsCalendar" style="display:flex; flex-direction:column; gap:8px;">
-    <div style="font-family:'Space Mono',monospace; font-size:10px; color:var(--muted);">Loading...</div>
-  </div>
-</div>
-
-        </div>
-        </div>
-           
-
-            <!-- BREAKING NEWS -->
-<div class="dash-section">
-  <div class="dash-section-title">// Breaking News</div>
-  <div id="newsFeed" style="display:flex; flex-direction:column; gap:10px; max-height:320px; overflow-y:auto;">
-    <div style="font-family:'Space Mono',monospace; font-size:10px; color:var(--muted);">Loading headlines...</div>
-  </div>
-</div>
-            <!-- FEAR & GREED -->
-<div class="dash-section">
-  <div class="dash-section-title">// Fear & Greed</div>
-  <div style="text-align:center; padding:10px 0;">
-    <div id="fgNum" style="font-family:'Syne',sans-serif; font-size:48px; font-weight:800; color:var(--gold); line-height:1;">--</div>
-    <div id="fgLbl" style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.15em; color:var(--muted); margin:6px 0 16px;">--</div>
-    <div style="position:relative; height:10px; background:linear-gradient(90deg,#e74c3c,#e67e22,#f1c40f,#2ecc71); border-radius:5px; margin-bottom:8px;">
-      <div id="fgNeedle" style="position:absolute; top:-4px; width:4px; height:18px; background:var(--white); border-radius:2px; transform:translateX(-50%); left:50%; transition:left 0.5s;"></div>
+            <div class="dash-section-title">// Key Levels · Intraday</div>
+            <div class="levels-updated">Liquidity Hunt · updated before each session</div>
+    <div class="levels-head">ES &nbsp;/&nbsp; MES</div>
+    <div class="levels-grid">
+      <div class="level-card"><div class="level-label">Prev Day High</div><div class="level-val" id="kl-ES-PDH" contenteditable="true">7,584.25</div></div>
+      <div class="level-card"><div class="level-label">Prev Day Low</div><div class="level-val" id="kl-ES-PDL" contenteditable="true">7,534.00</div></div>
+      <div class="level-card"><div class="level-label">Overnight High</div><div class="level-val" id="kl-ES-ONH" contenteditable="true">7,532.25</div></div>
+      <div class="level-card"><div class="level-label">Overnight Low</div><div class="level-val" id="kl-ES-ONL" contenteditable="true">7,475.50</div></div>
+      <div class="level-card"><div class="level-label">Weekly High</div><div class="level-val" id="kl-ES-WH" contenteditable="true">7,480.75</div></div>
+      <div class="level-card"><div class="level-label">Weekly Low</div><div class="level-val" id="kl-ES-WL" contenteditable="true">7,231.25</div></div>
     </div>
-    <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.1em;">
-      <span>FEAR</span><span>NEUTRAL</span><span>GREED</span>
+    <div class="levels-head">NQ &nbsp;/&nbsp; MNQ</div>
+    <div class="levels-grid">
+      <div class="level-card"><div class="level-label">Prev Day High</div><div class="level-val" id="kl-NQ-PDH" contenteditable="true">30,192.25</div></div>
+      <div class="level-card"><div class="level-label">Prev Day Low</div><div class="level-val" id="kl-NQ-PDL" contenteditable="true">29,876.00</div></div>
+      <div class="level-card"><div class="level-label">Overnight High</div><div class="level-val" id="kl-NQ-ONH" contenteditable="true">30,247.75</div></div>
+      <div class="level-card"><div class="level-label">Overnight Low</div><div class="level-val" id="kl-NQ-ONL" contenteditable="true">30,056.00</div></div>
+      <div class="level-card"><div class="level-label">Weekly High</div><div class="level-val" id="kl-NQ-WH" contenteditable="true">30,377.50</div></div>
+      <div class="level-card"><div class="level-label">Weekly Low</div><div class="level-val" id="kl-NQ-WL" contenteditable="true">29,745.75</div></div>
     </div>
-  </div>
-</div>
-        <div class="cal-wrap">
-          <div class="cal-wrap">
-          <div class="dash-section-title" style="padding:0;margin-bottom:12px;">// Economic Calendar</div>
-          <iframe 
-            src="https://sslecal2.investing.com?columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous&category=_employment,_economicActivity,_inflation,_credit,_centralBanks&importance=3&features=datepicker,timezone&countries=5&calType=week&timeZone=8&lang=1" 
-            width="100%" 
-            height="400" 
-            frameborder="0" 
-            allowtransparency="true" 
-            marginwidth="0" 
-            marginheight="0"
-            style="border:none; background:transparent;">
-          </iframe>
+    <div class="levels-head">GC &nbsp;/&nbsp; MGC</div>
+    <div class="levels-grid">
+      <div class="level-card"><div class="level-label">Prev Day High</div><div class="level-val" id="kl-GC-PDH" contenteditable="true">4,391.20</div></div>
+      <div class="level-card"><div class="level-label">Prev Day Low</div><div class="level-val" id="kl-GC-PDL" contenteditable="true">4,284.30</div></div>
+      <div class="level-card"><div class="level-label">HTF Trigger</div><div class="level-val" id="kl-GC-ONH" contenteditable="true">--</div></div>
+      <div class="level-card"><div class="level-label">Point of Control</div><div class="level-val" id="kl-GC-ONL" contenteditable="true">4,355.80</div></div>
+      <div class="level-card"><div class="level-label">Weekly High</div><div class="level-val" id="kl-GC-WH" contenteditable="true">4,391.20</div></div>
+      <div class="level-card"><div class="level-label">Weekly Low</div><div class="level-val" id="kl-GC-WL" contenteditable="true">4,056.80</div></div>
+    </div>
+    <div class="levels-head">CL &nbsp;/&nbsp; MCL</div>
+    <div class="levels-grid">
+      <div class="level-card"><div class="level-label">Prev Day High</div><div class="level-val" id="kl-CL-PDH" contenteditable="true">93.65</div></div>
+      <div class="level-card"><div class="level-label">Prev Day Low</div><div class="level-val" id="kl-CL-PDL" contenteditable="true">87.74</div></div>
+      <div class="level-card"><div class="level-label">HTF Trigger</div><div class="level-val" id="kl-CL-ONH" contenteditable="true">--</div></div>
+      <div class="level-card"><div class="level-label">Point of Control</div><div class="level-val" id="kl-CL-ONL" contenteditable="true">90.12</div></div>
+      <div class="level-card"><div class="level-label">Weekly High</div><div class="level-val" id="kl-CL-WH" contenteditable="true">105.18</div></div>
+      <div class="level-card"><div class="level-label">Weekly Low</div><div class="level-val" id="kl-CL-WL" contenteditable="true">94.70</div></div>
+    </div>
+          </div>
+
+          <!-- MAG 7 CHART -->
+          <div class="dash-section">
+            <div class="dash-section-title">// Mag 7</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button type="button" onclick="loadMag7('NVDA')" class="mag7-btn active" id="mag7-NVDA">NVDA</button>
+        <button type="button" onclick="loadMag7('AAPL')" class="mag7-btn" id="mag7-AAPL">AAPL</button>
+        <button type="button" onclick="loadMag7('META')" class="mag7-btn" id="mag7-META">META</button>
+        <button type="button" onclick="loadMag7('GOOGL')" class="mag7-btn" id="mag7-GOOGL">GOOGL</button>
+        <button type="button" onclick="loadMag7('MSFT')" class="mag7-btn" id="mag7-MSFT">MSFT</button>
+        <button type="button" onclick="loadMag7('TSLA')" class="mag7-btn" id="mag7-TSLA">TSLA</button>
+        <button type="button" onclick="loadMag7('AMZN')" class="mag7-btn" id="mag7-AMZN">AMZN</button>
         </div>
+            <div style="position:relative; overflow:hidden;">
+              <div id="tv_mag7" style="width:100%; min-height:380px;"></div>
+              <div class="card-overlay" onclick="const a=document.querySelector('.mag7-btn.active'); if(a) openChart(a.id.replace('mag7-',''));" role="button" tabindex="0" aria-label="Open full-screen chart"></div>
+            </div>
+          </div>
+
+          <!-- ECONOMIC CALENDAR -->
+          <div class="dash-section">
+            <div class="dash-section-title">// Economic Calendar</div>
+            <iframe title="Economic calendar" loading="lazy"
+              src="https://sslecal2.investing.com?columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous&category=_employment,_economicActivity,_inflation,_credit,_centralBanks&importance=3&features=datepicker,timezone&countries=5&calType=week&timeZone=8&lang=1"
+              width="100%" height="460" frameborder="0" allowtransparency="true" marginwidth="0" marginheight="0"
+              style="border:none; background:transparent;"></iframe>
+          </div>
         </div>
+
+        <div class="dash-col">
+          <!-- P&L CALCULATOR -->
+          <div class="dash-section">
+            <div class="dash-section-title">// P&amp;L Calculator</div>
+            <form class="calc-grid" onsubmit="event.preventDefault(); calcPnL();">
+              <label style="grid-column:1 / -1;">
+                <div class="level-label">Instrument</div>
+                <select id="calc-instrument" class="calc-input">
+                  <option value="ES">ES — E-mini S&amp;P</option>
+                  <option value="MES">MES — Micro S&amp;P</option>
+                  <option value="NQ">NQ — E-mini Nasdaq</option>
+                  <option value="MNQ">MNQ — Micro Nasdaq</option>
+                  <option value="GC">GC — Gold</option>
+                  <option value="MGC">MGC — Micro Gold</option>
+                </select>
+              </label>
+              <label><div class="level-label">Contracts</div><input id="calc-contracts-in" class="calc-input" type="number" inputmode="decimal" placeholder="2" min="1" step="1"></label>
+              <label><div class="level-label">Entry Price</div><input id="calc-entry" class="calc-input" type="number" inputmode="decimal" placeholder="6374.75" step="any"></label>
+              <label><div class="level-label">Stop Loss</div><input id="calc-stop" class="calc-input" type="number" inputmode="decimal" placeholder="6350.25" step="any"></label>
+              <label><div class="level-label">Take Profit</div><input id="calc-tp" class="calc-input" type="number" inputmode="decimal" placeholder="6450.00" step="any"></label>
+              <button type="submit" class="calc-btn" style="grid-column:1 / -1;">Calculate</button>
+            </form>
+            <div class="calc-error" id="calc-error" role="alert"></div>
+            <div class="calc-result" id="calc-result">
+              <div class="calc-row" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
+                <div class="calc-cell"><div class="level-label">If TP Hits</div><div class="calc-big" id="calc-win" style="color:var(--green);">--</div></div>
+                <div class="calc-cell"><div class="level-label">If SL Hits</div><div class="calc-big" id="calc-loss" style="color:var(--red);">--</div></div>
+              </div>
+              <div class="calc-row" style="grid-template-columns:1fr 1fr 1fr;">
+                <div class="calc-cell"><div class="level-label">R:R</div><div class="calc-small" id="calc-rr" style="color:var(--gold);">--</div></div>
+                <div class="calc-cell"><div class="level-label">Point Value</div><div class="calc-small" id="calc-pointval">--</div></div>
+                <div class="calc-cell"><div class="level-label">Tick Value</div><div class="calc-small" id="calc-tickval">--</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FEAR & GREED -->
+          <div class="dash-section">
+            <div class="dash-section-title">// Fear &amp; Greed</div>
+            <div style="text-align:center; padding:6px 0;">
+              <div id="fgNum" style="font-family:'Syne',sans-serif; font-size:48px; font-weight:800; color:var(--gold); line-height:1;">--</div>
+              <div id="fgLbl" style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.15em; color:var(--muted); margin:6px 0 16px;">--</div>
+              <div style="position:relative; height:10px; background:linear-gradient(90deg,#e74c3c,#e67e22,#f1c40f,#2ecc71); border-radius:5px; margin-bottom:8px;">
+                <div id="fgNeedle" style="position:absolute; top:-4px; width:4px; height:18px; background:var(--white); border-radius:2px; transform:translateX(-50%); left:50%; transition:left 0.5s;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.1em;">
+                <span>FEAR</span><span>NEUTRAL</span><span>GREED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- EARNINGS -->
+          <div class="dash-section">
+            <div class="dash-section-title">// Earnings This Week</div>
+            <div id="earningsCalendar" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="dash-empty">Loading...</div>
+            </div>
+          </div>
+
+          <!-- BREAKING NEWS -->
+          <div class="dash-section">
+            <div class="dash-section-title">// Breaking News</div>
+            <div id="newsFeed" style="display:flex; flex-direction:column; max-height:420px; overflow-y:auto;">
+              <div class="dash-empty">Loading headlines...</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2055,278 +2090,245 @@ draw();
 </div>
 
 <script>
-    function updateNavTime() {
-    const est = new Date(new Date().toLocaleString('en-US', {timeZone:'America/New_York'}));
-    const h = String(est.getHours()).padStart(2,'0');
-    const m = String(est.getMinutes()).padStart(2,'0');
-    const s = String(est.getSeconds()).padStart(2,'0');
-    const el = document.getElementById('navTime');
-    if(el) el.textContent = h + ':' + m + ':' + s + ' EST';
+  // ---------- Clock, sessions & ORB (all times New York / ET) ----------
+  const pad = n => String(n).padStart(2, '0');
+  const nowET = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  const fmtHMS = sec => pad(Math.floor(sec / 3600)) + ':' + pad(Math.floor(sec % 3600 / 60)) + ':' + pad(sec % 60);
+
+  // CME futures: closed Friday 5PM ET through Sunday 6PM ET
+  function isWeekend(et) {
+    const d = et.getDay(), h = et.getHours();
+    return d === 6 || (d === 5 && h >= 17) || (d === 0 && h < 18);
   }
-  setInterval(updateNavTime, 1000);
-  updateNavTime();
- function openDash(){
+
+  const SESSIONS = [
+    { id: 'asian',  s: 18 * 60,      e: 2 * 60 },   // wraps midnight
+    { id: 'london', s: 2 * 60,       e: 8 * 60 },
+    { id: 'pre',    s: 8 * 60,       e: 9 * 60 + 30 },
+    { id: 'rth',    s: 9 * 60 + 30,  e: 16 * 60 },
+  ];
+
+  function sessionState(x, mins, weekend) {
+    if (weekend) return 'closed';
+    const open = x.s > x.e ? (mins >= x.s || mins < x.e) : (mins >= x.s && mins < x.e);
+    if (open) return 'open';
+    const until = (x.s - mins + 1440) % 1440;
+    return until > 0 && until <= 30 ? 'soon' : 'closed';
+  }
+
+  function updateSessions(et) {
+    const mins = et.getHours() * 60 + et.getMinutes();
+    const weekend = isWeekend(et);
+    SESSIONS.forEach(x => {
+      const st = sessionState(x, mins, weekend);
+      const text = st === 'open' ? 'OPEN' : st === 'soon' ? 'OPENS SOON' : 'CLOSED';
+      document.querySelectorAll('[data-sess-bar="' + x.id + '"]').forEach(el => el.className = 'sess-bar ' + st);
+      document.querySelectorAll('[data-sess-status="' + x.id + '"]').forEach(el => { el.className = 'sess-status ' + st; el.textContent = text; });
+    });
+    document.querySelectorAll('#pulseNote, #dashNote').forEach(el => el.classList.toggle('show', weekend));
+  }
+
+  // Seconds until the next weekday 8:00 AM ET
+  function secsToNextORB(et) {
+    const t = new Date(et);
+    t.setHours(8, 0, 0, 0);
+    if (t <= et) t.setDate(t.getDate() + 1);
+    while (t.getDay() === 0 || t.getDay() === 6) t.setDate(t.getDate() + 1);
+    return Math.round((t - et) / 1000);
+  }
+
+  function updateORB(et) {
+    const t = et.getHours() * 3600 + et.getMinutes() * 60 + et.getSeconds();
+    const weekday = et.getDay() >= 1 && et.getDay() <= 5;
+    let count, color, label;
+    if (weekday && t >= 28800 && t < 29700) {
+      count = fmtHMS(29700 - t); color = 'var(--cyan)'; label = 'ORB active · range locks at 8:15';
+    } else if (weekday && t >= 29700 && t < 39600) {
+      count = fmtHMS(39600 - t); color = 'var(--green)'; label = 'trading window open';
+    } else {
+      count = fmtHMS(secsToNextORB(et)); color = 'var(--gold)'; label = 'until the next 8AM ORB';
+    }
+    [['orbCount', 'orbLbl'], ['pulseOrbCount', 'pulseOrbLbl']].forEach(([c, l]) => {
+      const ce = document.getElementById(c), le = document.getElementById(l);
+      if (ce) { ce.textContent = count; ce.style.color = color; }
+      if (le) le.textContent = label;
+    });
+  }
+
+  function tick() {
+    const et = nowET();
+    const hms = pad(et.getHours()) + ':' + pad(et.getMinutes()) + ':' + pad(et.getSeconds()) + ' ET';
+    ['navTime', 'dashTime', 'pulseClock'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = hms; });
+    updateSessions(et);
+    updateORB(et);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---------- Dashboard open / close (also opens from toptickgorilla.com/#dashboard) ----------
+  function openDash() {
     document.getElementById('dashOverlay').classList.add('active');
-    document.body.style.overflow='hidden';
+    document.body.style.overflow = 'hidden';
     initMag7();
-}
-  function closeDash(){document.getElementById('dashOverlay').classList.remove('active');document.body.style.overflow='';}
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDash();});
-  function updateDashClock(){const est=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));const pad=n=>String(n).padStart(2,'0');const el=document.getElementById('dashTime');if(el)el.textContent=pad(est.getHours())+':'+pad(est.getMinutes())+':'+pad(est.getSeconds())+' EST';updateSessions(est);updateORB(est);}
-  setInterval(updateDashClock,1000);updateDashClock();
-  function updateSessions(est){const mins=est.getHours()*60+est.getMinutes();[{id:'asian',o:true,s:18*60,e:26*60},{id:'london',o:false,s:2*60,e:8*60},{id:'pre',o:false,s:8*60,e:9*60+30},{id:'rth',o:false,s:9*60+30,e:16*60}].forEach(x=>{const bar=document.getElementById('sb-'+x.id);const stat=document.getElementById('ss-'+x.id);if(!bar||!stat)return;const open=x.o?(mins>=18*60||mins<2*60):(mins>=x.s&&mins<x.e);const soon=!open&&(x.id==='asian'?mins>=17*60+30:x.id==='london'?(mins>=1*60+30&&mins<2*60):x.id==='pre'?(mins>=7*60+30&&mins<8*60):(mins>=9*60&&mins<9*60+30));if(open){bar.className='sess-bar open';stat.className='sess-status open';stat.textContent='OPEN';}else if(soon){bar.className='sess-bar soon';stat.className='sess-status soon';stat.textContent='OPENS SOON';}else{bar.className='sess-bar closed';stat.className='sess-status closed';stat.textContent='CLOSED';}});}
-  function updateORB(est){const t=est.getHours()*3600+est.getMinutes()*60+est.getSeconds();const c=document.getElementById('orbCount'),l=document.getElementById('orbLbl');if(!c||!l)return;const fmt=s=>String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(t<28800){c.textContent=fmt(28800-t);c.style.color='var(--gold)';l.textContent='until 8AM ORB opens';}else if(t<29700){c.textContent=fmt(29700-t);c.style.color='var(--cyan)';l.textContent='ORB ACTIVE';}else if(t<39600){c.textContent=fmt(39600-t);c.style.color='var(--green)';l.textContent='trading window open';}else{c.textContent='CLOSED';c.style.color='var(--muted)';l.textContent='session over';}}
-  // Real price data via Yahoo Finance (15min delayed)
-  const syms = ['GC','MGC','ES','MES','NQ','MNQ'];
-  const base = {GC:4521.2,MGC:4521.2,ES:6398.00,MES:6651.00,NQ:23254.25,MNQ:21480};
-  const spk = {};syms.forEach(s=>{spk[s]=Array.from({length:20},()=>base[s]+(Math.random()-.5)*base[s]*0.002);});
-
-  function dSpk(sym,d,up){
-    const svg=document.getElementById('sp-'+sym);
-    if(!svg)return;
-    const mn=Math.min(...d),mx=Math.max(...d),r=mx-mn||1;
-    svg.innerHTML='<polyline points="'+d.map((v,i)=>((i/(d.length-1))*100)+','+(24-((v-mn)/r)*20-2)).join(' ')+'" fill="none" stroke="'+(up?'#00FF88':'#FF4466')+'" stroke-width="1.5" opacity="0.6"/>';
+    if (location.hash !== '#dashboard') history.replaceState(null, '', '#dashboard');
   }
-
-  function updateCard(sym, price, prevClose) {
-    const diff = price - prevClose;
-    const pct = (diff/prevClose*100).toFixed(2);
-    const up = diff >= 0;
-    spk[sym].push(price); spk[sym].shift();
-    const pv=document.getElementById('pv-'+sym);
-    const pc=document.getElementById('pc-'+sym);
-    const cd=document.getElementById('card-'+sym);
-    if(pv) pv.textContent = price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-    if(pc){ pc.textContent=(up?'+':'')+diff.toFixed(2)+' ('+(up?'+':'')+pct+'%)'; pc.className='price-chg '+(up?'up':'down'); }
-    if(cd) cd.className='price-card '+(up?'up':'down');
-    dSpk(sym, spk[sym], up);
+  function closeDash() {
+    document.getElementById('dashOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+    if (location.hash === '#dashboard') history.replaceState(null, '', location.pathname + location.search);
   }
-
-  const POLYGON_KEY = 'v2kgQt15UrDqzipt7pq29k3j6eGJd4aK';
-
-  async function fetchPrices() {
-    try {
-const symbols = {
-  'ES': 'ES',
-  'GC': 'GC',
-  'NQ': 'NQ',
-  'CL': 'CL',
-  'SI': 'SI',
-  'LE': 'LE',
-};
-
-      const results = await Promise.all(
-        Object.entries(symbols).map(async ([sym, ticker]) => {
-          const url = `https://api.polygon.io/v3/snapshot?ticker.any_of=${ticker}&apiKey=${POLYGON_KEY}`;
-          const res = await fetch(url);
-          const data = await res.json();
-          return { sym, data };
-        })
-      );
-
-      results.forEach(({ sym, data }) => {
-        if(!data.results) return;
-        const q = data.results;
-        const price = q.day?.close || q.prevDay?.close;
-        const prev  = q.prevDay?.close;
-        const high  = q.day?.high  || q.prevDay?.high;
-        const low   = q.day?.low   || q.prevDay?.low;
-        const open  = q.day?.open  || q.prevDay?.open;
-
-        if(!price || !prev) return;
-
-        // Update price cards
-        updateCard(sym, price, prev);
-        updateCard('M'+sym, price, prev);
-        updateTicker(sym, price, prev);
-
-        // Update key levels
-        const kl = ['ES','GC','NQ'].includes(sym) ? sym : null;
-        if(kl) {
-          const fmt = n => n ? parseFloat(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) : '--';
-          const pdh = document.getElementById(`kl-${kl}-PDH`);
-          const pdl = document.getElementById(`kl-${kl}-PDL`);
-          const onh = document.getElementById(`kl-${kl}-ONH`);
-          const onl = document.getElementById(`kl-${kl}-ONL`);
-          const wh  = document.getElementById(`kl-${kl}-WH`);
-          const wl  = document.getElementById(`kl-${kl}-WL`);
-          if(pdh) pdh.textContent = fmt(q.prevDay?.high);
-          if(pdl) pdl.textContent = fmt(q.prevDay?.low);
-          if(onh) onh.textContent = fmt(high);
-          if(onl) onl.textContent = fmt(low);
-          if(wh)  wh.textContent  = fmt(q.prevDay?.high);
-          if(wl)  wl.textContent  = fmt(q.prevDay?.low);
-        }
-      });
-
-      console.log('Prices updated via Polygon');
-
-    } catch(err) {
-      console.log('Polygon fetch failed, using simulation:', err);
-      syms.forEach(sym => {
-        const last = spk[sym][spk[sym].length-1];
-        const np = last + (Math.random()-.48)*last*0.0003;
-        updateCard(sym, np, base[sym]);
-      });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!closeChart()) closeDash();   // close the full-screen chart first, then the dashboard
+  });
+  // Keyboard support for the click-to-expand chart overlays
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card-overlay')) {
+      e.preventDefault(); e.target.click();
     }
-  }
-function updateTicker(sym, price, prev) {
-    const diff = price - prev;
-    const pct = (diff/prev*100).toFixed(2);
-    const up = diff >= 0;
-    const sign = up ? '+' : '';
-    const cls = up ? 'ticker-up' : 'ticker-down';
-    const txt = `${sign}${pct}%`;
-    const fmt = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-    [sym, sym+'2'].forEach(id => {
-      const priceEl = document.getElementById(`tick-${id}`);
-      const chgEl = document.getElementById(`tick-${id}-chg`);
-      if(priceEl) priceEl.textContent = fmt(price);
-      if(chgEl) { chgEl.textContent = txt; chgEl.className = cls; }
-   });
-  }
+  });
+  if (location.hash === '#dashboard') window.addEventListener('load', openDash);
 
-  window.addEventListener('load', () => {
-    fetchPrices();
-    setInterval(fetchPrices, 900000);
-});
-
-function fetchFearGreed() {
-    // Update score daily — check: https://edition.cnn.com/markets/fear-and-greed
+  // ---------- Fear & Greed (set manually; source: https://edition.cnn.com/markets/fear-and-greed) ----------
+  function renderFearGreed() {
     const score = 41;
-    const num    = document.getElementById('fgNum');
-    const lbl    = document.getElementById('fgLbl');
+    const num = document.getElementById('fgNum');
+    const lbl = document.getElementById('fgLbl');
     const needle = document.getElementById('fgNeedle');
-    if(num) num.textContent = score;
-    if(needle) needle.style.left = score + '%';
-    if(lbl) {
-      if(score < 25){ lbl.textContent='EXTREME FEAR'; lbl.style.color='var(--red)'; }
-      else if(score < 45){ lbl.textContent='FEAR'; lbl.style.color='#FF8844'; }
-      else if(score < 55){ lbl.textContent='NEUTRAL'; lbl.style.color='var(--text)'; }
-      else if(score < 75){ lbl.textContent='GREED'; lbl.style.color='var(--gold)'; }
-      else { lbl.textContent='EXTREME GREED'; lbl.style.color='var(--green)'; }
-    }
+    if (num) num.textContent = score;
+    if (needle) needle.style.left = score + '%';
+    if (!lbl) return;
+    const bands = [[25, 'EXTREME FEAR', 'var(--red)'], [45, 'FEAR', '#FF8844'], [55, 'NEUTRAL', 'var(--text)'], [75, 'GREED', 'var(--gold)'], [101, 'EXTREME GREED', 'var(--green)']];
+    const [, text, color] = bands.find(([max]) => score < max);
+    lbl.textContent = text; lbl.style.color = color;
   }
-  fetchFearGreed();
-  
-  // Draw initial sparklines
-  syms.forEach(s=>dSpk(s,spk[s],true));
-const FINNHUB_KEY = 'd74colpr01qno4q19e5gd74colpr01qno4q19e60';
+  renderFearGreed();
+
+  // ---------- Earnings & news (Finnhub) ----------
+  const FINNHUB_KEY = 'd74colpr01qno4q19e5gd74colpr01qno4q19e60';
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const emptyMsg = t => '<div class="dash-empty">' + t + '</div>';
 
   async function fetchEarnings() {
+    const container = document.getElementById('earningsCalendar');
+    if (!container) return;
     try {
       const today = new Date();
-      const fromDate = today.toISOString().split('T')[0];
-      const toDate = new Date(today.getTime() + 7*24*60*60*1000).toISOString().split('T')[0];
-      const url = `https://finnhub.io/api/v1/calendar/earnings?from=${fromDate}&to=${toDate}&token=${FINNHUB_KEY}`;
-      const res = await fetch(url);
+      const from = today.toISOString().split('T')[0];
+      const to = new Date(today.getTime() + 7 * 864e5).toISOString().split('T')[0];
+      const res = await fetch(`https://finnhub.io/api/v1/calendar/earnings?from=${from}&to=${to}&token=${FINNHUB_KEY}`);
       const data = await res.json();
-      const container = document.getElementById('earningsCalendar');
-      if(!container) return;
-      const earnings = data.earningsCalendar;
-      if(!earnings || earnings.length === 0) {
-        container.innerHTML = '<div style="font-family:\'Space Mono\',monospace; font-size:10px; color:var(--muted);">No earnings this week</div>';
-        return;
-      }
-      const major = earnings
-        .filter(e => e.symbol && e.revenueEstimate > 1000000000)
-        .sort((a,b) => new Date(a.date) - new Date(b.date))
+      const major = (data.earningsCalendar || [])
+        .filter(e => e.symbol && e.revenueEstimate > 1e9)
+        .sort((a, b) => new Date(a.date) - new Date(b.date))
         .slice(0, 10);
+      if (!major.length) { container.innerHTML = emptyMsg('No major earnings this week'); return; }
       container.innerHTML = major.map(e => {
-        const epsEst = e.epsEstimate ? '$'+parseFloat(e.epsEstimate).toFixed(2) : '--';
-        const epsAct = e.epsActual ? '$'+parseFloat(e.epsActual).toFixed(2) : '--';
-        const revEst = e.revenueEstimate ? '$'+(e.revenueEstimate/1e9).toFixed(1)+'B' : '--';
-        const beat = e.epsActual && e.epsEstimate && e.epsActual > e.epsEstimate;
-        const miss = e.epsActual && e.epsEstimate && e.epsActual < e.epsEstimate;
-        const dateStr = new Date(e.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+        const epsEst = e.epsEstimate != null ? '$' + parseFloat(e.epsEstimate).toFixed(2) : '--';
+        const epsAct = e.epsActual != null ? '$' + parseFloat(e.epsActual).toFixed(2) : '--';
+        const revEst = e.revenueEstimate ? '$' + (e.revenueEstimate / 1e9).toFixed(1) + 'B' : '--';
+        const beat = e.epsActual != null && e.epsEstimate != null && e.epsActual > e.epsEstimate;
+        const miss = e.epsActual != null && e.epsEstimate != null && e.epsActual < e.epsEstimate;
+        const dateStr = new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const when = e.hour === 'bmo' ? ' · Pre-Market' : e.hour === 'amc' ? ' · After Close' : '';
         return `<div class="earnings-item">
-          <div class="earnings-sym">${e.symbol}</div>
-          <div class="earnings-date">${dateStr} ${e.hour==='bmo'?'· Pre-Market':e.hour==='amc'?'· After Close':''}</div>
+          <div class="earnings-sym">${esc(e.symbol)}</div>
+          <div class="earnings-date">${dateStr}${when}</div>
           <div class="earnings-grid">
             <div class="earnings-stat"><div class="earnings-stat-label">EPS Est</div><div class="earnings-stat-val">${epsEst}</div></div>
-            <div class="earnings-stat"><div class="earnings-stat-label">EPS Actual</div><div class="earnings-stat-val ${beat?'beat':miss?'miss':''}">${epsAct}</div></div>
+            <div class="earnings-stat"><div class="earnings-stat-label">EPS Actual</div><div class="earnings-stat-val ${beat ? 'beat' : miss ? 'miss' : ''}">${epsAct}</div></div>
             <div class="earnings-stat"><div class="earnings-stat-label">Rev Est</div><div class="earnings-stat-val">${revEst}</div></div>
           </div>
         </div>`;
       }).join('');
-      console.log('Earnings updated');
-    } catch(err) {
-      console.log('Earnings failed:', err);
-      const container = document.getElementById('earningsCalendar');
-      if(container) container.innerHTML = '<div style="font-family:\'Space Mono\',monospace; font-size:10px; color:var(--muted);">Earnings unavailable</div>';
+    } catch (err) {
+      container.innerHTML = emptyMsg('Earnings unavailable');
     }
   }
-fetchFearGreed();
- async function fetchNews() {
+
+  async function fetchNews() {
     const container = document.getElementById('newsFeed');
-    if(!container) return;
+    if (!container) return;
     try {
-      const url = `https://finnhub.io/api/v1/news?category=general&token=${FINNHUB_KEY}`;
-      const res = await fetch(url);
+      const res = await fetch(`https://finnhub.io/api/v1/news?category=general&token=${FINNHUB_KEY}`);
       const data = await res.json();
-      if(!data || data.length === 0) {
-        container.innerHTML = '<div style="font-family:\'Space Mono\',monospace; font-size:10px; color:var(--muted);">No headlines available</div>';
-        return;
-      }
-      container.innerHTML = data.slice(0,15).map(item => {
-        const time = new Date(item.datetime * 1000).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit', timeZone:'America/New_York'});
-        return `<a href="${item.url}" target="_blank" style="text-decoration:none; display:block; padding:10px; border-bottom:1px solid var(--border); transition:background 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.05)'" onmouseout="this.style.background='transparent'">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <span style="font-family:'Space Mono',monospace; font-size:9px; color:var(--gold); letter-spacing:0.15em;">${item.source}</span>
-            <span style="font-family:'Space Mono',monospace; font-size:9px; color:var(--muted);">${time} EST</span>
-          </div>
-          <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--white); line-height:1.5;">${item.headline}</div>
+      if (!Array.isArray(data) || !data.length) { container.innerHTML = emptyMsg('No headlines available'); return; }
+      container.innerHTML = data.slice(0, 15).map(item => {
+        const time = new Date(item.datetime * 1000).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
+        const url = /^https?:\/\//.test(item.url || '') ? item.url : '#';
+        return `<a class="news-item" href="${esc(url)}" target="_blank" rel="noopener">
+          <div class="news-meta"><span class="news-src">${esc(item.source)}</span><span class="news-time">${time} ET</span></div>
+          <div class="news-head">${esc(item.headline)}</div>
         </a>`;
       }).join('');
-    } catch(err) {
-      console.log('News fetch failed:', err);
-      container.innerHTML = '<div style="font-family:\'Space Mono\',monospace; font-size:10px; color:var(--muted);">Headlines unavailable</div>';
+    } catch (err) {
+      container.innerHTML = emptyMsg('Headlines unavailable');
     }
   }
+
   fetchNews();
   setInterval(fetchNews, 300000);
- fetchEarnings();
+  fetchEarnings();
   setInterval(fetchEarnings, 3600000);
 
-  window.addEventListener('load', () => {
-    fetchPrices();
-    setInterval(fetchPrices, 900000);
-  });
- function calcPnL() {
+  // ---------- P&L calculator ----------
+  const CONTRACT_SPECS = {
+    ES:  { tickSize: 0.25, tickValue: 12.50 },
+    MES: { tickSize: 0.25, tickValue: 1.25 },
+    NQ:  { tickSize: 0.25, tickValue: 5.00 },
+    MNQ: { tickSize: 0.25, tickValue: 0.50 },
+    GC:  { tickSize: 0.10, tickValue: 10.00 },
+    MGC: { tickSize: 0.10, tickValue: 1.00 },
+  };
+
+  function calcPnL() {
+    const val = id => parseFloat(document.getElementById(id).value);
     const instrument = document.getElementById('calc-instrument').value;
-    const contracts  = parseFloat(document.getElementById('calc-contracts-in').value);
-    const entry      = parseFloat(document.getElementById('calc-entry').value);
-    const stop       = parseFloat(document.getElementById('calc-stop').value);
-    const tp         = parseFloat(document.getElementById('calc-tp').value);
-
-    if(!contracts || !entry || !stop || !tp) return;
-
-    const specs = {
-      ES:  { tickSize: 0.25, tickValue: 12.50,  pointValue: 50.00  },
-      MES: { tickSize: 0.25, tickValue: 1.25,   pointValue: 5.00   },
-      GC:  { tickSize: 0.10, tickValue: 10.00,  pointValue: 100.00 },
-      MGC: { tickSize: 0.10, tickValue: 1.00,   pointValue: 10.00  },
-      NQ:  { tickSize: 0.25, tickValue: 5.00,   pointValue: 20.00  },
-      MNQ: { tickSize: 0.25, tickValue: 0.50,   pointValue: 2.00   },
-    };
-
-    const spec = specs[instrument];
-    const fmt  = n => '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
-
-    const stopTicks   = Math.abs(entry - stop) / spec.tickSize;
-    const tpTicks     = Math.abs(tp - entry)   / spec.tickSize;
-
-    const potentialWin  = tpTicks  * spec.tickValue * contracts;
-    const potentialLoss = stopTicks * spec.tickValue * contracts;
-    const rr = (potentialWin / potentialLoss).toFixed(2);
-
-    document.getElementById('calc-win').textContent      = '+' + fmt(potentialWin);
-    document.getElementById('calc-loss').textContent     = '-' + fmt(potentialLoss);
-    document.getElementById('calc-rr').textContent       = '1 : ' + rr;
-    document.getElementById('calc-pointval').textContent = '$' + spec.pointValue.toFixed(2) + '/pt';
-    document.getElementById('calc-tickval').textContent  = '$' + spec.tickValue.toFixed(2) + '/tick';
-    document.getElementById('calc-result').style.display = 'block';
+    const contracts = val('calc-contracts-in'), entry = val('calc-entry'), stop = val('calc-stop'), tp = val('calc-tp');
+    const err = document.getElementById('calc-error');
+    const result = document.getElementById('calc-result');
+    err.textContent = '';
+    if (!(contracts > 0) || !(entry > 0) || !(stop > 0) || !(tp > 0)) {
+      err.textContent = 'Fill in contracts, entry, stop & target.';
+      result.classList.remove('show'); return;
+    }
+    const isLong = tp > entry;
+    if ((isLong && stop >= entry) || (!isLong && stop <= entry)) {
+      err.textContent = 'Stop must be on the opposite side of entry from the target.';
+      result.classList.remove('show'); return;
+    }
+    const spec = CONTRACT_SPECS[instrument];
+    const pointValue = spec.tickValue / spec.tickSize;
+    const money = n => '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const win = Math.abs(tp - entry) / spec.tickSize * spec.tickValue * contracts;
+    const loss = Math.abs(entry - stop) / spec.tickSize * spec.tickValue * contracts;
+    document.getElementById('calc-win').textContent = '+' + money(win);
+    document.getElementById('calc-loss').textContent = '-' + money(loss);
+    document.getElementById('calc-rr').textContent = '1 : ' + (win / loss).toFixed(2);
+    document.getElementById('calc-pointval').textContent = '$' + pointValue.toFixed(2) + '/pt';
+    document.getElementById('calc-tickval').textContent = '$' + spec.tickValue.toFixed(2) + '/tick';
+    result.classList.add('show');
   }
+
+  // ---------- Mobile menu & story toggle ----------
+  (function () {
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('mobileMenu');
+    if (toggle && menu) {
+      const set = open => { menu.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); toggle.innerHTML = open ? '&#10005;' : '&#9776;'; };
+      toggle.addEventListener('click', () => set(!menu.classList.contains('open')));
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+    }
+    const st = document.getElementById('storyToggle');
+    const more = document.getElementById('storyMore');
+    if (st && more) st.addEventListener('click', () => {
+      const open = !more.classList.contains('open');
+      more.classList.toggle('open', open);
+      st.setAttribute('aria-expanded', open);
+      st.textContent = open ? 'Show less ↑' : 'Read the full story ↓';
+      if (!open) st.scrollIntoView({ block: 'center' });
+    });
+  })();
 </script>
 <script>
   // Bible Verses
@@ -2369,7 +2371,8 @@ fetchFearGreed();
     showVerse(currentVerse);
 }, 6000);
 
-  // Custom Cursor
+  // Custom Cursor (desktop mice only)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) document.body.classList.add('has-cursor');
   const cursor = document.getElementById('cursor');
   const ring   = document.getElementById('cursorRing');
   let mx = 0, my = 0, rx = 0, ry = 0;
