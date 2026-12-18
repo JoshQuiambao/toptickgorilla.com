@@ -2281,8 +2281,8 @@ draw();
   setInterval(loadFearGreed, 300000);
 
   // ---------- Key levels (live) ----------
-  // key_levels_publisher.py (in the trading bot) computes these from Rithmic futures data and
-  // uploads levels.json to the "data" branch when a level changes. The page re-reads it every 5 min.
+  // The Key Levels GitHub Action (scripts/key_levels.py) computes these from Databento CME data and
+  // commits levels.json to the "data" branch when a level changes. The page re-reads it every 5 min.
   const KL_URL = 'https://raw.githubusercontent.com/JoshQuiambao/toptickgorilla.com/data/levels.json';
 
   function renderLevels(d) {
@@ -2300,7 +2300,10 @@ draw();
       const upd = d.updated ? new Date(d.updated).toLocaleString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : '--';
       const ageH = d.updated ? (Date.now() - new Date(d.updated)) / 36e5 : Infinity;
       const stale = ageH > 30 ? ' · not refreshed in ' + Math.round(ageH) + 'h' : '';
-      st.textContent = 'Session ' + day(d.session) + (anyPrev ? ' · prev day ' + day(anyPrev.prev_session) : '') + ' · last change ' + upd + ' · Rithmic' + stale;
+      const thruMs = d.data_through ? new Date(d.data_through).getTime() : null;
+      const lag = thruMs && d.updated && (new Date(d.updated) - thruMs) > 36e5
+        ? ' · data through ' + new Date(thruMs).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : '';
+      st.textContent = 'Session ' + day(d.session) + (anyPrev ? ' · prev day ' + day(anyPrev.prev_session) : '') + ' · last change ' + upd + lag + ' · CME via Databento' + stale;
       st.style.color = stale ? 'var(--gold)' : '';
     }
   }
@@ -2312,7 +2315,7 @@ draw();
       renderLevels(await res.json());
     } catch (err) {
       const st = document.getElementById('klStatus');
-      if (st && st.textContent.startsWith('Loading')) st.textContent = 'Waiting for levels from the trading bot';
+      if (st && st.textContent.startsWith('Loading')) st.textContent = 'Waiting for the first levels update';
     }
   }
   loadLevels();
