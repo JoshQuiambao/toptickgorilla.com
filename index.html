@@ -32,7 +32,7 @@
 <meta name="twitter:description" content="Free live futures dashboard with key levels, earnings, economic calendar and trading resources.">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Anton&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:        #080C12;
@@ -1156,6 +1156,53 @@
     .reveal { opacity: 1; transform: none; }
   }
 
+
+  /* ===== HERO: Order Flow ===== */
+  .hx { min-height: 100vh; display: block; padding: 120px 56px 64px; background: #0A0710; }
+  .hx-grid { display: flex; gap: 48px; align-items: flex-start; max-width: 1440px; margin: 0 auto; }
+  .hx-main { flex: 1; min-width: 0; }
+  .hx-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9C93B3; margin-bottom: 18px; }
+  .hx-stage { position: relative; }
+  .hx-chart { position: absolute; inset: -4% 0 -4% 0; opacity: 0.55; cursor: crosshair; }
+  .hx-chart canvas { display: block; width: 100%; height: 100%; }
+  .hx-title { position: relative; z-index: 2; pointer-events: none; margin: 0; font-family: 'Anton', 'Impact', sans-serif; font-weight: 400; font-size: clamp(88px, 16vw, 240px); line-height: 0.9; letter-spacing: 0.01em; }
+  .hx-title span { display: block; }
+  .hx-out { color: transparent; -webkit-text-stroke: 2px #F0EAFB; }
+  .hx-solid { color: #F97316; }
+  .hx-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9C93B3; }
+  .hx-legend b { color: #F0EAFB; font-weight: 700; }
+  .hx-legend i { font-style: normal; color: #F0EAFB; }
+  .hx-desc { margin-top: 22px; max-width: 640px; font-size: 18px; line-height: 1.6; color: #C4BCD6; }
+  .hx-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .hx-btn { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; padding: 16px 26px; border-radius: 6px; background: #F97316; color: #0A0710; border: 1px solid #F97316; cursor: pointer; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+  .hx-btn:hover { transform: translateY(-2px); background: #FB8A3C; }
+  .hx-btn.ghost { background: transparent; color: #F0EAFB; border-color: #3A2E55; font-weight: 500; }
+  .hx-btn.ghost:hover { border-color: #A855F7; background: transparent; }
+  .hx-stats { margin-top: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9C93B3; }
+  .hx-dom { width: 300px; flex: none; margin-top: 34px; background: #120D1C; border: 1px solid #1E1730; border-radius: 12px; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .hx-dom-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #1E1730; color: #9C93B3; }
+  .hx-dom-head b { color: #F0EAFB; }
+  .hx-dom-head #hxDomPx { margin-left: auto; }
+  .hx-sim { font-size: 10px; letter-spacing: .1em; padding: 2px 6px; border: 1px solid #3A2E55; border-radius: 4px; }
+  .hx-dom-cols, .hx-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 16px; }
+  .hx-dom-cols { padding-top: 8px; padding-bottom: 8px; font-size: 11px; letter-spacing: .1em; color: #7D7594; }
+  .hx-dom-cols span:nth-child(2), .hx-row .px { text-align: center; }
+  .hx-dom-cols span:nth-child(3), .hx-row .ask { text-align: right; }
+  .hx-row { position: relative; height: 30px; align-items: center; }
+  .hx-row span { position: relative; }
+  .hx-row .bid { color: #D7B8FB; } .hx-row .ask { color: #FDBA8C; } .hx-row .px { color: #F0EAFB; }
+  .hx-row i { position: absolute; top: 4px; bottom: 4px; opacity: .22; }
+  .hx-row i.b { left: 0; background: #A855F7; } .hx-row i.a { right: 0; background: #F97316; }
+  .hx-row.last { background: #F0EAFB; } .hx-row.last .px { color: #0A0710; font-weight: 700; }
+  @media (max-width: 1100px) { .hx-dom { display: none; } }
+  @media (max-width: 768px) {
+    .hx { padding: 104px 20px 48px; min-height: auto; }
+    .hx-title { font-size: clamp(64px, 22vw, 160px); }
+    .hx-out { -webkit-text-stroke-width: 1.5px; }
+    .hx-legend { font-size: 12px; gap: 4px 14px; }
+    .hx-desc { font-size: 16px; }
+    .hx-btn { flex: 1 1 100%; text-align: center; }
+  }
 </style>
 <script>
   // Full-screen chart symbols (keys match the openChart() calls on the dashboard cards)
@@ -1233,45 +1280,7 @@
     loadMag7('NVDA');
   }
 
-  // Animated candles in nav
-document.addEventListener('DOMContentLoaded', function() {
-  const canvas = document.getElementById('candleAnim');
-  if(!canvas) return;
-  const ctx = canvas.getContext('2d');
 
-const candles = [
-    { x: 4,  baseH: 20, h: 5,  wick: 10, color: '#F97316' },
-    { x: 12, baseH: 12, h: 12, wick: 5,  color: '#A855F7' },
-    { x: 20, baseH: 14, h: 4,  wick: 9,  color: '#F97316' },
-    { x: 28, baseH: 16, h: 5,  wick: 14, color: '#A855F7' },
-  ];
-
-  let tick = 0;
-
-  function draw() {
-    ctx.clearRect(0, 0, 32, 28);
-    candles.forEach((c, i) => {
-      const bounce = Math.sin(tick * 0.05 + i * 0.8) * 1.5;
-      const top = c.baseH + bounce;
-
-      // Wick
-      ctx.strokeStyle = c.color;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(c.x, top - c.wick);
-      ctx.lineTo(c.x, top + c.h + 2);
-      ctx.stroke();
-
-      // Body
-      ctx.fillStyle = c.color;
-      ctx.fillRect(c.x - 2, top, 4, c.h);
-    });
-    tick++;
-    requestAnimationFrame(draw);
-  }
-
-draw();
-});
 </script>
 <style>
   .earnings-item { padding:10px 0; border-bottom:1px solid var(--border); }
@@ -1306,7 +1315,7 @@ draw();
   <div class="nav-left">
     <a href="/" aria-label="TopTickGorilla home">
       <img src="favicon.ico" class="gorilla-logo" alt="">
-      <canvas id="candleAnim" width="32" height="28" style="display:block;" aria-hidden="true"></canvas>
+      <canvas id="candleAnim" width="32" height="28" style="display:block;width:32px;height:28px;" aria-hidden="true"></canvas>
     </a>
   </div>
 
@@ -1332,75 +1341,162 @@ draw();
 </div>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <svg class="hero-chart" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">
-    <path class="chart-line" d="M0,300 L50,280 L100,290 L150,240 L200,260 L250,200 L300,220 L350,160 L400,180 L450,120 L500,140 L550,80 L600,100 L650,60 L700,40 L750,20 L800,10"/>
-    <path class="chart-line-2" d="M0,350 L80,330 L160,340 L240,290 L320,310 L400,250 L480,270 L560,200 L640,220 L720,160 L800,140"/>
-    <line x1="0" y1="100" x2="800" y2="100" stroke="rgba(201,168,76,0.1)" stroke-width="1" stroke-dasharray="4,8"/>
-    <line x1="0" y1="200" x2="800" y2="200" stroke="rgba(201,168,76,0.1)" stroke-width="1" stroke-dasharray="4,8"/>
-    <line x1="0" y1="300" x2="800" y2="300" stroke="rgba(201,168,76,0.1)" stroke-width="1" stroke-dasharray="4,8"/>
-  </svg>
-
-  <div class="hero-inner">
-    <div class="hero-content">
-      <div class="hero-tag">|| Futures Market Data Platform</div>
-      <h1 class="hero-name">TOPTICK<span class="gold">GORILLA</span></h1>
-      <div class="hero-sub">Trader Hub.<br>Price Action Tools.</div>
-      <p class="hero-desc">
-        A former process engineer turned full-time futures trading cowboy, specializing in equities &amp; commodities.
-        Combining trading psychology, catalyst management &amp; market structure to execute strictly high-probability setups.
-      </p>
-      <p class="hero-desc-highlight">One free hub for intraday <strong>Key Levels</strong>, the <strong>Economic Calendar</strong>,
-        a built-in <strong>P&amp;L Calculator</strong>, the <strong>Earnings Calendar</strong>, live <strong>Ticker Prices</strong>,
-        &amp; a trading <strong>Resource Jungle</strong> for all levels.</p>
-      <div class="hero-ctas">
-        <button type="button" class="btn-primary" onclick="openDash()">Open Live Dashboard</button>
-        <a href="#journal" class="btn-secondary">Free Resources</a>
+<section class="hero hx" aria-label="TopTickGorilla">
+  <div class="hx-grid">
+    <div class="hx-main">
+      <div class="hx-tag">// Futures Market Data Platform</div>
+      <div class="hx-stage">
+        <div class="hx-chart" id="hxChartWrap" aria-hidden="true"><canvas id="hxChart"></canvas></div>
+        <h1 class="hx-title" aria-label="TopTickGorilla"><span class="hx-out">TOPTICK</span><span class="hx-solid">GORILLA</span></h1>
       </div>
-
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-value">6<span>+</span></div>
-          <div class="stat-label">Years in Markets</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">GC<span>/</span>ES</div>
-          <div class="stat-label">Primary Markets</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value"><span>80x</span></div>
-          <div class="stat-label">Funded Accounts</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value"><span>Copy Trading</span></div>
-          <div class="stat-label">Technician</div>
-        </div>
+      <div class="hx-legend" aria-hidden="true">
+        <b>NQ · 1m</b><span id="hxTime">--:-- ET</span>
+        <span>O <i id="hxO">--</i></span><span>H <i id="hxH">--</i></span><span>L <i id="hxL">--</i></span><span>C <i id="hxC">--</i></span>
       </div>
+      <p class="hx-desc">Key levels, economic calendar, P&amp;L calculator and live prices for ES, NQ, GC and CL. One free hub from a full-time futures trader.</p>
+      <div class="hx-ctas">
+        <button type="button" class="hx-btn" onclick="openDash()">Open Live Dashboard</button>
+        <a href="#journal" class="hx-btn ghost">Free Resources</a>
+      </div>
+      <div class="hx-stats">6+ yrs in markets · GC/ES primary · 80x funded accounts · copy trading tech</div>
     </div>
 
-    <!-- SESSION PULSE: live preview of the dashboard -->
-    <aside class="pulse-panel" aria-label="Session status">
-      <div class="pulse-head">
-        <div class="pulse-title">// Session Pulse</div>
-        <div class="pulse-clock" id="pulseClock">--:--:-- ET</div>
-      </div>
-      <div class="market-note" id="pulseNote">Futures closed for the weekend · reopens Sunday 6PM ET</div>
-      <div class="pulse-orb">
-        <div class="orb-lbl">8AM ORB Killzone</div>
-        <div class="orb-count" id="pulseOrbCount">00:00:00</div>
-        <div class="orb-lbl" id="pulseOrbLbl">Loading...</div>
-      </div>
-      <div class="pulse-sessions">
-        <div class="pulse-sess"><div class="sess-bar" data-sess-bar="asian"></div><div class="sess-name">Asian</div><div class="sess-hours">6PM–2AM</div><div class="sess-status" data-sess-status="asian">--</div></div>
-        <div class="pulse-sess"><div class="sess-bar" data-sess-bar="london"></div><div class="sess-name">London</div><div class="sess-hours">2AM–8AM</div><div class="sess-status" data-sess-status="london">--</div></div>
-        <div class="pulse-sess"><div class="sess-bar" data-sess-bar="pre"></div><div class="sess-name">Pre-Market</div><div class="sess-hours">8AM–9:30AM</div><div class="sess-status" data-sess-status="pre">--</div></div>
-        <div class="pulse-sess"><div class="sess-bar" data-sess-bar="rth"></div><div class="sess-name">RTH New York</div><div class="sess-hours">9:30AM–4PM</div><div class="sess-status" data-sess-status="rth">--</div></div>
-      </div>
-      <button type="button" class="pulse-cta" onclick="openDash()"><span class="btn-dot"></span>Levels · Calendar · Calculator →</button>
+    <aside class="hx-dom" aria-hidden="true">
+      <div class="hx-dom-head"><b>DOM · NQ</b><span class="hx-sim">SIM</span><span id="hxDomPx">--</span></div>
+      <div class="hx-dom-cols"><span>BID</span><span>PRICE</span><span>ASK</span></div>
+      <div id="hxLadder"></div>
     </aside>
   </div>
 </section>
+
+<script>
+/* Hero tape + nav logo: candles that build tick by tick like a live 1m chart.
+   The motion is simulated, anchored to NQ's last close from levels.json. */
+(function () {
+  const UP = '#F97316', DN = '#A855F7';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const q = p => Math.round(p * 4) / 4;
+  const fmt = p => q(p).toFixed(2);
+  let anchor = 25400, timer = null, t = 0, hover = null, visible = true;
+
+  function seed(n, p0, v, k) {
+    const out = []; let p = p0; const now = Date.now();
+    for (let i = 0; i < n; i++) {
+      const o = p; let h = o, l = o;
+      for (let j = 0; j < k; j++) { p += (Math.random() - 0.5) * v * 2 + (p0 - p) * 0.015; h = Math.max(h, p); l = Math.min(l, p); }
+      out.push({ o, h, l, c: p, ts: now - (n - i) * 60000 });
+    }
+    return out;
+  }
+  function walk(a, v, anc, every) {
+    const last = a[a.length - 1];
+    const p = last.c + (Math.random() - 0.5) * v * 2 + (anc - last.c) * 0.004;
+    last.c = p; last.h = Math.max(last.h, p); last.l = Math.min(last.l, p);
+    if (t % every === 0) { a.push({ o: p, h: p, l: p, c: p, ts: last.ts + 60000 }); a.shift(); }
+  }
+  function draw(ctx, w, h, a, pad, hi) {
+    ctx.clearRect(0, 0, w, h);
+    let top = -Infinity, bot = Infinity;
+    a.forEach(c => { top = Math.max(top, c.h); bot = Math.min(bot, c.l); });
+    const r = (top - bot) || 1; top += r * pad; bot -= r * pad;
+    const y = p => (top - p) / (top - bot) * h, slot = w / a.length;
+    if (hi != null) { ctx.fillStyle = 'rgba(240,234,251,0.07)'; ctx.fillRect(hi * slot, 0, slot, h); }
+    a.forEach((c, i) => {
+      const col = c.c >= c.o ? UP : DN, x = Math.round(i * slot + slot / 2) + 0.5;
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, y(c.h)); ctx.lineTo(x, y(c.l)); ctx.stroke();
+      const bw = Math.max(2, slot * 0.6), bt = y(Math.max(c.o, c.c));
+      ctx.fillRect(Math.round(x - bw / 2), bt, Math.round(bw), Math.max(1, y(Math.min(c.o, c.c)) - bt));
+    });
+  }
+  function fit(cv) {
+    const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
+    const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0);
+    return { ctx, w: r.width, h: r.height };
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const logoCv = document.getElementById('candleAnim');
+    const heroCv = document.getElementById('hxChart');
+    const ladder = document.getElementById('hxLadder');
+    let logo = seed(6, 100, 0.9, 5), hero = [], L = null, H = null;
+    const els = {}; ['hxTime', 'hxO', 'hxH', 'hxL', 'hxC', 'hxDomPx'].forEach(id => els[id] = document.getElementById(id));
+
+    const rows = [];
+    if (ladder) for (let i = 0; i < 15; i++) {
+      const row = document.createElement('div'); row.className = 'hx-row' + (i === 7 ? ' last' : '');
+      row.innerHTML = '<i class="b"></i><i class="a"></i><span class="bid"></span><span class="px"></span><span class="ask"></span>';
+      ladder.appendChild(row);
+      rows.push({ row, b: row.children[0], a: row.children[1], bid: row.children[2], px: row.children[3], ask: row.children[4], s: 3 + Math.floor(Math.random() * 60) });
+    }
+
+    function layout() {
+      if (logoCv) L = fit(logoCv);
+      if (heroCv) {
+        H = fit(heroCv);
+        const n = Math.max(24, Math.min(90, Math.floor(H.w / 16)));
+        if (hero.length !== n) hero = seed(n, hero.length ? hero[hero.length - 1].c : anchor, 3.5, 7);
+      }
+    }
+    function render() {
+      if (L) draw(L.ctx, L.w, L.h, logo, 0.05, null);
+      if (H && hero.length) {
+        draw(H.ctx, H.w, H.h, hero, 0.06, hover);
+        const c = hover != null ? hero[hover] : hero[hero.length - 1];
+        els.hxTime.textContent = new Date(c.ts).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }) + ' ET';
+        els.hxO.textContent = fmt(c.o); els.hxH.textContent = fmt(c.h); els.hxL.textContent = fmt(c.l);
+        els.hxC.textContent = fmt(c.c); els.hxC.style.color = c.c >= c.o ? UP : '#C084FC';
+      }
+      if (rows.length && hero.length) {
+        const mid = q(hero[hero.length - 1].c), max = Math.max.apply(null, rows.map(r => r.s));
+        els.hxDomPx.textContent = mid.toFixed(2);
+        rows.forEach((r, i) => {
+          const above = i < 7, last = i === 7, w = (r.s / max * 45) + '%';
+          r.px.textContent = (mid + (7 - i) * 0.25).toFixed(2);
+          r.bid.textContent = above || last ? '' : r.s; r.ask.textContent = above && !last ? r.s : '';
+          r.b.style.width = above || last ? '0' : w; r.a.style.width = above && !last ? w : '0';
+        });
+      }
+    }
+    function step() {
+      t++;
+      walk(logo, 0.9, 100, 8);
+      if (hero.length) walk(hero, 2.6, anchor, 25);
+      if (t % 2 === 0) rows.forEach(r => { if (Math.random() < 0.3) r.s = Math.max(1, Math.floor(r.s + (Math.random() - 0.5) * 24)); });
+      render();
+    }
+    function sync() {
+      clearInterval(timer); timer = null;
+      if (!reduce.matches && visible && !document.hidden) timer = setInterval(step, 120);
+    }
+
+    layout(); render(); sync();
+    window.addEventListener('resize', () => { layout(); render(); });
+    reduce.addEventListener && reduce.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    const heroEl = document.querySelector('.hx');
+    if (heroEl && 'IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; sync(); }).observe(heroEl);
+
+    const wrap = document.getElementById('hxChartWrap');
+    if (wrap) {
+      wrap.addEventListener('mousemove', e => {
+        const r = wrap.getBoundingClientRect();
+        hover = Math.min(hero.length - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * hero.length)));
+        render();
+      });
+      wrap.addEventListener('mouseleave', () => { hover = null; render(); });
+    }
+
+    fetch('https://raw.githubusercontent.com/JoshQuiambao/toptickgorilla.com/data/levels.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        const px = d && d.instruments && d.instruments.NQ && d.instruments.NQ.prev_close;
+        if (typeof px === 'number' && px > 0) { anchor = px; hero = seed(hero.length || 60, px, 3.5, 7); render(); }
+      }).catch(() => {});
+  });
+})();
+</script>
 
 <!-- TICKER -->
 <!-- TRADINGVIEW TICKER -->
