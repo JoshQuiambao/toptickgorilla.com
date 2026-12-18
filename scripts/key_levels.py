@@ -17,7 +17,11 @@ values are kept and a warning is printed; the script never exits with an error f
 import datetime as dt
 import json
 import sys
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
+from http.cookiejar import CookieJar
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
@@ -35,12 +39,52 @@ SYMBOLS = {
 RTH_OPEN = dt.time(9, 30)
 
 
+class Yahoo:
+    """Minimal Yahoo Finance client: a cookie + crumb session, retries on rate limits."""
+
+    def __init__(self):
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+        self.opener.addheaders = [("User-Agent", UA), ("Accept", "*/*"), ("Accept-Language", "en-US,en;q=0.9")]
+        self.crumb = None
+        try:
+            self.opener.open("https://fc.yahoo.com", timeout=20)
+        except urllib.error.HTTPError:
+            pass  # fc.yahoo.com answers 404 but still sets the session cookie
+        except Exception as exc:
+            print(f"cookie request failed: {exc}")
+        try:
+            self.crumb = self.opener.open("https://query2.finance.yahoo.com/v1/test/getcrumb", timeout=20).read().decode().strip()
+        except Exception as exc:
+            print(f"crumb request failed: {exc}")
+
+    def chart(self, ticker, interval, rng):
+        params = {"interval": interval, "range": rng, "includePrePost": "true"}
+        if self.crumb:
+            params["crumb"] = self.crumb
+        last = None
+        for attempt in range(4):
+            host = "query2" if attempt % 2 == 0 else "query1"
+            url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?{urllib.parse.urlencode(params)}"
+            try:
+                with self.opener.open(url, timeout=30) as res:
+                    return json.load(res)["chart"]["result"][0]
+            except urllib.error.HTTPError as exc:
+                last = exc
+                if exc.code not in (429, 500, 502, 503):
+                    raise
+                time.sleep(3 * (attempt + 1))
+        raise last
+
+
+YAHOO = None
+
+
 def fetch(ticker, interval, rng):
-    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
-           f"?interval={interval}&range={rng}&includePrePost=true")
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as res:
-        result = json.load(res)["chart"]["result"][0]
+    global YAHOO
+    if YAHOO is None:
+        YAHOO = Yahoo()
+    result = YAHOO.chart(ticker, interval, rng)
+    time.sleep(1)
     quote = result["indicators"]["quote"][0]
     bars = []
     for i, ts in enumerate(result.get("timestamp") or []):
