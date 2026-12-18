@@ -1101,6 +1101,13 @@
   .news-time { color:var(--muted); }
   .news-head { font-size:13px; color:var(--white); line-height:1.5; }
   .dash-empty { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); }
+  .fg-history { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:16px; }
+  .fg-hist { background:#0A0E14; border:1px solid var(--border); padding:8px 6px; }
+  .fg-hist-lbl { font-family:'Space Mono',monospace; font-size:8px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px; }
+  .fg-hist-val { font-family:'Space Mono',monospace; font-size:13px; color:var(--white); }
+  .fg-updated { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.05em; margin-top:12px; }
+  #fgNum.fg-tick { animation: fgTick 0.6s ease; }
+  @keyframes fgTick { 0% { transform:scale(1); } 40% { transform:scale(1.12); } 100% { transform:scale(1); } }
 
   @media (max-width: 1100px) {
     .hero-inner { grid-template-columns: minmax(0,1fr); gap: 48px; }
@@ -2069,6 +2076,8 @@ draw();
               <div style="display:flex; justify-content:space-between; font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:0.1em;">
                 <span>FEAR</span><span>NEUTRAL</span><span>GREED</span>
               </div>
+              <div class="fg-history" id="fgHistory"></div>
+              <div class="fg-updated" id="fgUpdated"></div>
             </div>
           </div>
 
@@ -2193,20 +2202,70 @@ draw();
   });
   if (location.hash === '#dashboard') window.addEventListener('load', openDash);
 
-  // ---------- Fear & Greed (set manually; source: https://edition.cnn.com/markets/fear-and-greed) ----------
-  function renderFearGreed() {
-    const score = 41;
+  // ---------- Fear & Greed (live) ----------
+  // A GitHub Action checks CNN every 15 min and commits fear-greed.json to the "data" branch
+  // whenever the score moves. The page re-reads that file every 5 min while it's open.
+  const FG_URL = 'https://raw.githubusercontent.com/JoshQuiambao/toptickgorilla.com/data/fear-greed.json';
+  const FG_FALLBACK = 41;   // shown only if the live file can't be loaded
+  let fgLast = null;
+
+  function fgBand(score) {
+    if (score < 25) return ['EXTREME FEAR', 'var(--red)'];
+    if (score < 45) return ['FEAR', '#FF8844'];
+    if (score <= 55) return ['NEUTRAL', 'var(--text)'];
+    if (score <= 75) return ['GREED', 'var(--gold)'];
+    return ['EXTREME GREED', 'var(--green)'];
+  }
+
+  function renderFearGreed(d) {
+    const score = Math.round(d.score);
     const num = document.getElementById('fgNum');
     const lbl = document.getElementById('fgLbl');
     const needle = document.getElementById('fgNeedle');
-    if (num) num.textContent = score;
-    if (needle) needle.style.left = score + '%';
-    if (!lbl) return;
-    const bands = [[25, 'EXTREME FEAR', 'var(--red)'], [45, 'FEAR', '#FF8844'], [55, 'NEUTRAL', 'var(--text)'], [75, 'GREED', 'var(--gold)'], [101, 'EXTREME GREED', 'var(--green)']];
-    const [, text, color] = bands.find(([max]) => score < max);
-    lbl.textContent = text; lbl.style.color = color;
+    const [text, color] = fgBand(score);
+    if (num) {
+      if (fgLast !== null && fgLast !== score) { num.classList.remove('fg-tick'); void num.offsetWidth; num.classList.add('fg-tick'); }
+      num.textContent = score;
+      num.style.color = color;
+    }
+    if (needle) needle.style.left = Math.min(100, Math.max(0, d.score)) + '%';
+    if (lbl) { lbl.textContent = d.rating ? String(d.rating).toUpperCase() : text; lbl.style.color = color; }
+    fgLast = score;
+
+    const hist = document.getElementById('fgHistory');
+    if (hist) {
+      const rows = [['Prev Close', d.previous_close], ['1 Week', d.previous_1_week], ['1 Month', d.previous_1_month], ['1 Year', d.previous_1_year]]
+        .filter(([, v]) => typeof v === 'number');
+      hist.innerHTML = rows.map(([l, v]) => {
+        const diff = score - Math.round(v);
+        const arrow = diff > 0 ? '<span style="color:var(--green)"> ▲' + diff + '</span>' : diff < 0 ? '<span style="color:var(--red)"> ▼' + (-diff) + '</span>' : '';
+        return '<div class="fg-hist"><div class="fg-hist-lbl">' + l + '</div><div class="fg-hist-val">' + Math.round(v) + arrow + '</div></div>';
+      }).join('');
+    }
+    const upd = document.getElementById('fgUpdated');
+    if (upd) {
+      if (d.timestamp) {
+        const t = new Date(d.timestamp);
+        upd.textContent = 'Last move ' + t.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET · CNN Fear & Greed';
+      } else {
+        upd.textContent = d.live === false ? 'Live feed unavailable · showing last manual reading' : '';
+      }
+    }
   }
-  renderFearGreed();
+
+  async function loadFearGreed() {
+    try {
+      const res = await fetch(FG_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error(res.status);
+      const d = await res.json();
+      if (typeof d.score !== 'number') throw new Error('no score');
+      renderFearGreed(d);
+    } catch (err) {
+      if (fgLast === null) renderFearGreed({ score: FG_FALLBACK, live: false });
+    }
+  }
+  loadFearGreed();
+  setInterval(loadFearGreed, 300000);
 
   // ---------- Earnings & news (Finnhub) ----------
   const FINNHUB_KEY = 'd74colpr01qno4q19e5gd74colpr01qno4q19e60';
