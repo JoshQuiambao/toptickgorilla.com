@@ -1055,7 +1055,11 @@
   .journal-desc { max-width: 720px; }
   .resource-group-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:0.2em; text-transform:uppercase; margin:8px 0 12px; position:relative; }
   .resource-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; position:relative; }
-  .resource-grid .btn-journal { text-align:center; }
+  .resource-grid { display:flex; flex-wrap:wrap; }
+  .resource-grid .btn-journal { flex:0 1 auto; text-align:center; white-space:normal; padding:14px 24px; }
+  @media (min-width: 769px) { .journal-banner { max-width: 1344px; margin-left: auto; margin-right: auto; } }
+  @media (max-width: 1440px) and (min-width: 769px) { .journal-banner { margin-left: 48px; margin-right: 48px; } }
+  @media (max-width: 768px) { .resource-grid .btn-journal { flex:1 1 100%; } }
   .btn-journal.solid { background: var(--gold); color: var(--bg); }
   .btn-journal.solid:hover { background: var(--white); border-color: var(--white); }
 
