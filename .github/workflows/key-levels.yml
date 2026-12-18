@@ -1,12 +1,11 @@
 name: Key Levels
 
-# Runs the Rithmic key levels publisher from the trading bot repo every 15 minutes
-# while futures trade (Sunday 6 PM to Friday ET). It uploads levels.json to the
-# "data" branch only when a level changes.
+# Computes ES, NQ, GC and CL key levels from Databento CME Globex data every 15 minutes
+# while futures trade (Sunday 6 PM to Friday ET) and commits levels.json to the "data"
+# branch only when a level changes.
 #
-# Setup: add these repository secrets (Settings > Secrets and variables > Actions):
-#   RITHMIC_USER, RITHMIC_PASSWORD, RITHMIC_SYSTEM, RITHMIC_URL
-# Until they exist, each run skips quietly.
+# Setup: add the repository secret DATABENTO_API_KEY
+# (Settings > Secrets and variables > Actions). Until it exists, each run skips quietly.
 on:
   schedule:
     - cron: "*/15 * * * 1-5"      # Monday-Friday (UTC)
@@ -14,6 +13,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - scripts/key_levels.py
       - .github/workflows/key-levels.yml
 
 permissions:
@@ -24,44 +24,58 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  update:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      RITHMIC_USER: ${{ secrets.RITHMIC_USER }}
-      RITHMIC_PASSWORD: ${{ secrets.RITHMIC_PASSWORD }}
-      RITHMIC_SYSTEM: ${{ secrets.RITHMIC_SYSTEM }}
-      RITHMIC_URL: ${{ secrets.RITHMIC_URL }}
-      LEVELS_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
     steps:
-      - name: Check Rithmic secrets
+      - name: Check Databento key
         id: check
         run: |
-          if [ -z "$RITHMIC_USER" ] || [ -z "$RITHMIC_PASSWORD" ] || [ -z "$RITHMIC_SYSTEM" ] || [ -z "$RITHMIC_URL" ]; then
-            echo "::notice::Rithmic secrets not set yet; skipping."
+          if [ -z "$DATABENTO_API_KEY" ]; then
+            echo "::notice::DATABENTO_API_KEY not set yet; skipping."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Check out publisher
+      - name: Check out site
         if: steps.check.outputs.ready == 'true'
         uses: actions/checkout@v4
         with:
-          repository: JoshQuiambao/8am-ORB-Trading-Bot
-          path: bot
+          path: site
+
+      - name: Check out data branch
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
 
       - name: Set up Python
         if: steps.check.outputs.ready == 'true'
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      - name: Install async_rithmic
+      - name: Install Databento client
         if: steps.check.outputs.ready == 'true'
-        run: pip install "async-rithmic==2.0.1"
+        run: pip install "databento==0.93.0"
 
-      - name: Publish levels
+      - name: Compute levels
         if: steps.check.outputs.ready == 'true'
-        working-directory: bot
-        run: python key_levels_publisher.py --once
+        run: python site/scripts/key_levels.py data/levels.json
+
+      - name: Commit if a level changed
+        if: steps.check.outputs.ready == 'true'
+        working-directory: data
+        run: |
+          [ -f levels.json ] || exit 0
+          git add levels.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Key levels: session $(python3 -c 'import json; print(json.load(open("levels.json"))["session"])')"
+          git pull --rebase origin data
+          git push origin HEAD:data
