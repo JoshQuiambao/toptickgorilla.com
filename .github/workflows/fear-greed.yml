@@ -1,0 +1,49 @@
+name: Fear & Greed
+
+# Checks CNN's Fear & Greed index every 15 minutes and commits fear-greed.json
+# to the "data" branch only when the score moves. The dashboard reads that file.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fear_greed.py
+      - .github/workflows/fear-greed.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fear-greed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Check out data branch
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+
+      - name: Fetch index
+        run: python3 site/scripts/fear_greed.py data/fear-greed.json
+
+      - name: Commit if it moved
+        working-directory: data
+        run: |
+          git add fear-greed.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          msg=$(python3 -c 'import json; d=json.load(open("fear-greed.json")); print("Fear & Greed: %d (%s)" % (round(d["score"]), d["rating"]))')
+          git commit -m "$msg"
+          git push origin HEAD:data
