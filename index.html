@@ -1153,12 +1153,22 @@
   .hx { min-height: 100vh; display: block; padding: 120px 56px 64px; background: #0A0710; }
   .hx-grid { display: flex; gap: 48px; align-items: flex-start; max-width: 1440px; margin: 0 auto; }
   .hx-main { flex: 1; min-width: 0; }
-  .hx-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9C93B3; margin-bottom: 18px; }
+  .hx-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9C93B3; margin-bottom: 36px; }
   .hx-stage { position: relative; }
   .hx-chart { position: absolute; inset: -4% 0 -4% 0; opacity: 0.55; cursor: crosshair; }
   .hx-chart canvas { display: block; width: 100%; height: 100%; }
   .hx-title { position: relative; z-index: 2; pointer-events: none; margin: 0; font-family: 'Anton', 'Impact', sans-serif; font-weight: 400; font-size: clamp(88px, 16vw, 240px); line-height: 0.9; letter-spacing: 0.01em; }
-  .hx-title span { display: block; }
+  .hx-title > span { display: block; }
+  /* The two T's "top tick": rise, hold at the high, then settle back */
+  .hx-t { display: inline-block; animation: hxTopTick 5.5s cubic-bezier(.3,0,.2,1) 1.2s infinite; }
+  .hx-t.t2 { animation-delay: 1.55s; }
+  @keyframes hxTopTick {
+    0%, 62% { transform: translateY(0); }
+    72% { transform: translateY(-0.1em); }
+    80% { transform: translateY(-0.1em); }
+    92%, 100% { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hx-t { animation: none; } }
   .hx-out { color: transparent; -webkit-text-stroke: 2px #F0EAFB; }
   .hx-solid { color: #F97316; }
   .hx-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9C93B3; }
@@ -1339,7 +1349,7 @@
       <div class="hx-tag">// Futures Market Data Platform</div>
       <div class="hx-stage">
         <div class="hx-chart" id="hxChartWrap" aria-hidden="true"><canvas id="hxChart"></canvas></div>
-        <h1 class="hx-title" aria-label="TopTickGorilla"><span class="hx-out">TOPTICK</span><span class="hx-solid">GORILLA</span></h1>
+        <h1 class="hx-title" aria-label="TopTickGorilla"><span class="hx-out"><span class="hx-t">T</span>OP<span class="hx-t t2">T</span>ICK</span><span class="hx-solid">GORILLA</span></h1>
       </div>
       <div class="hx-legend" aria-hidden="true">
         <b>NQ · 1m</b><span id="hxTime">--:-- ET</span>
