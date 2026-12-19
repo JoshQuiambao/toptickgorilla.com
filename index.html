@@ -1160,13 +1160,13 @@
   .hx-title { position: relative; z-index: 2; pointer-events: none; margin: 0; font-family: 'Anton', 'Impact', sans-serif; font-weight: 400; font-size: clamp(88px, 16vw, 240px); line-height: 0.9; letter-spacing: 0.01em; }
   .hx-title > span { display: block; }
   /* The two T's "top tick": rise, hold at the high, then settle back */
-  .hx-t { display: inline-block; animation: hxTopTick 5.5s cubic-bezier(.3,0,.2,1) 1.2s infinite; }
-  .hx-t.t2 { animation-delay: 1.55s; }
+  .hx-t { display: inline-block; animation: hxTopTick 2.8s cubic-bezier(.3,0,.2,1) infinite; }
+  .hx-t.t2 { animation-delay: 0.3s; }
   @keyframes hxTopTick {
-    0%, 62% { transform: translateY(0); }
-    72% { transform: translateY(-0.1em); }
-    80% { transform: translateY(-0.1em); }
-    92%, 100% { transform: translateY(0); }
+    0% { transform: translateY(0); }
+    18% { transform: translateY(-0.1em); }
+    38% { transform: translateY(-0.1em); }
+    58%, 100% { transform: translateY(0); }
   }
   @media (prefers-reduced-motion: reduce) { .hx-t { animation: none; } }
   .hx-out { color: transparent; -webkit-text-stroke: 2px #F0EAFB; }
