@@ -1316,8 +1316,7 @@
 <nav>
   <div class="nav-left">
     <a href="/" aria-label="TopTickGorilla home">
-      <img src="favicon.ico" class="gorilla-logo" alt="">
-      <canvas id="candleAnim" width="32" height="28" style="display:block;width:32px;height:28px;" aria-hidden="true"></canvas>
+      <canvas id="gorillaLogo" width="46" height="46" style="display:block;width:46px;height:46px;" aria-hidden="true"></canvas>
     </a>
   </div>
 
@@ -1341,6 +1340,60 @@
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
 </div>
+
+<script>
+/* Nav badge: a buff gorilla typing on a laptop (side view). Arms hold still; only the hands tap. */
+(function () {
+  const O = '#F97316', O2 = '#C2570F';
+  const TORSO = new Path2D('M15.4 38 C13.8 34 13.8 30.4 15 27.4 L12.4 18.4 C11.4 13.6 13.6 10 18.2 9.4 C21.2 9 23.8 10.2 25.2 12.2 C28.8 13.8 30.8 17 30 20.8 C29.4 23.2 27.4 24.8 25.6 25.4 C24.8 26.6 24.8 28 25.2 29 C29.2 29.2 33.2 30.6 34.2 33.4 C35.2 35.6 34.6 38 32.6 38 Z');
+  const HEAD = new Path2D('M22.4 11.4 C22.2 7.6 24.2 4.6 27.2 4.4 C29.4 4.3 30.9 5.6 31.4 7.4 C32.8 7.8 33.5 9 33.1 10.2 C34.3 11 34.9 12.4 34.5 13.8 C34.1 15.2 32.6 15.9 31.1 15.7 C29.4 16.6 26.4 16.2 24.8 15 Z');
+  document.addEventListener('DOMContentLoaded', function () {
+    const cv = document.getElementById('gorillaLogo');
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const d = (window.devicePixelRatio || 1) * 46 / 40, size = 40;
+    cv.width = Math.round(size * d); cv.height = Math.round(size * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+    function limb(x1, y1, cx, cy, x2, y2, w, col) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke(); }
+    function arm(sx, sy, ex, ey, hx, hy, col, w) {
+      limb(sx, sy, (sx + ex) / 2, (sy + ey) / 2, ex, ey, w, col);
+      limb(ex, ey, ex + (hx - ex) * .35, ey + (hy - ey) * .35 - .5, hx, hy, w * .78, col);
+      limb(ex, ey, ex + (hx - ex) * .25, ey + (hy - ey) * .25 - .3, ex + (hx - ex) * .5, ey + (hy - ey) * .5, w * 1.12, col);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ex, ey, w * .52, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, hy, w * .5, 0, 7); ctx.fill();
+    }
+    function line(x1, y1, cx, cy, x2, y2, w) { ctx.strokeStyle = O2; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke(); }
+    function draw(now) {
+      ctx.clearRect(0, 0, size, size);
+      ctx.fillStyle = '#120D1C'; ctx.beginPath(); ctx.arc(20, 20, 19.2, 0, 7); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.arc(20, 20, 18.4, 0, 7); ctx.clip();
+      ctx.translate(3.4, 8.2); ctx.scale(.58, .58);
+      ctx.fillStyle = '#1E1730'; ctx.fillRect(33, 31.4, 40, 2.2); ctx.fillRect(-10, 38, 80, 20);
+      ctx.fillStyle = '#3A2E55'; ctx.fillRect(35, 29.4, 21, 2);
+      ctx.save(); ctx.translate(56, 30.4); ctx.rotate(-1.38); ctx.fillStyle = '#4A3C6A'; ctx.beginPath(); ctx.rect(0, -1.6, 19, 1.8); ctx.fill(); ctx.restore();
+      const still = reduce.matches;
+      const tapF = still ? 0 : Math.max(0, Math.sin(now / 70)) * .9;
+      const tapB = still ? 0 : Math.max(0, Math.sin(now / 70 + Math.PI)) * .9;
+      arm(20, 15, 25.5, 23.6, 36.6, 27.2 - tapB, O2, 4.6);
+      ctx.fillStyle = O; ctx.fill(TORSO); ctx.fill(HEAD);
+      ctx.beginPath(); ctx.arc(22.6, 15.4, 5, 0, 7); ctx.fill();
+      line(25.6, 25.2, 28.2, 23.4, 29.2, 19.6, .7);
+      line(16.4, 29.2, 21, 28.4, 25.2, 29, .7);
+      line(17.8, 11, 20.4, 12.2, 21.4, 10.6, .7);
+      arm(23.6, 16.6, 28.6, 24.2, 40, 27.4 - tapF, O, 5.4);
+      line(24.6, 19.6, 26.8, 20.6, 27.6, 23, .6);
+      ctx.restore();
+      ctx.strokeStyle = O; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(20, 20, 18.8, 0, 7); ctx.stroke();
+    }
+    let raf = null;
+    function loop(now) { draw(now); raf = (!reduce.matches && !document.hidden) ? requestAnimationFrame(loop) : null; }
+    function start() { if (!raf) raf = requestAnimationFrame(loop); }
+    start();
+    document.addEventListener('visibilitychange', start);
+    if (reduce.addEventListener) reduce.addEventListener('change', start);
+  });
+})();
+</script>
 
 <!-- HERO -->
 <section class="hero hx" aria-label="TopTickGorilla">
@@ -1372,7 +1425,7 @@
 </section>
 
 <script>
-/* Hero tape + nav logo: candles that build tick by tick like a live 1m chart.
+/* Hero tape: candles that build tick by tick like a live 1m chart.
    The motion is simulated, anchored to NQ's last close from levels.json. */
 (function () {
   const UP = '#F97316', DN = '#A855F7';
@@ -1419,10 +1472,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    const logoCv = document.getElementById('candleAnim');
     const heroCv = document.getElementById('hxChart');
     const ladder = document.getElementById('hxLadder');
-    let logo = seed(6, 100, 0.9, 5), hero = [], L = null, H = null;
+    let hero = [], H = null;
     const els = {}; ['hxTime', 'hxO', 'hxH', 'hxL', 'hxC', 'hxDomPx'].forEach(id => els[id] = document.getElementById(id));
 
     const rows = [];
@@ -1434,7 +1486,6 @@
     }
 
     function layout() {
-      if (logoCv) L = fit(logoCv);
       if (heroCv) {
         H = fit(heroCv);
         const n = Math.max(24, Math.min(90, Math.floor(H.w / 16)));
@@ -1442,7 +1493,6 @@
       }
     }
     function render() {
-      if (L) draw(L.ctx, L.w, L.h, logo, 0.05, null);
       if (H && hero.length) {
         draw(H.ctx, H.w, H.h, hero, 0.06, hover);
         const c = hover != null ? hero[hover] : hero[hero.length - 1];
@@ -1463,7 +1513,6 @@
     }
     function step() {
       t++;
-      walk(logo, 0.9, 100, 8);
       if (hero.length) walk(hero, 2.6, anchor, 25);
       if (t % 2 === 0) rows.forEach(r => { if (Math.random() < 0.3) r.s = Math.max(1, Math.floor(r.s + (Math.random() - 0.5) * 24)); });
       render();
