@@ -920,7 +920,7 @@
   @media (max-width:900px) { .dash-body { grid-template-columns:1fr; } .price-grid { grid-template-columns:repeat(2,1fr); } .sessions-grid { grid-template-columns:repeat(2,1fr); } .levels-grid { grid-template-columns:repeat(2,1fr); } }
 
  @media (max-width: 768px) {
-   #tv_mag7 { height: 600px !important; min-height: 600px !important; width: 100% !important; }
+   #tv_mag7 { height: 420px !important; min-height: 420px !important; width: 100% !important; }
     nav { padding: 16px 24px; gap: 8px; }
     .nav-links { display: none; }
     .nav-status { display: none; }
@@ -1272,7 +1272,7 @@
     document.querySelectorAll('.mag7-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('mag7-' + sym).classList.add('active');
     document.getElementById('tv_mag7').innerHTML = '';
-    withTradingView(() => tvWidget('tv_mag7', 'NASDAQ:' + sym, window.innerWidth <= 768 ? 380 : 560));
+    withTradingView(() => tvWidget('tv_mag7', 'NASDAQ:' + sym, window.innerWidth <= 768 ? 420 : 560));
   }
 
   let mag7Loaded = false;
