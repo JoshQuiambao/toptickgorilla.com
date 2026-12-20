@@ -673,14 +673,28 @@
   .clk-toggle { display:flex; gap:6px; }
   .clk-pill { font:inherit; font-size:12px; min-height:32px; padding:0 14px; border-radius:999px; cursor:pointer; border:1px solid #3A2F4A; background:transparent; color:var(--text); }
   .clk-pill.on { background:var(--gold); border-color:var(--gold); color:#0A0710; }
-  .clk-chart { position:relative; height:240px; border-radius:8px; background:#0D0815; overflow:hidden; }
-  .clk-chart > div { position:absolute; }
-  .clk-box { left:0; background:rgba(192,132,252,.12); border-top:1px solid var(--cyan); border-bottom:1px solid var(--cyan); transition:width .4s ease; }
-  .clk-lbl { font-family:'JetBrains Mono',monospace; font-size:11px; white-space:nowrap; }
+  .clk-chart { position:relative; height:256px; border-radius:8px; background:#0D0815; overflow:hidden; }
+  .clk-inner { position:absolute; left:0; right:0; top:0; height:232px; transform-origin:85% 45%; }
+  .clk-inner > div { position:absolute; }
+  .clk-inner.zin { animation:clkZin .6s cubic-bezier(.2,.7,.2,1); }
+  .clk-inner.zout { animation:clkZout .6s cubic-bezier(.2,.7,.2,1); }
+  @keyframes clkZin { from { transform:scale(.45); opacity:0; } }
+  @keyframes clkZout { from { transform:scale(1.9); opacity:0; } }
+  .clk-box { background:rgba(192,132,252,.12); border-top:1px solid var(--cyan); border-bottom:1px solid var(--cyan); }
+  .clk-lbl { font-family:'JetBrains Mono',monospace; font-size:11px; white-space:nowrap; text-shadow:0 0 4px #0D0815; }
   .clk-line { left:0; right:0; border-top:1px dashed; }
-  .clk-c { top:0; bottom:0; animation:clkIn .35s ease-out backwards; }
+  .clk-c { top:0; bottom:0; }
+  .clk-c.nw { animation:clkIn .3s ease-out backwards; }
   .clk-c i { position:absolute; display:block; }
-  .clk-win { padding:6px 12px; border-radius:999px; background:var(--green); color:#0A0710; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; white-space:nowrap; animation:clkIn .35s ease-out backwards; }
+  .clk-fill { color:var(--white); font-size:12px; width:14px; text-align:center; animation:clkIn .3s ease-out backwards; }
+  .clk-axis { position:absolute; left:0; right:0; bottom:0; height:24px; border-top:1px solid #2A2138; }
+  .clk-axis div { position:absolute; top:5px; padding-left:4px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); }
+  .clk-tfs { position:absolute; left:8px; top:8px; display:flex; gap:4px; }
+  .clk-tfs span { font-family:'JetBrains Mono',monospace; font-size:10px; padding:2px 7px; border-radius:6px; border:1px solid #2A2138; color:var(--muted); background:#0D0815; }
+  .clk-tfs span.on { color:#0A0710; background:var(--cyan); border-color:var(--cyan); font-weight:700; }
+  .clk-zoomtag { position:absolute; right:12px; font-family:'Anton',sans-serif; font-size:22px; color:var(--white); letter-spacing:.04em; animation:clkTag 1.2s ease-out forwards; pointer-events:none; }
+  @keyframes clkTag { 0% { opacity:0; transform:scale(.8); } 20% { opacity:1; transform:scale(1); } 75% { opacity:1; } 100% { opacity:0; } }
+  .clk-win { position:absolute; padding:6px 12px; border-radius:999px; background:var(--green); color:#0A0710; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; white-space:nowrap; animation:clkIn .35s ease-out backwards; }
   .clk-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
   .clk-stat { background:#0D0815; border:1px solid #2A2138; border-radius:10px; padding:12px; }
   .clk-stat b { display:block; font-family:'Anton',sans-serif; font-weight:400; font-size:24px; color:var(--white); }
@@ -691,7 +705,7 @@
   .clk-termbar { display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid #2A2138; }
   .clk-termbar i { width:11px; height:11px; border-radius:50%; }
   .clk-termbar span { margin-left:10px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
-  .clk-termbody { padding:18px 20px; min-height:330px; font-family:'JetBrains Mono',monospace; font-size:13px; line-height:1.75; overflow-x:auto; }
+  .clk-termbody { padding:18px 20px; min-height:370px; font-family:'JetBrains Mono',monospace; font-size:13px; line-height:1.75; overflow-x:auto; }
   .clk-termbody div { white-space:pre; animation:clkIn .35s ease-out backwards; }
   .clk-cur { display:inline-block; width:8px; height:15px; background:var(--green); vertical-align:middle; animation:blink 1s infinite; }
   .clk-stack { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:24px; }
@@ -710,7 +724,7 @@
     .clk-win { font-size:11px; padding:5px 10px; }
     .clk-ctas { width:100%; } .clk-btn { flex:1 1 auto; justify-content:center; }
   }
-  @media (prefers-reduced-motion: reduce) { .clk-c, .clk-win, .clk-termbody div { animation:none; } .clk-box { transition:none; } }
+  @media (prefers-reduced-motion: reduce) { .clk-c.nw, .clk-win, .clk-fill, .clk-inner, .clk-termbody div { animation:none !important; } }
 
   /* Terminal */
   .terminal { background: #0E0A16; border: 1px solid var(--border); overflow: hidden; }
@@ -1859,13 +1873,13 @@
   <div class="clk-grid" id="clkReplay">
     <div class="clk-card reveal">
       <div class="clk-cardtop">
-        <span class="clk-phase">MESM6 · 5m · <b id="clkPhase">BUILDING RANGE 08:00-08:15</b></span>
+        <span class="clk-phase">MESM6 · <b id="clkPhase">BUILDING RANGE 08:00-08:15</b></span>
         <span class="clk-toggle">
           <button type="button" class="clk-pill on" data-scen="0" aria-pressed="true">LONG</button>
           <button type="button" class="clk-pill" data-scen="1" aria-pressed="false">SHORT</button>
         </span>
       </div>
-      <div class="clk-chart" id="clkChart" role="img" aria-label="Animated example of an 8AM opening range breakout: the 8:00 to 8:15 range locks, price breaks out and runs to the target."></div>
+      <div class="clk-chart" id="clkChart" role="img" aria-label="Animated example of an 8AM opening range breakout: on the 15 minute chart the 8:00 candle sets the range, then the chart zooms into 5 and 1 minute for the breakout entry and back out to 5 minute as price runs to the target."></div>
       <div class="clk-stats">
         <div class="clk-stat"><b>08:15</b><span>Range locks</span></div>
         <div class="clk-stat"><b class="o">15 PT</b><span>Stop ($150)</span></div>
@@ -3007,76 +3021,111 @@
   var chart=document.getElementById('clkChart'), term=document.getElementById('clkTerm'), phaseEl=document.getElementById('clkPhase');
   if(!chart) return;
   var pills=document.querySelectorAll('.clk-pill');
-  var SC=[
-    {long:true, entry:6660.5, stop:6645.5, target:6683.5, raw:[[6650,6656,6644,6653],[6653,6660.25,6648,6649],[6649,6652,6642.75,6655],[6655,6658,6650,6657],[6657,6659,6652,6654],[6654,6661,6653,6660.5],[6660.5,6667,6659,6666],[6666,6670,6662,6664],[6664,6672,6663,6671],[6671,6676,6668,6674],[6674,6675,6667,6669],[6669,6678,6668,6677],[6677,6684,6675,6683.5]]},
-    {long:false, entry:6642.5, stop:6657.5, target:6619.5, raw:[[6650,6656,6644,6647],[6647,6660.25,6646,6655],[6655,6657,6642.75,6645],[6645,6650,6644,6648],[6648,6649,6643,6644],[6644,6645,6641,6642.5],[6642.5,6643,6634,6635],[6635,6638,6632,6637],[6637,6638,6628,6629],[6629,6631,6624,6626],[6626,6630,6625,6629],[6629,6630,6621,6622],[6622,6623,6619,6619.5]]}
-  ];
+  var P1=[[6650.0,6651.0,6649.0,6651.0],[6651.0,6652.0,6650.75,6651.25],[6651.25,6653.0,6650.5,6651.25],[6651.25,6652.0,6651.0,6651.5],[6651.5,6651.5,6650.75,6651.25],[6651.25,6652.0,6650.75,6651.75],[6651.75,6654.25,6650.75,6653.25],[6653.25,6653.5,6652.25,6652.75],[6652.75,6654.25,6651.75,6653.75],[6653.75,6654.5,6652.5,6653.0],[6653.0,6654.5,6652.5,6653.5],[6653.5,6653.5,6652.75,6653.5],[6653.5,6654.0,6650.5,6651.5],[6651.5,6655.0,6650.5,6654.5],[6654.5,6655.0,6654.25,6654.25],[6654.25,6655.75,6653.5,6654.5],[6654.5,6654.5,6652.75,6653.0],[6653.0,6653.75,6652.75,6653.5],[6653.5,6655.25,6653.0,6654.25],[6654.25,6655.5,6653.25,6654.75],[6654.75,6655.75,6654.75,6655.0],[6655.0,6655.5,6654.25,6654.75],[6654.75,6654.75,6654.5,6654.5],[6654.5,6655.25,6653.25,6653.5],[6653.5,6655.25,6653.25,6653.75],[6653.75,6654.75,6653.0,6653.5],[6653.5,6653.75,6652.0,6652.25],[6652.25,6654.5,6651.75,6654.5],[6654.5,6654.5,6652.0,6652.75],[6652.75,6653.25,6652.25,6653.25],[6653.25,6654.25,6649.75,6650.75],[6650.75,6651.25,6649.75,6650.25],[6650.25,6651.75,6649.5,6650.5],[6650.5,6651.75,6649.5,6650.25],[6650.25,6651.5,6650.25,6650.75],[6650.75,6650.75,6650.0,6650.0],[6650.0,6650.25,6648.75,6649.0],[6649.0,6650.0,6648.5,6648.5],[6648.5,6648.75,6648.0,6648.5],[6648.5,6648.5,6647.75,6648.5],[6648.5,6648.75,6647.25,6648.0],[6648.0,6649.25,6647.75,6648.25],[6648.25,6649.0,6647.75,6648.5],[6648.5,6648.5,6647.25,6647.75],[6647.75,6649.0,6647.0,6649.0],[6649.0,6651.25,6648.5,6650.25],[6650.25,6650.75,6647.0,6647.25],[6647.25,6649.5,6646.75,6649.0],[6649.0,6650.5,6649.0,6649.5],[6649.5,6650.25,6648.75,6649.0],[6649.0,6652.25,6648.75,6650.75],[6650.75,6651.25,6649.0,6650.25],[6650.25,6650.75,6648.75,6649.0],[6649.0,6652.75,6648.5,6651.5],[6651.5,6651.75,6651.25,6651.5],[6651.5,6652.25,6651.0,6651.75],[6651.75,6652.75,6651.5,6652.25],[6652.25,6653.0,6651.25,6651.75],[6651.75,6652.0,6650.5,6651.75],[6651.75,6652.5,6651.0,6652.0],[6652.0,6654.0,6651.75,6653.75],[6653.75,6655.0,6652.75,6653.75],[6653.75,6655.5,6652.25,6655.25],[6655.25,6657.5,6654.75,6657.0],[6657.0,6658.25,6657.0,6657.0],[6657.0,6658.0,6656.5,6657.75],[6657.75,6660.25,6657.75,6660.25],[6660.25,6660.25,6659.5,6660.0],[6660.0,6660.0,6656.25,6656.25],[6656.25,6656.75,6654.5,6654.75],[6654.75,6655.25,6653.25,6653.25],[6653.25,6653.75,6648.75,6649.25],[6649.25,6650.75,6645.25,6646.0],[6646.0,6646.5,6642.75,6642.75],[6642.75,6645.25,6642.75,6645.0],[6645.0,6646.0,6643.75,6644.0],[6644.0,6645.0,6643.75,6645.0],[6645.0,6650.5,6644.5,6649.25],[6649.25,6651.25,6648.75,6651.0],[6651.0,6652.75,6650.0,6652.0],[6652.0,6652.75,6651.25,6651.75],[6651.75,6652.0,6651.75,6651.75],[6651.75,6653.0,6651.25,6652.75],[6652.75,6654.0,6651.0,6651.5],[6651.5,6652.25,6650.5,6651.25],[6651.25,6652.25,6650.5,6651.0],[6651.0,6652.0,6648.0,6648.5],[6648.5,6651.5,6648.25,6651.0],[6651.0,6652.25,6649.75,6650.25],[6650.25,6650.25,6649.25,6649.5],[6649.5,6650.0,6649.0,6649.0],[6649.0,6649.5,6648.75,6649.25],[6649.25,6651.0,6649.0,6650.5],[6650.5,6650.75,6648.0,6648.5],[6648.5,6650.5,6648.0,6650.5],[6650.5,6652.75,6650.5,6652.25],[6652.25,6652.25,6650.0,6650.0],[6650.0,6653.25,6650.0,6653.25],[6653.25,6653.25,6651.75,6652.5],[6652.5,6652.75,6651.75,6652.5],[6652.5,6653.25,6652.5,6653.0],[6653.0,6654.25,6652.5,6654.0],[6654.0,6655.5,6654.0,6654.25],[6654.25,6656.25,6653.75,6655.75],[6655.75,6656.5,6652.75,6654.25],[6654.25,6655.75,6653.25,6655.25],[6655.25,6656.25,6654.5,6656.0],[6656.0,6656.5,6655.0,6655.25],[6655.25,6655.5,6653.75,6653.75],[6653.75,6655.0,6653.25,6654.0],[6654.0,6658.25,6653.75,6658.25],[6658.25,6660.0,6657.75,6659.75],[6659.75,6661.5,6659.5,6661.25],[6661.25,6661.5,6660.75,6661.5],[6661.5,6662.0,6660.75,6661.75],[6661.75,6662.25,6661.25,6662.0],[6662.0,6664.0,6660.5,6663.75],[6663.75,6664.5,6661.25,6661.5],[6661.5,6664.5,6660.0,6664.5],[6664.5,6664.75,6661.25,6661.75],[6661.75,6663.25,6661.75,6662.75],[6662.75,6665.25,6662.75,6664.5],[6664.5,6665.25,6663.75,6665.0],[6665.0,6665.5,6665.0,6665.0],[6665.0,6665.5,6664.5,6664.75],[6664.75,6665.0,6664.75,6665.0],[6665.0,6665.25,6664.25,6664.75],[6664.75,6665.75,6664.25,6665.0],[6665.0,6665.0,6663.25,6664.25],[6664.25,6664.75,6663.0,6664.5],[6664.5,6665.25,6664.25,6664.75],[6664.75,6665.0,6663.75,6663.75],[6663.75,6664.5,6663.0,6664.25],[6664.25,6665.25,6663.5,6663.75],[6663.75,6664.75,6663.25,6664.0],[6664.0,6664.0,6662.0,6663.0],[6663.0,6664.0,6662.5,6663.5],[6663.5,6665.25,6663.5,6664.0],[6664.0,6665.25,6663.0,6664.75],[6664.75,6667.25,6664.0,6666.25],[6666.25,6666.75,6665.0,6665.75],[6665.75,6667.0,6665.5,6667.0],[6667.0,6670.0,6666.5,6669.5],[6669.5,6670.5,6664.0,6664.75],[6664.75,6667.75,6664.5,6667.0],[6667.0,6670.0,6666.25,6669.25],[6669.25,6670.0,6669.25,6670.0],[6670.0,6670.5,6669.0,6670.25],[6670.25,6671.25,6670.25,6670.5],[6670.5,6671.5,6670.25,6671.5],[6671.5,6672.0,6671.0,6672.0],[6672.0,6672.5,6671.25,6671.5],[6671.5,6673.0,6671.0,6673.0],[6673.0,6673.0,6669.75,6671.5],[6671.5,6672.0,6670.25,6670.25],[6670.25,6671.5,6670.25,6670.5],[6670.5,6670.5,6669.25,6670.0],[6670.0,6670.25,6669.5,6669.75],[6669.75,6670.0,6667.5,6667.75],[6667.75,6669.0,6667.25,6669.0],[6669.0,6669.0,6669.0,6669.0],[6669.0,6670.0,6668.75,6669.5],[6669.5,6670.75,6668.75,6670.25],[6670.25,6672.0,6669.75,6671.75],[6671.75,6673.25,6671.75,6672.5],[6672.5,6674.25,6672.5,6674.0],[6674.0,6674.25,6670.75,6671.0],[6671.0,6674.75,6670.75,6673.25],[6673.25,6674.75,6673.25,6674.0],[6674.0,6676.5,6672.5,6675.75],[6675.75,6677.25,6675.5,6676.75],[6676.75,6677.0,6672.5,6674.0],[6674.0,6678.0,6673.25,6677.75],[6677.75,6678.25,6676.5,6677.0],[6677.0,6678.75,6677.0,6678.5],[6678.5,6679.25,6677.75,6679.0],[6679.0,6680.5,6678.5,6679.75],[6679.75,6681.75,6678.5,6681.5],[6681.5,6681.75,6680.75,6680.75],[6680.75,6682.5,6680.75,6681.75],[6681.75,6683.5,6681.5,6683.0],[6683.0,6683.25,6682.5,6683.0],[6683.0,6683.5,6680,6683.5]];
+  var MIR=13303, B=112, PH=232;
   var G='#00FF88',O='#F97316',P='#C084FC',D='#8E84A0',W='#F0EAFB';
-  var scen=0, step=0, timer=null, visible=false;
+  function mirror(c){ return c.map(function(x){ return [MIR-x[0],MIR-x[2],MIR-x[1],MIR-x[3]]; }); }
+  var DATA=[P1, mirror(P1)];
+  var LV=[{H:6660.25,L:6642.75,entry:6660.5,stop:6645.5,target:6683.5},{H:6660.25,L:6642.75,entry:6642.5,stop:6657.5,target:6619.5}];
+  // step program
+  var S=[];
+  function st(v,m,ev,ph,d){ S.push({v:v,m:m,ev:ev,ph:ph,d:d||650}); }
+  var V={15:{tf:15,a:0,b:195},5:{tf:5,a:60,b:130},1:{tf:1,a:98,b:126},55:{tf:5,a:60,b:190}};
+  [15,30,45,60].forEach(function(m){ st(15,m,0,'PREMARKET'); });
+  st(15,75,1,'08:00 CANDLE = THE RANGE · LOCKED',1100);
+  st(15,90,2,'NY OPEN · CHOP INSIDE THE RANGE'); st(15,105,2,'NY OPEN · CHOP INSIDE THE RANGE');
+  st(15,105,3,'PRESSING THE {EDGE} · ZOOM TO 5m',900);
+  st(5,105,3,'PRESSING THE {EDGE}',800); st(5,110,4,'ZOOM TO 1m FOR THE TRIGGER',900);
+  for(var m=106;m<=118;m++) st(1,m,m>B?5:4,m>B?'{DIR} FILLED @ {ENTRY}':'WAITING FOR A CLOSE {SIDE}',m===B+1?1100:320);
+  for(var m2=120;m2<=180;m2+=5) st(55,m2,6,'RIDING IT TO TARGET',420);
+  st(55,181,7,'TARGET HIT · +$221.00',3200);
+  var END=S.length-1;
+  var scen=0, idx=0, timer=null, visible=false, prevV=null, seen={};
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
   function f(p){ return p.toLocaleString('en-US',{minimumFractionDigits:2}); }
-  function el(cls, css, txt){ var d=document.createElement('div'); if(cls) d.className=cls; d.style.cssText=css; if(txt) d.textContent=txt; return d; }
+  function tm(m){ var t=420+m, h=Math.floor(t/60), mm=t%60; return h+':'+(mm<10?'0':'')+mm; }
+  function el(cls,css,txt){ var d=document.createElement('div'); if(cls) d.className=cls; d.style.cssText=css; if(txt) d.textContent=txt; return d; }
+  function agg(c,tf,a,m){ var out=[]; for(var s=a;s<m;s+=tf){ var e=Math.min(s+tf,m), o=c[s][0], h=-1e9, l=1e9, cl=c[e-1][3]; for(var i=s;i<e;i++){ if(c[i][1]>h)h=c[i][1]; if(c[i][2]<l)l=c[i][2]; } out.push({s:s,o:o,h:h,l:l,c:cl}); } return out; }
+  function lastM(vk){ var mx=0; S.forEach(function(x){ if(x.v===vk && x.m>mx) mx=x.m; }); return mx; }
   function render(){
-    var S=SC[scen], all=[].concat.apply([],S.raw).concat([S.stop,S.target]);
-    var hi=Math.max.apply(null,all)+3, lo=Math.min.apply(null,all)-3, k=224/(hi-lo);
+    var step=S[idx], vw=V[step.v], c=DATA[scen], lv=LV[scen], isL=scen===0;
+    var dir=isL?'LONG':'SHORT';
+    var txt=function(t){ return t.replace('{EDGE}',isL?'HIGH':'LOW').replace('{DIR}',dir).replace('{ENTRY}',f(lv.entry)).replace('{SIDE}',isL?'ABOVE':'BELOW'); };
+    var bars=agg(c,vw.tf,vw.a,step.m), full=agg(c,vw.tf,vw.a,Math.max(lastM(step.v),step.m));
+    var lock=step.m>=75, trig=step.ev>=5, done=step.ev>=7;
+    var ps=[]; full.forEach(function(b){ ps.push(b.h,b.l); }); if(lock){ ps.push(lv.H,lv.L); }
+    var hi=Math.max.apply(null,ps)+1.5, lo=Math.min.apply(null,ps)-1.5, k=(PH-16)/(hi-lo);
     function y(p){ return Math.round(8+(hi-p)*k); }
-    var n=S.raw.length+1, shown=Math.min(step+1,S.raw.length), cw=100/n;
-    var rng=S.raw.slice(0,Math.min(shown,3));
-    var rH=Math.max.apply(null,rng.map(function(r){return r[1];})), rL=Math.min.apply(null,rng.map(function(r){return r[2];}));
-    var locked=step>=2, trig=step>=5, done=step>=12;
-    // chart: keep existing candles, rebuild overlays
-    var kept=chart.querySelectorAll('.clk-c').length;
-    if(kept>shown){ chart.innerHTML=''; kept=0; }
-    chart.querySelectorAll('.ov').forEach(function(e){ e.remove(); });
-    var box=el('clk-box ov','top:'+y(rH)+'px;height:'+Math.max(2,y(rL)-y(rH))+'px;width:'+(locked?100:shown*cw)+'%');
-    chart.insertBefore(box, chart.firstChild);
-    chart.appendChild(el('clk-lbl ov','left:8px;top:'+(y(rL)+4)+'px;color:#D8B4FE', locked?'ORB LOCKED · 17.5 PTS':'BUILDING RANGE…'));
+    function yc(p){ return Math.max(2,Math.min(PH-2,y(p))); }
+    var slots=Math.round((vw.b-vw.a)/vw.tf), cw=100/slots;
+    var newView=prevV!==step.v;
+    var nseen={};
+    chart.innerHTML='';
+    var inner=el('clk-inner'+(newView&&prevV!==null&&!mq.matches?(step.v===55?' zout':' zin'):''),'');
+    chart.appendChild(inner);
+    if(lock){ inner.appendChild(el('clk-box','left:'+(step.v===15?(60-vw.a)/vw.tf*cw:0)+'%;right:0;top:'+yc(lv.H)+'px;height:'+Math.max(2,yc(lv.L)-yc(lv.H))+'px')); }
     if(trig){
-      chart.appendChild(el('clk-line ov','top:'+y(S.target)+'px;border-color:'+G));
-      chart.appendChild(el('clk-lbl ov',(S.long?'right:8px;top:'+(y(S.target)-18):'left:8px;top:'+(y(S.target)+4))+'px;color:'+G,'TARGET '+f(S.target)));
-      chart.appendChild(el('clk-line ov','top:'+y(S.stop)+'px;border-color:'+O));
-      chart.appendChild(el('clk-lbl ov','right:8px;top:'+(S.long?y(S.stop)-18:y(S.stop)+4)+'px;color:#FDBA74','STOP '+f(S.stop)));
-      chart.appendChild(el('clk-line ov','left:'+(5.5*cw)+'%;top:'+y(S.entry)+'px;border-top:1px dotted '+W));
+      [[lv.target,G,'TARGET '],[lv.stop,'#FDBA74','STOP ']].forEach(function(z){
+        var yy=y(z[0]), off=yy<2||yy>PH-2, yp=yc(z[0]);
+        inner.appendChild(el('clk-line','top:'+yp+'px;border-color:'+z[1]+(off?';opacity:.5':'')));
+        var up=yp<PH/2;
+        inner.appendChild(el('clk-lbl',(step.v===55&&z[0]===lv.target?'left:40%':'right:8px')+';top:'+(up?yp+4:yp-18)+'px;color:'+z[1],z[2]+f(z[0])+(off?(yy<2?' ↑':' ↓'):'')));
+      });
+      var bi=Math.floor((B-vw.a)/vw.tf);
+      inner.appendChild(el('clk-line','left:'+(bi*cw)+'%;top:'+yc(lv.entry)+'px;border-top:1px dotted '+W));
     }
-    for(var i=kept;i<shown;i++){
-      var c=S.raw[i], col=c[3]>=c[0]?G:O, d=el('clk-c','left:'+((i+0.5)*cw)+'%;width:'+cw+'%');
-      var w=document.createElement('i'); w.style.cssText='left:calc(50% - 1px);width:2px;top:'+y(c[1])+'px;height:'+Math.max(2,y(c[2])-y(c[1]))+'px;background:'+col;
-      var b=document.createElement('i'); b.style.cssText='left:18%;right:18%;top:'+y(Math.max(c[0],c[3]))+'px;height:'+Math.max(2,Math.abs(y(c[0])-y(c[3])))+'px;background:'+col+';border-radius:1px';
-      d.appendChild(w); d.appendChild(b); chart.appendChild(d);
-    }
-    if(done) chart.appendChild(el('clk-win ov','left:10px;top:'+(S.long?40:172)+'px','TARGET HIT · +$221.00'));
-    var dir=S.long?'LONG':'SHORT';
-    phaseEl.textContent=done?'TARGET HIT':trig?dir+' TRIGGERED':locked?'RANGE LOCKED · WAITING':'BUILDING RANGE 08:00-08:15';
-    phaseEl.className=done?'done':trig?'trig':'';
-    var L=[[0,'# 8AM ORB · MES · Rithmic',D],[0,'>> STRATEGY STARTING',O],[0,'   symbol MESM6   window 08:00 - 08:15',W],[0,'   risk   stop 15 / target 23 / max -$350',W],[0,'[ok] connected · subscribed MESM6',G],[0,'...  building the range',D],
-      [2,'ORB  high '+f(rH)+'  low '+f(rL),P],[2,'ORB  LOCKED · 17.5 pts · waiting for the bell',P],[5,'>> '+dir+' BREAKOUT @ '+f(S.entry),O],[5,'   stop '+f(S.stop)+'   target '+f(S.target),W],[12,'[$$] TRADE CLOSED · WIN · +$221.00',G]];
-    var want=L.filter(function(r){return r[0]<=step;});
+    if(lock) inner.appendChild(el('clk-lbl','left:8px;top:'+Math.min(PH-16,yc(lv.L)+4)+'px;color:#D8B4FE','ORB 08:00-08:15 · 17.5 PTS'));
+    bars.forEach(function(b,i){
+      var key=step.v+':'+b.s+':'+(b.s+vw.tf<=step.m?'f':step.m); nseen[key]=1;
+      var col=b.c>=b.o?G:O, d=el('clk-c'+(seen[key]||newView?'':' nw'),'left:'+(i*cw)+'%;width:'+cw+'%');
+      var w=document.createElement('i'); w.style.cssText='left:calc(50% - 1px);width:2px;top:'+y(b.h)+'px;height:'+Math.max(1,y(b.l)-y(b.h))+'px;background:'+col;
+      var bd=document.createElement('i'); bd.style.cssText='left:'+(vw.tf===1?'12%':'18%')+';right:'+(vw.tf===1?'12%':'18%')+';top:'+y(Math.max(b.o,b.c))+'px;height:'+Math.max(2,Math.abs(y(b.o)-y(b.c)))+'px;background:'+col+';border-radius:1px';
+      d.appendChild(w); d.appendChild(bd); inner.appendChild(d);
+      if(trig && step.v===1 && b.s===B){ inner.appendChild(el('clk-fill','left:calc('+((i+0.5)*cw)+'% - 7px);top:'+(isL?y(b.l)+6:y(b.h)-20)+'px',isL?'▲':'▼')); }
+    });
+    seen=nseen;
+    if(done) inner.appendChild(el('clk-win','right:10px;top:'+(isL?PH/2+12:PH/2-44)+'px','TARGET HIT · +$221.00'));
+    // time axis
+    var ax=el('clk-axis','');
+    var every=Math.max(1,Math.round(slots/5));
+    for(var t=0;t<slots;t+=every){ if(t*cw<90) ax.appendChild(el('','left:'+(t*cw)+'%',tm(vw.a+t*vw.tf))); }
+    chart.appendChild(ax);
+    // timeframe chips
+    var tfs=el('clk-tfs','');
+    [15,5,1].forEach(function(n){ var s=document.createElement('span'); s.textContent=n+'m'; if(n===vw.tf) s.className='on'; tfs.appendChild(s); });
+    chart.appendChild(tfs);
+    if(newView && prevV!==null && !mq.matches){ chart.appendChild(el('clk-zoomtag',(isL?'bottom:30px':'top:40px'),(step.v===55?'ZOOM OUT · ':'ZOOM IN · ')+vw.tf+'m')); }
+    prevV=step.v;
+    phaseEl.textContent=vw.tf+'m · '+txt(step.ph); phaseEl.className=done?'done':trig?'trig':'';
+    // terminal
+    var L=[[0,'# 8AM ORB · MES · Rithmic',D],[0,'>> STRATEGY STARTING',O],[0,'   symbol MESM6   orb 08:00 - 08:15',W],[0,'   risk   stop 15 / target 23 / max -$350',W],[0,'[ok] connected · subscribed MESM6',G],
+      [1,'ORB  high '+f(lv.H)+'  low '+f(lv.L)+' · LOCKED',P],[2,'...  NY open · chop inside the range',D],[3,'[tf] 15m -> 5m · pressing the '+(isL?'high':'low'),P],[4,'[tf] 5m -> 1m · waiting for the close',P],
+      [5,'>> '+dir+' BREAKOUT · filled '+f(lv.entry),O],[5,'   stop '+f(lv.stop)+'   target '+f(lv.target),W],[6,'[tf] 1m -> 5m · managing the trade',P],[7,'[$$] TRADE CLOSED · WIN · +$221.00',G]];
+    var want=L.filter(function(r){ return r[0]<=step.ev; });
     var have=term.querySelectorAll('div');
-    if(have.length>want.length || (have[0] && term.dataset.scen!==String(scen))){ term.innerHTML=''; have=[]; }
+    if(have.length>want.length || term.dataset.scen!==String(scen)){ term.innerHTML=''; have=[]; }
     term.dataset.scen=String(scen);
     var cur=term.querySelector('.clk-cur'); if(cur) cur.remove();
-    for(var j=have.length;j<want.length;j++){ term.appendChild(el('','color:'+want[j][2],want[j][1])); }
-    var s=document.createElement('span'); s.className='clk-cur'; term.appendChild(s);
+    for(var j=have.length;j<want.length;j++) term.appendChild(el('','color:'+want[j][2],want[j][1]));
+    var cs=document.createElement('span'); cs.className='clk-cur'; term.appendChild(cs);
     pills.forEach(function(p){ var on=+p.dataset.scen===scen; p.classList.toggle('on',on); p.setAttribute('aria-pressed',on?'true':'false'); });
   }
-  function stop(){ clearInterval(timer); timer=null; }
-  function start(){
-    stop();
-    if(mq.matches){ step=12; render(); return; }
-    if(!visible) return;
-    timer=setInterval(function(){
-      step++;
-      if(step>18){ step=0; scen=scen?0:1; chart.innerHTML=''; }
-      render();
-    },600);
+  function stop(){ clearTimeout(timer); timer=null; }
+  function tick(){
+    timer=setTimeout(function(){
+      if(idx>=END){ idx=0; scen=scen?0:1; prevV=null; seen={}; }
+      else idx++;
+      render(); tick();
+    }, S[idx].d);
   }
-  function choose(i){ scen=i; step=mq.matches?12:0; chart.innerHTML=''; term.innerHTML=''; render(); start(); }
-  pills.forEach(function(p){ p.addEventListener('click', function(){ choose(+p.dataset.scen); }); });
-  if(mq.addEventListener) mq.addEventListener('change', function(){ choose(scen); });
+  function start(){ stop(); if(mq.matches){ idx=END; prevV=null; render(); return; } if(visible) tick(); }
+  function choose(i){ scen=i; idx=mq.matches?END:0; prevV=null; seen={}; term.innerHTML=''; render(); start(); }
+  pills.forEach(function(p){ p.addEventListener('click',function(){ choose(+p.dataset.scen); }); });
+  if(mq.addEventListener) mq.addEventListener('change',function(){ choose(scen); });
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible){ if(!timer) start(); } else stop(); },{threshold:0.2}).observe(chart);
-  } else { visible=true; }
-  step=mq.matches?12:0; render(); start();
+  } else visible=true;
+  idx=mq.matches?END:0; render(); start();
 })();
 </script>
 </body>
