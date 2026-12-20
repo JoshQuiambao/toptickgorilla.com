@@ -1446,7 +1446,7 @@
   @media (prefers-reduced-motion: reduce) { .lib-card, .lib-card:hover { transition:none; transform:none; } }
 
   /* ADD TO HOME SCREEN (small toast, phones only) */
-  .a2hs { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 9999; width: max-content; max-width: calc(100vw - 24px); background: rgba(18,13,28,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid #2A2138; border-radius: 999px; padding: 6px 6px 6px 8px; display: flex; gap: 8px; align-items: center; color: #C4BCD6; font: 12.5px/1.3 'DM Sans', sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.4); transform: translateY(160%); opacity: 0; transition: transform .4s ease, opacity .4s ease; }
+  .a2hs { position: fixed; right: 14px; top: 84px; z-index: 9999; width: max-content; max-width: calc(100vw - 24px); background: rgba(18,13,28,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid #2A2138; border-radius: 999px; padding: 6px 6px 6px 8px; display: flex; gap: 8px; align-items: center; color: #C4BCD6; font: 12.5px/1.3 'DM Sans', sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.4); transform: translateY(-14px); opacity: 0; transition: transform .4s ease, opacity .4s ease; }
   .a2hs.show { transform: none; opacity: 1; }
   .a2hs img { width: 22px; height: 22px; border-radius: 6px; flex: none; }
   .a2hs-txt b { color: #F0EAFB; font-weight: 700; }
@@ -3459,7 +3459,7 @@
 })();
 </script>
 
-<!-- Add to Home Screen prompt: small pill, bottom right, 2.5s after load -->
+<!-- Add to Home Screen prompt: small pill, top right under the nav, 2.5s after load -->
 <div class="a2hs" id="a2hs" role="status" hidden>
   <img src="/icons/icon-180.png" alt="">
   <span class="a2hs-txt" id="a2hsTxt"></span>
@@ -3490,6 +3490,7 @@
   }
   function show() {
     setText(); box.hidden = false;
+    var nav = document.querySelector('nav'); if (nav) box.style.top = Math.round(nav.getBoundingClientRect().bottom + 10) + 'px';
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('show'); }); });
     timer = setTimeout(function () { close(0); }, 15000);
   }
