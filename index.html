@@ -31,7 +31,13 @@
 <meta name="twitter:title" content="TopTickGorilla — Futures Trading Hub">
 <meta name="twitter:description" content="Free live futures dashboard with key levels, earnings, economic calendar and trading resources.">
 <link rel="icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0A0710">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TopTick">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Anton&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1438,6 +1444,19 @@
   .lib-fine { margin:14px 0 0; font-family:'JetBrains Mono',monospace; font-size:10px; line-height:1.6; color:var(--muted); }
   @media (max-width:768px) { .lib-pills { flex-wrap:nowrap; overflow-x:auto; margin-right:-24px; padding-right:24px; scrollbar-width:none; } .lib-pill { flex:none; } .lib-panel { padding:22px; } .lib-guide { justify-content:center; } .lib-lede { margin-top:-12px; } .lib-top, .lib-grid, .lib-map { margin-bottom:64px; } }
   @media (prefers-reduced-motion: reduce) { .lib-card, .lib-card:hover { transition:none; transform:none; } }
+
+  /* ADD TO HOME SCREEN (small toast, phones only) */
+  .a2hs { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 9999; width: max-content; max-width: calc(100vw - 24px); background: rgba(18,13,28,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid #2A2138; border-radius: 999px; padding: 6px 6px 6px 8px; display: flex; gap: 8px; align-items: center; color: #C4BCD6; font: 12.5px/1.3 'DM Sans', sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.4); transform: translate(-50%, 160%); opacity: 0; transition: transform .4s ease, opacity .4s ease; }
+  .a2hs.show { transform: translate(-50%, 0); opacity: 1; }
+  .a2hs img { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+  .a2hs-txt b { color: #F0EAFB; font-weight: 700; }
+  .a2hs-txt svg { width: 13px; height: 13px; vertical-align: -2px; color: #F97316; }
+  .a2hs-go { flex: none; background: #F97316; color: #0A0710; border: 0; border-radius: 999px; padding: 5px 11px; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
+  .a2hs-x { flex: none; background: none; border: 0; color: #8A8296; font-size: 16px; line-height: 1; padding: 2px 6px; cursor: pointer; }
+  .a2hs-steps { display: none; }
+  .a2hs.ios .a2hs-steps { display: inline; }
+  .a2hs.ios .a2hs-and, .a2hs.ios .a2hs-go { display: none; }
+  @media (prefers-reduced-motion: reduce) { .a2hs { transition: none; } }
 </style>
 <script>
   // Full-screen chart symbols (keys match the openChart() calls on the dashboard cards)
@@ -3438,6 +3457,43 @@
   });
   if($('qCount'))$('qCount').textContent=BANK.length;
   stats(); setMode('daily');
+})();
+</script>
+
+<!-- Add to Home Screen prompt (phones only) -->
+<div class="a2hs" id="a2hs" role="status" hidden>
+  <img src="/icons/icon-180.png" alt="">
+  <span class="a2hs-txt"><span class="a2hs-steps">Tap <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> then <b>Add to Home Screen</b></span><span class="a2hs-and">Save <b>TopTick</b> as an app</span></span>
+  <button class="a2hs-go" id="a2hsGo" type="button">Add</button>
+  <button class="a2hs-x" id="a2hsX" type="button" aria-label="Dismiss">&times;</button>
+</div>
+  <button class="a2hs-go" id="a2hsGo" type="button">Install</button>
+  <button class="a2hs-x" id="a2hsX" type="button" aria-label="Not now">&times;</button>
+</div>
+<script>
+(function () {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+  var KEY = 'ttgA2hs', box = document.getElementById('a2hs'); if (!box) return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var phone = ios || /Android/.test(ua);
+  var snoozed = +(localStorage.getItem(KEY) || 0) > Date.now();
+  if (standalone || !phone || snoozed) return;
+  var deferred = null;
+  function show() { box.hidden = false; requestAnimationFrame(function () { box.classList.add('show'); }); setTimeout(function () { if (box.classList.contains('show')) hide(3); }, 12000); }
+  function hide(days) { box.classList.remove('show'); setTimeout(function () { box.hidden = true; }, 450); localStorage.setItem(KEY, Date.now() + days * 864e5); }
+  if (ios) {
+    box.classList.add('ios');
+    setTimeout(show, 8000);
+  } else {
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; setTimeout(show, 8000); });
+  }
+  document.getElementById('a2hsGo').addEventListener('click', function () {
+    if (!deferred) return; deferred.prompt();
+    deferred.userChoice.then(function (r) { hide(r.outcome === 'accepted' ? 3650 : 14); deferred = null; });
+  });
+  document.getElementById('a2hsX').addEventListener('click', function () { hide(14); });
+  window.addEventListener('appinstalled', function () { hide(3650); });
 })();
 </script>
 </body>
