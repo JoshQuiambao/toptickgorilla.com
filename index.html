@@ -726,6 +726,36 @@
   }
   @media (prefers-reduced-motion: reduce) { .clk-c.nw, .clk-win, .clk-fill, .clk-inner, .clk-termbody div { animation:none !important; } }
 
+
+  /* POP QUIZ */
+  .quiz-inner { max-width:760px; margin:0 auto; }
+  .quiz-lede { font-size:16px; line-height:1.7; color:var(--text); margin-bottom:28px; }
+  .quiz-card { background:var(--panel); border:1px solid #2A2138; border-radius:16px; padding:28px; }
+  .quiz-top { display:flex; justify-content:space-between; gap:12px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--muted); }
+  .quiz-bar { height:4px; background:#2A2138; border-radius:2px; margin:12px 0 24px; overflow:hidden; }
+  .quiz-bar i { display:block; height:100%; width:0; background:var(--gold); transition:width .3s ease; }
+  .quiz-q { font-family:'DM Sans',sans-serif; font-weight:700; font-size:clamp(19px,2.4vw,24px); line-height:1.35; color:var(--white); margin-bottom:20px; }
+  .quiz-opts { display:grid; gap:10px; }
+  .quiz-opt { display:flex; gap:14px; align-items:center; width:100%; min-height:52px; padding:12px 16px; text-align:left; font:inherit; font-size:15px; color:var(--white); background:#0D0815; border:1px solid #2A2138; border-radius:10px; cursor:pointer; transition:border-color .2s, background .2s; }
+  .quiz-opt:hover:not(:disabled) { border-color:rgba(249,115,22,.5); }
+  .quiz-opt b { flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:6px; border:1px solid #3A2F4A; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
+  .quiz-opt:disabled { cursor:default; }
+  .quiz-opt.right { border-color:var(--green); background:rgba(0,255,136,.08); }
+  .quiz-opt.right b { background:var(--green); border-color:var(--green); color:#0A0710; }
+  .quiz-opt.wrong { border-color:var(--red); background:rgba(255,68,102,.08); }
+  .quiz-opt.wrong b { background:var(--red); border-color:var(--red); color:#0A0710; }
+  .quiz-why { margin-top:16px; font-size:14px; line-height:1.6; color:var(--text); }
+  .quiz-why strong { font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.08em; margin-right:6px; }
+  .quiz-next { margin-top:20px; min-height:48px; padding:0 24px; border:0; border-radius:10px; background:var(--gold); color:#0A0710; font:inherit; font-weight:700; font-size:15px; cursor:pointer; }
+  .quiz-end { text-align:center; }
+  .quiz-big { font-family:'Anton',sans-serif; font-size:96px; line-height:1; color:var(--white); margin-top:20px; }
+  .quiz-rank { font-family:'Anton',sans-serif; font-size:30px; color:var(--gold); margin-top:8px; text-transform:uppercase; }
+  .quiz-rankdesc { max-width:460px; margin:10px auto 0; font-size:15px; line-height:1.6; color:var(--text); }
+  .quiz-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+  .quiz-ghost { display:inline-flex; align-items:center; margin-top:20px; min-height:48px; padding:0 24px; border:1px solid #3A2F4A; border-radius:10px; color:var(--white); text-decoration:none; font-weight:500; font-size:15px; }
+  .quiz-ghost:hover { border-color:var(--cyan); }
+  @media (max-width:600px) { .quiz-card { padding:20px; } .quiz-big { font-size:72px; } .quiz-next, .quiz-ghost { width:100%; justify-content:center; } }
+
   /* Terminal */
   .terminal { background: #0E0A16; border: 1px solid var(--border); overflow: hidden; }
 
@@ -2270,6 +2300,35 @@
   </div>
 </section>
 
+<div class="divider"></div>
+
+<!-- POP QUIZ -->
+<section id="quiz" class="quiz">
+  <div class="quiz-inner reveal">
+    <div class="section-label">Pop Quiz</div>
+    <h2 class="section-title">Think you know futures<span>?</span></h2>
+    <p class="quiz-lede">10 quick questions on contracts, risk, prop firms and the 8AM ORB. Get them all and you're a Top Tick Gorilla.</p>
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-top"><span id="quizCount">QUESTION 1 OF 10</span><span id="quizScore">SCORE 0</span></div>
+      <div class="quiz-bar"><i id="quizBar"></i></div>
+      <h3 class="quiz-q" id="quizQ"></h3>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-why" id="quizWhy" aria-live="polite"></div>
+      <button type="button" class="quiz-next" id="quizNext" hidden>Next question →</button>
+    </div>
+    <div class="quiz-card quiz-end" id="quizEnd" hidden>
+      <div class="quiz-top"><span>RESULTS</span><span id="quizBest"></span></div>
+      <div class="quiz-big" id="quizFinal">0/10</div>
+      <div class="quiz-rank" id="quizRank"></div>
+      <p class="quiz-rankdesc" id="quizRankDesc"></p>
+      <div class="quiz-actions">
+        <button type="button" class="quiz-next" id="quizAgain">Take it again</button>
+        <a class="quiz-ghost" href="#journal">Study up in the Library</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Bible Verse Corner -->
 <div class="verse-corner" id="verseCorner">
   <div class="verse-text" id="verseText"></div>
@@ -3126,6 +3185,65 @@
     new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible){ if(!timer) start(); } else stop(); },{threshold:0.2}).observe(chart);
   } else visible=true;
   idx=mq.matches?END:0; render(); start();
+})();
+</script>
+<script>
+(function(){
+  var card=document.getElementById('quizCard'); if(!card) return;
+  var BANK=[
+    ['How much is one point worth on MES (Micro E-mini S&P 500)?',['$5','$50','$12.50','$2'],0,'MES is 1/10 the size of ES. One point is $5, so one tick (0.25) is $1.25.'],
+    ['How much is one point worth on NQ (E-mini Nasdaq-100)?',['$2','$20','$50','$100'],1,'NQ is $20 per point. Its micro, MNQ, is $2 per point.'],
+    ['ES moves in ticks of 0.25 points. What is one tick worth?',['$1.25','$5','$12.50','$25'],2,'ES is $50 per point, so a quarter point is $12.50.'],
+    ['Gold futures (GC) move $1.00. What does one contract make or lose?',['$10','$50','$100','$1,000'],2,'GC covers 100 troy ounces, so every $1 move is $100.'],
+    ['Crude oil (CL) moves one tick ($0.01). What is that worth?',['$1','$10','$100','$0.50'],1,'CL is 1,000 barrels. 1,000 × $0.01 = $10 per tick.'],
+    ['In the 8AM ORB playbook, what sets the opening range?',['The previous day\u2019s close','The high and low from 8:00 to 8:15','The first 1 minute candle after 9:30','The overnight high and low'],1,'The range is the high and low of the 8:00 to 8:15 window. Once it locks, the bot waits for a confirmed break.'],
+    ['What is a bracket order?',['Two entries at different prices','An entry with a stop loss and profit target attached','An order that only fills at the open','A hedge in a second market'],1,'A bracket sends the entry with its stop and target together, so risk is set the moment you\u2019re filled.'],
+    ['Why do moves in NVDA, AAPL and MSFT matter so much for NQ?',['They report earnings every week','They are among the biggest weights in the Nasdaq-100','They trade on the CME','They move opposite to the index'],1,'The Mag 7 carry a big share of the Nasdaq-100\u2019s weight, so when they move together NQ usually follows.'],
+    ['When the US dollar rallies hard, gold tends to\u2026',['Rally with it','Drift lower','Stop trading','Ignore it completely'],1,'Gold is priced in dollars, so a stronger dollar often pressures gold. It\u2019s a tendency, not a rule.'],
+    ['You trade 6 MES with a 15 point stop. How much is at risk?',['$90','$150','$450','$900'],2,'15 points × $5 × 6 contracts = $450. Always know your dollar risk before you click.'],
+    ['What fails most prop firm evaluations instantly?',['Taking a day off','Breaking the max drawdown or daily loss limit','Trading micros instead of minis','Making too much in one day'],1,'Rules vary by firm, but hitting the drawdown or daily loss limit ends the account on the spot. Protect the drawdown first.'],
+    ['What is copy trading across funded accounts?',['Copying signals from a stranger online','One lead account\u2019s trades mirrored to your other accounts','Trading the same idea on different days','Splitting one account into two'],1,'You trade one lead account and software mirrors every order to your follower accounts, so they all trade the same plan.']
+  ];
+  var RANKS=[[10,'Top Tick Gorilla','Perfect score. You know the contracts, the risk and the playbook. Go get funded.'],[8,'Funded Trader','Sharp. A couple of slips, but you\u2019d pass the evaluation.'],[5,'In Evaluation','Solid base. Brush up on contract values and risk, then run it back.'],[0,'Paper Trader','Everyone starts here. Hit the Library, then come back and beat this score.']];
+  var q=document.getElementById('quizQ'), opts=document.getElementById('quizOpts'), why=document.getElementById('quizWhy'), next=document.getElementById('quizNext');
+  var cnt=document.getElementById('quizCount'), sc=document.getElementById('quizScore'), bar=document.getElementById('quizBar'), end=document.getElementById('quizEnd');
+  var set=[], i=0, score=0, N=10;
+  function shuffle(a){ a=a.slice(); for(var j=a.length-1;j>0;j--){ var r=Math.floor(Math.random()*(j+1)), t=a[j]; a[j]=a[r]; a[r]=t; } return a; }
+  function start(){
+    set=shuffle(BANK).slice(0,N).map(function(x){ var order=shuffle([0,1,2,3]); return {q:x[0], o:order.map(function(k){ return x[1][k]; }), a:order.indexOf(x[2]), w:x[3]}; });
+    i=0; score=0; end.hidden=true; card.hidden=false; show();
+  }
+  function show(){
+    var it=set[i];
+    cnt.textContent='QUESTION '+(i+1)+' OF '+N; sc.textContent='SCORE '+score; bar.style.width=(i/N*100)+'%';
+    q.textContent=it.q; why.textContent=''; next.hidden=true; opts.innerHTML='';
+    it.o.forEach(function(t,k){
+      var b=document.createElement('button'); b.type='button'; b.className='quiz-opt';
+      var l=document.createElement('b'); l.textContent='ABCD'[k]; b.appendChild(l); b.appendChild(document.createTextNode(t));
+      b.addEventListener('click',function(){ pick(k); }); opts.appendChild(b);
+    });
+  }
+  function pick(k){
+    var it=set[i], bs=opts.querySelectorAll('.quiz-opt'), ok=k===it.a;
+    if(ok) score++;
+    bs.forEach(function(b,j){ b.disabled=true; if(j===it.a) b.classList.add('right'); else if(j===k) b.classList.add('wrong'); });
+    why.innerHTML=''; var s=document.createElement('strong'); s.textContent=ok?'CORRECT.':'NOT QUITE.'; s.style.color=ok?'var(--green)':'var(--red)';
+    why.appendChild(s); why.appendChild(document.createTextNode(it.w));
+    sc.textContent='SCORE '+score; bar.style.width=((i+1)/N*100)+'%';
+    next.textContent=i===N-1?'See my score →':'Next question →'; next.hidden=false; next.focus({preventScroll:true});
+  }
+  function finish(){
+    card.hidden=true; end.hidden=false;
+    var best=0; try{ best=+localStorage.getItem('ttgQuizBest')||0; if(score>best){ best=score; localStorage.setItem('ttgQuizBest',String(score)); } }catch(e){ best=Math.max(best,score); }
+    document.getElementById('quizFinal').textContent=score+'/'+N;
+    document.getElementById('quizBest').textContent='BEST '+best+'/'+N;
+    var r=RANKS.filter(function(x){ return score>=x[0]; })[0];
+    document.getElementById('quizRank').textContent=r[1]; document.getElementById('quizRankDesc').textContent=r[2];
+    document.getElementById('quizAgain').focus({preventScroll:true});
+  }
+  next.addEventListener('click',function(){ if(i<N-1){ i++; show(); } else finish(); });
+  document.getElementById('quizAgain').addEventListener('click',start);
+  start();
 })();
 </script>
 </body>
