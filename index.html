@@ -651,6 +651,67 @@
   .stack-detail { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
   .stack-status { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--green); letter-spacing: 0.05em; }
 
+
+  /* CLANKER (TECH) */
+  .clk-head { display:flex; flex-wrap:wrap; gap:32px; align-items:flex-end; justify-content:space-between; }
+  .clk-intro { flex:1 1 560px; max-width:720px; }
+  .clk-title { font-size:clamp(40px,6vw,76px); letter-spacing:0; line-height:.95; text-transform:uppercase; }
+  .clk-title span { color:var(--cyan); }
+  .clk-lede { font-size:16px; line-height:1.75; color:var(--text); max-width:640px; }
+  .clk-lede a { color:var(--gold); text-decoration:none; font-weight:700; }
+  .clk-ctas { display:flex; gap:12px; flex-wrap:wrap; }
+  .clk-btn { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 22px; border-radius:10px; font-family:'DM Sans',sans-serif; font-weight:700; font-size:15px; text-decoration:none; transition:transform .2s, border-color .2s; }
+  .clk-btn:hover { transform:translateY(-2px); }
+  .clk-btn-main { background:var(--gold); color:#0A0710; }
+  .clk-btn-ghost { border:1px solid #3A2F4A; color:var(--white); font-weight:500; }
+  .clk-btn-ghost:hover { border-color:var(--cyan); }
+  .clk-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:48px; scroll-margin-top:90px; }
+  .clk-card { display:flex; flex-direction:column; gap:16px; background:var(--panel); border:1px solid #2A2138; border-radius:16px; padding:22px; min-width:0; }
+  .clk-cardtop { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
+  .clk-phase b { font-weight:400; color:var(--cyan); }
+  .clk-phase b.trig { color:var(--gold); } .clk-phase b.done { color:var(--green); }
+  .clk-toggle { display:flex; gap:6px; }
+  .clk-pill { font:inherit; font-size:12px; min-height:32px; padding:0 14px; border-radius:999px; cursor:pointer; border:1px solid #3A2F4A; background:transparent; color:var(--text); }
+  .clk-pill.on { background:var(--gold); border-color:var(--gold); color:#0A0710; }
+  .clk-chart { position:relative; height:240px; border-radius:8px; background:#0D0815; overflow:hidden; }
+  .clk-chart > div { position:absolute; }
+  .clk-box { left:0; background:rgba(192,132,252,.12); border-top:1px solid var(--cyan); border-bottom:1px solid var(--cyan); transition:width .4s ease; }
+  .clk-lbl { font-family:'JetBrains Mono',monospace; font-size:11px; white-space:nowrap; }
+  .clk-line { left:0; right:0; border-top:1px dashed; }
+  .clk-c { top:0; bottom:0; animation:clkIn .35s ease-out backwards; }
+  .clk-c i { position:absolute; display:block; }
+  .clk-win { padding:6px 12px; border-radius:999px; background:var(--green); color:#0A0710; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; white-space:nowrap; animation:clkIn .35s ease-out backwards; }
+  .clk-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  .clk-stat { background:#0D0815; border:1px solid #2A2138; border-radius:10px; padding:12px; }
+  .clk-stat b { display:block; font-family:'Anton',sans-serif; font-weight:400; font-size:24px; color:var(--white); }
+  .clk-stat b.o { color:#FDBA74; } .clk-stat b.g { color:var(--green); } .clk-stat b.p { color:#D8B4FE; }
+  .clk-stat span { font-size:12px; color:var(--muted); }
+  .clk-note { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); }
+  .clk-term { display:flex; flex-direction:column; background:#07050B; border:1px solid #2A2138; border-radius:16px; overflow:hidden; min-width:0; }
+  .clk-termbar { display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid #2A2138; }
+  .clk-termbar i { width:11px; height:11px; border-radius:50%; }
+  .clk-termbar span { margin-left:10px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
+  .clk-termbody { padding:18px 20px; min-height:330px; font-family:'JetBrains Mono',monospace; font-size:13px; line-height:1.75; overflow-x:auto; }
+  .clk-termbody div { white-space:pre; animation:clkIn .35s ease-out backwards; }
+  .clk-cur { display:inline-block; width:8px; height:15px; background:var(--green); vertical-align:middle; animation:blink 1s infinite; }
+  .clk-stack { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:24px; }
+  .clk-chip { display:flex; gap:14px; align-items:center; padding:16px; border:1px solid #2A2138; border-radius:12px; background:var(--panel); transition:border-color .3s, transform .3s; }
+  .clk-chip:hover { border-color:rgba(249,115,22,.35); transform:translateY(-2px); }
+  .clk-chip svg { flex:0 0 auto; }
+  .clk-chip b { display:block; color:var(--white); font-weight:700; font-size:15px; }
+  .clk-chip span { font-size:12px; color:var(--muted); line-height:1.4; }
+  @keyframes clkIn { from { opacity:0; transform:translateY(4px); } }
+  @media (max-width: 1000px) { .clk-grid { grid-template-columns:minmax(0,1fr); } .clk-stack { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 600px) {
+    .clk-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .clk-chip { flex-direction:column; align-items:flex-start; gap:10px; padding:14px; }
+    .clk-termbody { font-size:10.5px; padding:14px; min-height:260px; }
+    .clk-card { padding:16px; }
+    .clk-win { font-size:11px; padding:5px 10px; }
+    .clk-ctas { width:100%; } .clk-btn { flex:1 1 auto; justify-content:center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .clk-c, .clk-win, .clk-termbody div { animation:none; } .clk-box { transition:none; } }
+
   /* Terminal */
   .terminal { background: #0E0A16; border: 1px solid var(--border); overflow: hidden; }
 
@@ -1782,103 +1843,60 @@
 <div class="divider"></div>
 
 <!-- TECH -->
-<section id="tech">
-  <div class="section-label">Tech</div>
-  <h2 class="section-title">Clanker<span>.</span></h2>
+<section id="tech" class="clk">
+  <div class="clk-head">
+    <div class="clk-intro reveal">
+      <div class="section-label">Tech · Clanker</div>
+      <h2 class="section-title clk-title">My bot trades the open.<br><span>I just watch.</span></h2>
+      <p class="clk-lede">Clanker is my fully automated <a href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot" target="_blank" rel="noopener">8AM Opening Range Breakout bot</a>. Built from scratch, it connects straight to Rithmic, watches every tick from 8:00, locks the range at 8:15 and only fires bracket orders once the breakout's confluences confirm after the New York bell. Every trade is logged to CSV and synced to my journal. Risk is hardcoded: it can't revenge trade, can't overtrade, and shuts itself off at the daily loss limit.</p>
+    </div>
+    <div class="clk-ctas reveal">
+      <a class="clk-btn clk-btn-main" href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Fork it on GitHub</a>
+      <a class="clk-btn clk-btn-ghost" href="#clkReplay"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#C084FC"/></svg>Replay a trade</a>
+    </div>
+  </div>
 
-  <div class="tech-layout">
-    <div class="tech-content reveal">
-
-          <p>
-        The <a href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot" target="_blank" style="color:var(--gold); text-decoration:none;"><strong>Order Flow ORB Strategy Bot</strong></a> is a fully automated trading system
-        built from scratch, connecting directly to Rithmic via API,
-        watching every tick from 8:00 AM, locking the opening range at 8:15,
-        &amp; firing bracket orders the moment a breakout's confluences are confirmed after the New York opening bell (elaborated in the README).
-      </p>
-      <p>
-        Every trade is automatically logged to CSV & synced with a custom
-        trading journal. Risk management is hardcoded: the bot cannot revenge trade,
-        cannot overtrade, and shuts itself down when the daily loss limit is hit.
-      </p>
-      <p>
-        The full source code is public on <a href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:none;">my GitHub</a>.
-        Feel free to fork it, build on it, or use it as a foundation for your own strategy.
-        The only ask: don't call it lucky. Put in the work.</p>
-      
-
-      <div class="tech-stack">
-        <div class="stack-item">
-          <div class="stack-icon">🐍</div>
-          <div class="stack-info">
-            <div class="stack-name">Python 3.11</div>
-            <div class="stack-detail">async_rithmic · pandas · asyncio · aiohttp</div>
-          </div>
-          <div class="stack-status">ACTIVE</div>
-        </div>
-        <div class="stack-item">
-          <div class="stack-icon">⚡</div>
-          <div class="stack-info">
-            <div class="stack-name">Rithmic API</div>
-            <div class="stack-detail">Direct market access · Protocol Buffers · WebSocket</div>
-          </div>
-          <div class="stack-status">CONNECTING</div>
-        </div>
-        <div class="stack-item">
-          <div class="stack-icon">📱</div>
-          <div class="stack-info">
-            <div class="stack-name">Alerts</div>
-            <div class="stack-detail">Real time trade notifications · Entry and exit alerts</div>
-          </div>
-          <div class="stack-status">BUILT</div>
-        </div>
-        <div class="stack-item">
-          <div class="stack-icon">📊</div>
-          <div class="stack-info">
-            <div class="stack-name">Auto Trade Journal</div>
-            <div class="stack-detail">CSV logging · Google Sheets compatible</div>
-          </div>
-          <div class="stack-status">ACTIVE</div>
-        </div>
+  <div class="clk-grid" id="clkReplay">
+    <div class="clk-card reveal">
+      <div class="clk-cardtop">
+        <span class="clk-phase">MESM6 · 5m · <b id="clkPhase">BUILDING RANGE 08:00-08:15</b></span>
+        <span class="clk-toggle">
+          <button type="button" class="clk-pill on" data-scen="0" aria-pressed="true">LONG</button>
+          <button type="button" class="clk-pill" data-scen="1" aria-pressed="false">SHORT</button>
+        </span>
       </div>
+      <div class="clk-chart" id="clkChart" role="img" aria-label="Animated example of an 8AM opening range breakout: the 8:00 to 8:15 range locks, price breaks out and runs to the target."></div>
+      <div class="clk-stats">
+        <div class="clk-stat"><b>08:15</b><span>Range locks</span></div>
+        <div class="clk-stat"><b class="o">15 PT</b><span>Stop ($150)</span></div>
+        <div class="clk-stat"><b class="g">23 PT</b><span>Target ($230)</span></div>
+        <div class="clk-stat"><b class="p">-$350</b><span>Daily kill switch</span></div>
+      </div>
+      <div class="clk-note">Example replay for illustration, not a live feed.</div>
     </div>
 
-    <div class="terminal reveal">
-      <div class="terminal-bar">
-        <div class="terminal-dot t-red"></div>
-        <div class="terminal-dot t-yellow"></div>
-        <div class="terminal-dot t-green-dot"></div>
-        <span class="terminal-title">orb_strategy.py - trading_bot</span>
-      </div>
-      <div class="terminal-body">
-        <div><span class="t-comment"># Jet Quiambao's 8AM ORB Strategy</span></div>
-        <div><span class="t-comment"># MES - Lucid Trading / Rithmic</span></div>
-        <div>&nbsp;</div>
-        <div><span class="t-muted">════════════════════════════</span></div>
-        <div><span class="t-info">🚀 STRATEGY STARTING</span></div>
-        <div><span class="t-key">   Symbol    </span><span class="t-val">: MESM6</span></div>
-        <div><span class="t-key">   ORB Window </span><span class="t-val">: 08:00 - 08:15</span></div>
-        <div><span class="t-key">   Stop       </span><span class="t-val">: 15 points ($150)</span></div>
-        <div><span class="t-key">   Target     </span><span class="t-val">: 23 points ($230)</span></div>
-        <div><span class="t-key">   Max Loss   </span><span class="t-val">: $350</span></div>
-        <div><span class="t-muted">════════════════════════════</span></div>
-        <div>&nbsp;</div>
-        <div><span class="t-info">✅ Connected to Rithmic</span></div>
-        <div><span class="t-info">📡 Subscribed to MESM6</span></div>
-        <div><span class="t-info">⏳ Waiting for 8:00 AM...</span></div>
-        <div>&nbsp;</div>
-        <div><span class="t-key">ORB High </span><span class="t-str">: 6,660.25</span></div>
-        <div><span class="t-key">ORB Low  </span><span class="t-str">: 6,642.75</span></div>
-        <div><span class="t-info">✅ ORB LOCKED — 17.5 pts</span></div>
-        <div>&nbsp;</div>
-        <div><span class="t-info">🟢 LONG BREAKOUT at 6,660.50</span></div>
-        <div><span class="t-key">Stop     </span><span class="t-warn">: 6,645.50</span></div>
-        <div><span class="t-key">Target   </span><span class="t-val">: 6,683.50</span></div>
-        <div>&nbsp;</div>
-        <div><span class="t-info">✅ TRADE CLOSED — WIN</span></div>
-        <div><span class="t-key">Net P&L  </span><span class="t-val">: +$221.00</span></div>
-        <div><span class="t-muted">════════════════════════════</span></div>
-        <div><span class="t-comment">$ </span><span class="t-cursor"></span></div>
-      </div>
+    <div class="clk-term reveal">
+      <div class="clk-termbar"><i style="background:#F97316"></i><i style="background:#C084FC"></i><i style="background:#00FF88"></i><span>orb_strategy.py · live</span></div>
+      <div class="clk-termbody" id="clkTerm" aria-live="off"></div>
+    </div>
+  </div>
+
+  <div class="clk-stack">
+    <div class="clk-chip reveal">
+      <svg width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="Python"><path fill="#3776AB" d="M11.9 2C6.8 2 7.1 4.2 7.1 4.2v2.3h4.9v.7H5.2S2 6.8 2 12c0 5.2 2.8 5 2.8 5h1.7v-2.4s-.1-2.8 2.8-2.8h4.8s2.7 0 2.7-2.6V4.7S17.2 2 11.9 2zM9.2 3.5a.9.9 0 110 1.8.9.9 0 010-1.8z"/><path fill="#FFD43B" d="M12.1 22c5.1 0 4.8-2.2 4.8-2.2v-2.3H12v-.7h6.8S22 17.2 22 12c0-5.2-2.8-5-2.8-5h-1.7v2.4s.1 2.8-2.8 2.8H9.9s-2.7 0-2.7 2.6v4.5S6.8 22 12.1 22zm2.7-1.5a.9.9 0 110-1.8.9.9 0 010 1.8z"/></svg>
+      <div><b>Python 3.11</b><span>async_rithmic · pandas · asyncio · aiohttp</span></div>
+    </div>
+    <div class="clk-chip reveal">
+      <svg width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="Rithmic API"><rect x="2" y="2" width="20" height="20" rx="5" fill="#2A1D3D"/><path d="M13 5l-6 8h5l-1 6 6-8h-5z" fill="#C084FC"/></svg>
+      <div><b>Rithmic API</b><span>Direct market access · Protocol Buffers · WebSocket</span></div>
+    </div>
+    <div class="clk-chip reveal">
+      <svg width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="Alerts"><rect x="2" y="2" width="20" height="20" rx="5" fill="#3A1E0C"/><path d="M8 11a4 4 0 018 0c0 4 1.7 5 1.7 5H6.3S8 15 8 11zM10.6 18a1.4 1.4 0 002.8 0" fill="none" stroke="#F97316" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="2" fill="#00FF88"/></svg>
+      <div><b>Trade Alerts</b><span>Real time entry and exit notifications</span></div>
+    </div>
+    <div class="clk-chip reveal">
+      <svg width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="Auto trade journal"><rect x="4" y="2" width="16" height="20" rx="2" fill="#0F9D58"/><path d="M7.5 10h9v7h-9zM7.5 13.5h9M12 10v7" stroke="#fff" stroke-width="1.3" fill="none"/></svg>
+      <div><b>Auto Trade Journal</b><span>CSV logging · Google Sheets compatible</span></div>
     </div>
   </div>
 </section>
@@ -2982,6 +3000,83 @@
     cards.forEach(function(c){ var show=f==='all'||c.dataset.cat===f; c.hidden=!show; if(show) n++; });
     count.textContent=n+(n===1?' VIDEO':' VIDEOS');
   }); });
+})();
+</script>
+<script>
+(function(){
+  var chart=document.getElementById('clkChart'), term=document.getElementById('clkTerm'), phaseEl=document.getElementById('clkPhase');
+  if(!chart) return;
+  var pills=document.querySelectorAll('.clk-pill');
+  var SC=[
+    {long:true, entry:6660.5, stop:6645.5, target:6683.5, raw:[[6650,6656,6644,6653],[6653,6660.25,6648,6649],[6649,6652,6642.75,6655],[6655,6658,6650,6657],[6657,6659,6652,6654],[6654,6661,6653,6660.5],[6660.5,6667,6659,6666],[6666,6670,6662,6664],[6664,6672,6663,6671],[6671,6676,6668,6674],[6674,6675,6667,6669],[6669,6678,6668,6677],[6677,6684,6675,6683.5]]},
+    {long:false, entry:6642.5, stop:6657.5, target:6619.5, raw:[[6650,6656,6644,6647],[6647,6660.25,6646,6655],[6655,6657,6642.75,6645],[6645,6650,6644,6648],[6648,6649,6643,6644],[6644,6645,6641,6642.5],[6642.5,6643,6634,6635],[6635,6638,6632,6637],[6637,6638,6628,6629],[6629,6631,6624,6626],[6626,6630,6625,6629],[6629,6630,6621,6622],[6622,6623,6619,6619.5]]}
+  ];
+  var G='#00FF88',O='#F97316',P='#C084FC',D='#8E84A0',W='#F0EAFB';
+  var scen=0, step=0, timer=null, visible=false;
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function f(p){ return p.toLocaleString('en-US',{minimumFractionDigits:2}); }
+  function el(cls, css, txt){ var d=document.createElement('div'); if(cls) d.className=cls; d.style.cssText=css; if(txt) d.textContent=txt; return d; }
+  function render(){
+    var S=SC[scen], all=[].concat.apply([],S.raw).concat([S.stop,S.target]);
+    var hi=Math.max.apply(null,all)+3, lo=Math.min.apply(null,all)-3, k=224/(hi-lo);
+    function y(p){ return Math.round(8+(hi-p)*k); }
+    var n=S.raw.length+1, shown=Math.min(step+1,S.raw.length), cw=100/n;
+    var rng=S.raw.slice(0,Math.min(shown,3));
+    var rH=Math.max.apply(null,rng.map(function(r){return r[1];})), rL=Math.min.apply(null,rng.map(function(r){return r[2];}));
+    var locked=step>=2, trig=step>=5, done=step>=12;
+    // chart: keep existing candles, rebuild overlays
+    var kept=chart.querySelectorAll('.clk-c').length;
+    if(kept>shown){ chart.innerHTML=''; kept=0; }
+    chart.querySelectorAll('.ov').forEach(function(e){ e.remove(); });
+    var box=el('clk-box ov','top:'+y(rH)+'px;height:'+Math.max(2,y(rL)-y(rH))+'px;width:'+(locked?100:shown*cw)+'%');
+    chart.insertBefore(box, chart.firstChild);
+    chart.appendChild(el('clk-lbl ov','left:8px;top:'+(y(rL)+4)+'px;color:#D8B4FE', locked?'ORB LOCKED · 17.5 PTS':'BUILDING RANGE…'));
+    if(trig){
+      chart.appendChild(el('clk-line ov','top:'+y(S.target)+'px;border-color:'+G));
+      chart.appendChild(el('clk-lbl ov',(S.long?'right:8px;top:'+(y(S.target)-18):'left:8px;top:'+(y(S.target)+4))+'px;color:'+G,'TARGET '+f(S.target)));
+      chart.appendChild(el('clk-line ov','top:'+y(S.stop)+'px;border-color:'+O));
+      chart.appendChild(el('clk-lbl ov','right:8px;top:'+(S.long?y(S.stop)-18:y(S.stop)+4)+'px;color:#FDBA74','STOP '+f(S.stop)));
+      chart.appendChild(el('clk-line ov','left:'+(5.5*cw)+'%;top:'+y(S.entry)+'px;border-top:1px dotted '+W));
+    }
+    for(var i=kept;i<shown;i++){
+      var c=S.raw[i], col=c[3]>=c[0]?G:O, d=el('clk-c','left:'+((i+0.5)*cw)+'%;width:'+cw+'%');
+      var w=document.createElement('i'); w.style.cssText='left:calc(50% - 1px);width:2px;top:'+y(c[1])+'px;height:'+Math.max(2,y(c[2])-y(c[1]))+'px;background:'+col;
+      var b=document.createElement('i'); b.style.cssText='left:18%;right:18%;top:'+y(Math.max(c[0],c[3]))+'px;height:'+Math.max(2,Math.abs(y(c[0])-y(c[3])))+'px;background:'+col+';border-radius:1px';
+      d.appendChild(w); d.appendChild(b); chart.appendChild(d);
+    }
+    if(done) chart.appendChild(el('clk-win ov','left:10px;top:'+(S.long?40:172)+'px','TARGET HIT · +$221.00'));
+    var dir=S.long?'LONG':'SHORT';
+    phaseEl.textContent=done?'TARGET HIT':trig?dir+' TRIGGERED':locked?'RANGE LOCKED · WAITING':'BUILDING RANGE 08:00-08:15';
+    phaseEl.className=done?'done':trig?'trig':'';
+    var L=[[0,'# 8AM ORB · MES · Rithmic',D],[0,'>> STRATEGY STARTING',O],[0,'   symbol MESM6   window 08:00 - 08:15',W],[0,'   risk   stop 15 / target 23 / max -$350',W],[0,'[ok] connected · subscribed MESM6',G],[0,'...  building the range',D],
+      [2,'ORB  high '+f(rH)+'  low '+f(rL),P],[2,'ORB  LOCKED · 17.5 pts · waiting for the bell',P],[5,'>> '+dir+' BREAKOUT @ '+f(S.entry),O],[5,'   stop '+f(S.stop)+'   target '+f(S.target),W],[12,'[$$] TRADE CLOSED · WIN · +$221.00',G]];
+    var want=L.filter(function(r){return r[0]<=step;});
+    var have=term.querySelectorAll('div');
+    if(have.length>want.length || (have[0] && term.dataset.scen!==String(scen))){ term.innerHTML=''; have=[]; }
+    term.dataset.scen=String(scen);
+    var cur=term.querySelector('.clk-cur'); if(cur) cur.remove();
+    for(var j=have.length;j<want.length;j++){ term.appendChild(el('','color:'+want[j][2],want[j][1])); }
+    var s=document.createElement('span'); s.className='clk-cur'; term.appendChild(s);
+    pills.forEach(function(p){ var on=+p.dataset.scen===scen; p.classList.toggle('on',on); p.setAttribute('aria-pressed',on?'true':'false'); });
+  }
+  function stop(){ clearInterval(timer); timer=null; }
+  function start(){
+    stop();
+    if(mq.matches){ step=12; render(); return; }
+    if(!visible) return;
+    timer=setInterval(function(){
+      step++;
+      if(step>18){ step=0; scen=scen?0:1; chart.innerHTML=''; }
+      render();
+    },600);
+  }
+  function choose(i){ scen=i; step=mq.matches?12:0; chart.innerHTML=''; term.innerHTML=''; render(); start(); }
+  pills.forEach(function(p){ p.addEventListener('click', function(){ choose(+p.dataset.scen); }); });
+  if(mq.addEventListener) mq.addEventListener('change', function(){ choose(scen); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible){ if(!timer) start(); } else stop(); },{threshold:0.2}).observe(chart);
+  } else { visible=true; }
+  step=mq.matches?12:0; render(); start();
 })();
 </script>
 </body>
