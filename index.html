@@ -788,6 +788,38 @@
   .qz-endtext { max-width:480px; margin:8px auto 0; font-size:15px; line-height:1.6; color:var(--text); }
   .qz-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .qz-lib { display:inline-block; margin-top:18px; color:var(--gold); text-decoration:none; font-weight:700; font-size:14px; }
+  /* QUIZ REWARD */
+  .qz-promo { display:flex; gap:12px; align-items:center; margin:18px 0 0; padding:12px 16px; border:1px solid rgba(249,115,22,.45); border-radius:12px; background:linear-gradient(90deg,rgba(249,115,22,.12),rgba(192,132,252,.08)); font-size:14px; line-height:1.5; color:var(--text); }
+  .qz-promo svg { width:22px; height:22px; flex:none; color:var(--gold); }
+  .qz-promo b { color:var(--white); }
+  .qz-win { margin:22px auto 0; max-width:560px; text-align:left; border:1px solid rgba(249,115,22,.55); border-radius:16px; padding:22px; background:linear-gradient(180deg,rgba(249,115,22,.10),rgba(18,13,28,0) 60%); }
+  .qz-win-tag { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em; color:var(--gold); }
+  .qz-win h3 { font-family:'Anton',sans-serif; font-weight:400; font-size:30px; line-height:1.05; text-transform:uppercase; color:var(--white); margin:8px 0 8px; }
+  .qz-win h3 span { color:#C084FC; }
+  .qz-win > p { font-size:14.5px; line-height:1.6; color:var(--text); margin:0 0 12px; }
+  .qz-perks { list-style:none; padding:0; margin:0 0 18px; display:grid; gap:9px; }
+  .qz-perks li { position:relative; padding-left:24px; font-size:14px; line-height:1.5; color:var(--text); }
+  .qz-perks li::before { content:''; position:absolute; left:2px; top:5px; width:12px; height:7px; border-left:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(-45deg); }
+  .qz-perks b { color:var(--white); }
+  .qz-form { display:grid; grid-template-columns:1fr 110px; gap:10px; }
+  .qz-form label { display:flex; flex-direction:column; gap:5px; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .qz-form input[type=text], .qz-form input[type=tel], .qz-form input[type=email] { min-height:46px; padding:0 12px; border-radius:10px; border:1px solid #3A2F4A; background:#0E0A16; color:var(--white); font:16px 'DM Sans',sans-serif; letter-spacing:0; text-transform:none; }
+  .qz-form input:focus { outline:none; border-color:var(--gold); }
+  .qz-form .wide { grid-column:1 / -1; }
+  .qz-form > * { min-width:0; }
+  .qz-form input[type=text], .qz-form input[type=tel], .qz-form input[type=email] { width:100%; box-sizing:border-box; }
+  .qz-form .qz-consent { flex-direction:row; align-items:flex-start; gap:9px; font-family:'DM Sans',sans-serif; font-size:12.5px; letter-spacing:0; text-transform:none; line-height:1.45; color:var(--text); }
+  .qz-form .qz-consent input { margin-top:2px; width:16px; height:16px; accent-color:var(--gold); flex:none; }
+  .qz-form .qz-btn { margin-top:4px; width:100%; }
+  .qz-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .qz-win > p.qz-fine { font-size:11.5px; line-height:1.5; color:var(--muted); margin:12px 0 0; }
+  .qz-msg { margin-top:10px; font-size:14px; line-height:1.5; }
+  .qz-msg.err { color:var(--red); } .qz-msg a { color:var(--gold); }
+  .qz-done { text-align:center; padding:6px 0; }
+  .qz-done b { display:block; font-family:'Anton',sans-serif; font-weight:400; font-size:28px; color:var(--white); text-transform:uppercase; margin-bottom:6px; }
+  .qz-near { margin:16px auto 0; max-width:480px; font-size:14px; line-height:1.55; color:var(--text); }
+  .qz-near b { color:var(--gold); }
+  @media (max-width:600px) { .qz-win { padding:18px; } .qz-win h3 { font-size:26px; } .qz-form { grid-template-columns:1fr 92px; } }
   .qz-foot { margin-top:14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); line-height:1.6; }
   @media (max-width:600px) {
     .qz-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -2371,6 +2403,7 @@
       <div class="qz-stat"><b id="qsBlitz">0</b><span>Best blitz</span></div>
       <div class="qz-stat"><b id="qsAcc">&ndash;</b><span id="qsAns">0 answered</span></div>
     </div>
+    <div class="qz-promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span><b>Score 7/10 or better on the Daily 10</b> and win a free live trading session with me.</span></div>
     <div class="qz-tabs" role="group" aria-label="Quiz mode">
       <button type="button" class="qz-tab on" data-mode="daily" aria-pressed="true">Daily 10</button>
       <button type="button" class="qz-tab" data-mode="endless" aria-pressed="false">Endless</button>
@@ -2399,6 +2432,31 @@
         <div class="qz-grid" id="qEndGrid"></div>
         <div class="qz-rank" id="qEndRank"></div>
         <p class="qz-endtext" id="qEndText"></p>
+        <div class="qz-near" id="qNear" hidden></div>
+        <div class="qz-win" id="qWin" hidden>
+          <div class="qz-win-tag">YOU UNLOCKED IT &middot; <span id="qWinScore"></span></div>
+          <h3>A free live trading session <span>with me.</span></h3>
+          <p>You know your stuff. Now watch it work with real money on the line. Sit in with a full-time futures trader running 80+ funded accounts, and see exactly how a professional trades a session.</p>
+          <ul class="qz-perks">
+            <li><b>Free signals for the session.</b> Entries, stops and targets called live as I take them.</li>
+            <li><b>Why I took the trade.</b> The levels, the setup, the confluence, and the trades I pass on.</li>
+            <li><b>The psychology of it.</b> Sitting through a drawdown, waiting for your price, taking a loss without tilting.</li>
+            <li><b>Risk like a pro.</b> How I size, where my stop goes, and when I'm done for the day.</li>
+            <li><b>Prop firm game plan.</b> How I pass evaluations, keep accounts and get paid out.</li>
+            <li><b>Your questions answered.</b> Your setups, your mistakes, your plan for the next session.</li>
+          </ul>
+          <form class="qz-form" id="qWinForm" novalidate>
+            <label>First name<input type="text" name="first_name" autocomplete="given-name" maxlength="40" required></label>
+            <label>Last initial<input type="text" name="last_initial" autocomplete="family-name" maxlength="1" required></label>
+            <label class="wide">Phone<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="24" required></label>
+            <label class="wide">Email<input type="email" name="email" autocomplete="email" maxlength="80" required></label>
+            <div class="qz-hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+            <label class="qz-consent wide"><input type="checkbox" name="consent" required>Yes, text or email me to schedule my free session. No spam, ever.</label>
+            <button type="submit" class="qz-btn wide" id="qWinGo">Claim my free session</button>
+          </form>
+          <div class="qz-msg" id="qWinMsg" role="status"></div>
+          <p class="qz-fine">One free session per person. Sessions are educational, not financial advice. Futures trading involves substantial risk of loss and isn't right for everyone; past results don't guarantee future results.</p>
+        </div>
         <div class="qz-actions">
           <button type="button" class="qz-btn" id="qEndShare">Share my score</button>
           <button type="button" class="qz-btn qz-ghost" id="qEndMain">Play Endless</button>
@@ -3413,6 +3471,7 @@
     $('qEndText').textContent='Day streak: '+S.streak+'. A new Daily 10 drops at midnight ET. Keep going in Endless or Blitz.';
     var g=$('qEndGrid'); g.innerHTML=''; G.res.forEach(function(ok){ var i=document.createElement('i'); i.className=ok?'ok':'no'; g.appendChild(i); }); g.hidden=false;
     $('qEndShare').hidden=false; $('qEndMain').textContent='Play Endless'; $('qEndMain').onclick=function(){ setMode('endless'); };
+    reward(sc);
     tickCountdown();
   }
   function tickCountdown(){
@@ -3427,7 +3486,7 @@
     var best=G.score>S.bestRun; if(best){ S.bestRun=G.score; save(); stats(); }
     show('end'); $('qEndLabel').textContent='ENDLESS \u00b7 '+CATS[cat].toUpperCase(); $('qEndBig').textContent=G.score;
     $('qEndRank').textContent=best?'New best run':'Run over'; $('qEndText').textContent='Best run: '+S.bestRun+'. Three strikes and you\u2019re out. Run it back?';
-    $('qEndGrid').hidden=true; $('qEndShare').hidden=true; $('qEndCount').textContent=''; $('qEndMain').textContent='Play again'; $('qEndMain').onclick=startEndless;
+    $('qEndGrid').hidden=true; $('qEndShare').hidden=true; $('qEndCount').textContent=''; $('qEndMain').textContent='Play again'; $('qEndMain').onclick=startEndless; reward(-1);
   }
   function startBlitz(){
     G={mode:'blitz',score:0,left:60,t0:Date.now()}; show('play'); G.cur=nextQ(cat); G.locked=false; render();
@@ -3437,9 +3496,50 @@
     var best=G.score>S.bestBlitz; if(best){ S.bestBlitz=G.score; save(); stats(); }
     show('end'); $('qEndLabel').textContent='60-SECOND BLITZ \u00b7 '+CATS[cat].toUpperCase(); $('qEndBig').textContent=G.score;
     $('qEndRank').textContent=best?'New best blitz':'Time\u2019s up'; $('qEndText').textContent='Best blitz: '+S.bestBlitz+' correct in 60 seconds.';
-    $('qEndGrid').hidden=true; $('qEndShare').hidden=true; $('qEndCount').textContent=''; $('qEndMain').textContent='Play again'; $('qEndMain').onclick=startBlitz;
+    $('qEndGrid').hidden=true; $('qEndShare').hidden=true; $('qEndCount').textContent=''; $('qEndMain').textContent='Play again'; $('qEndMain').onclick=startBlitz; reward(-1);
   }
   $('qStart').addEventListener('click',function(){ if(mode==='endless') startEndless(); else startBlitz(); });
+  /* Reward: 7/10+ on the Daily 10 unlocks a free live session claim form */
+  var RKEY='ttgReward', FORM_URL='https://formsubmit.co/ajax/joshua@toptickgorilla.com';
+  function rGet(){ try{ return JSON.parse(localStorage.getItem(RKEY)||'{}'); }catch(e){ return {}; } }
+  function reward(sc){
+    var win=$('qWin'), near=$('qNear'), r=rGet();
+    win.hidden=true; near.hidden=true; if(sc<0) return;
+    if(sc>=7){
+      win.hidden=false; $('qWinScore').textContent=sc+'/10 ON THE DAILY 10';
+      if(r.claimed) doneMsg(r.first);
+    } else {
+      near.hidden=false;
+      near.innerHTML=r.claimed?'You already claimed your free session. See you there.':'Score <b>7/10 or better</b> on a Daily 10 to unlock a <b>free live trading session</b> with me. New questions at midnight ET.';
+    }
+  }
+  function doneMsg(first){
+    $('qWinForm').hidden=true; var m=$('qWinMsg'); m.className='qz-msg qz-done';
+    m.innerHTML='<b>You\u2019re in'+(first?', '+first.replace(/[<>&"]/g,''):'')+'.</b>I\u2019ll text or email you soon to set up your session. Bring your questions.';
+  }
+  $('qWinForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=this, d={}, m=$('qWinMsg'), go=$('qWinGo');
+    ['first_name','last_initial','phone','email','_honey'].forEach(function(k){ d[k]=(f.elements[k].value||'').trim(); });
+    if(d._honey) return;
+    var bad=!d.first_name?'Add your first name.':!/^[A-Za-z]$/.test(d.last_initial)?'Add the first letter of your last name.':(d.phone.replace(/\D/g,'').length<10)?'Add a phone number with area code.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)?'Add a valid email.':!f.elements.consent.checked?'Check the box so I can reach you to schedule.':'';
+    if(bad){ m.className='qz-msg err'; m.textContent=bad; return; }
+    d.last_initial=d.last_initial.toUpperCase();
+    var sc=G.res?G.res.filter(Boolean).length:'';
+    var body={ 'First name':d.first_name, 'Last initial':d.last_initial, 'Phone':d.phone, 'Email':d.email, 'Score':sc+'/10', 'Daily 10 date':G.date||'',
+      _subject:'Free session claim: '+d.first_name+' '+d.last_initial+'. ('+sc+'/10)', _template:'table', _captcha:'false' };
+    go.disabled=true; go.textContent='Sending...'; m.className='qz-msg'; m.textContent='';
+    fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+      .then(function(res){ if(!res.ok) throw 0; return res.json(); })
+      .then(function(j){ if(j && (j.success===false || j.success==='false')) throw 0;
+        try{ localStorage.setItem(RKEY,JSON.stringify({claimed:Date.now(),first:d.first_name})); }catch(e){}
+        doneMsg(d.first_name); if(window.gtag) gtag('event','quiz_reward_claim',{score:sc}); })
+      .catch(function(){
+        go.disabled=false; go.textContent='Claim my free session';
+        var mail='mailto:joshua@toptickgorilla.com?subject='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent('Name: '+d.first_name+' '+d.last_initial+'.\nPhone: '+d.phone+'\nEmail: '+d.email+'\nScore: '+sc+'/10 ('+(G.date||'')+')');
+        m.className='qz-msg err'; m.innerHTML='That didn\u2019t go through. <a href="'+mail+'">Tap here to email me your claim instead</a>.';
+      });
+  });
   $('qEndShare').addEventListener('click',function(){
     var sc=G.res.filter(Boolean).length, sq=G.res.map(function(ok){ return ok?'\uD83D\uDFE9':'\uD83D\uDFE5'; }).join('');
     var txt='TopTickGorilla Daily 10 \u00b7 '+G.date+'\n'+sc+'/10 '+sq+'\nStreak: '+S.streak+'\nhttps://toptickgorilla.com/#quiz', b=$('qEndShare');
