@@ -1873,7 +1873,7 @@
   <div class="clk-grid" id="clkReplay">
     <div class="clk-card reveal">
       <div class="clk-cardtop">
-        <span class="clk-phase">MESM6 · <b id="clkPhase">BUILDING RANGE 08:00-08:15</b></span>
+        <span class="clk-phase">MESM6 ×6 · <b id="clkPhase">BUILDING RANGE 08:00-08:15</b></span>
         <span class="clk-toggle">
           <button type="button" class="clk-pill on" data-scen="0" aria-pressed="true">LONG</button>
           <button type="button" class="clk-pill" data-scen="1" aria-pressed="false">SHORT</button>
@@ -1882,9 +1882,9 @@
       <div class="clk-chart" id="clkChart" role="img" aria-label="Animated example of an 8AM opening range breakout: on the 15 minute chart the 8:00 candle sets the range, then the chart zooms into 5 and 1 minute for the breakout entry and back out to 5 minute as price runs to the target."></div>
       <div class="clk-stats">
         <div class="clk-stat"><b>08:15</b><span>Range locks</span></div>
-        <div class="clk-stat"><b class="o">15 PT</b><span>Stop ($150)</span></div>
-        <div class="clk-stat"><b class="g">23 PT</b><span>Target ($230)</span></div>
-        <div class="clk-stat"><b class="p">-$350</b><span>Daily kill switch</span></div>
+        <div class="clk-stat"><b class="o">15 PT</b><span>Stop ($450)</span></div>
+        <div class="clk-stat"><b class="g">23 PT</b><span>Target ($690)</span></div>
+        <div class="clk-stat"><b class="p">-$1,050</b><span>Daily kill switch</span></div>
       </div>
       <div class="clk-note">Example replay for illustration, not a live feed.</div>
     </div>
@@ -3038,7 +3038,7 @@
   st(5,105,3,'PRESSING THE {EDGE}',800); st(5,110,4,'ZOOM TO 1m FOR THE TRIGGER',900);
   for(var m=106;m<=118;m++) st(1,m,m>B?5:4,m>B?'{DIR} FILLED @ {ENTRY}':'WAITING FOR A CLOSE {SIDE}',m===B+1?1100:320);
   for(var m2=120;m2<=180;m2+=5) st(55,m2,6,'RIDING IT TO TARGET',420);
-  st(55,181,7,'TARGET HIT · +$221.00',3200);
+  st(55,181,7,'TARGET HIT · +$663.00',3200);
   var END=S.length-1;
   var scen=0, idx=0, timer=null, visible=false, prevV=null, seen={};
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -3084,7 +3084,7 @@
       if(trig && step.v===1 && b.s===B){ inner.appendChild(el('clk-fill','left:calc('+((i+0.5)*cw)+'% - 7px);top:'+(isL?y(b.l)+6:y(b.h)-20)+'px',isL?'▲':'▼')); }
     });
     seen=nseen;
-    if(done) inner.appendChild(el('clk-win','right:10px;top:'+(isL?PH/2+12:PH/2-44)+'px','TARGET HIT · +$221.00'));
+    if(done) inner.appendChild(el('clk-win','right:10px;top:'+(isL?PH/2+12:PH/2-44)+'px','TARGET HIT · +$663.00'));
     // time axis
     var ax=el('clk-axis','');
     var every=Math.max(1,Math.round(slots/5));
@@ -3098,9 +3098,9 @@
     prevV=step.v;
     phaseEl.textContent=vw.tf+'m · '+txt(step.ph); phaseEl.className=done?'done':trig?'trig':'';
     // terminal
-    var L=[[0,'# 8AM ORB · MES · Rithmic',D],[0,'>> STRATEGY STARTING',O],[0,'   symbol MESM6   orb 08:00 - 08:15',W],[0,'   risk   stop 15 / target 23 / max -$350',W],[0,'[ok] connected · subscribed MESM6',G],
+    var L=[[0,'# 8AM ORB · MES · Rithmic',D],[0,'>> STRATEGY STARTING',O],[0,'   symbol MESM6 x6   orb 08:00 - 08:15',W],[0,'   risk   stop 15 / target 23 / max -$1,050',W],[0,'[ok] connected · subscribed MESM6',G],
       [1,'ORB  high '+f(lv.H)+'  low '+f(lv.L)+' · LOCKED',P],[2,'...  NY open · chop inside the range',D],[3,'[tf] 15m -> 5m · pressing the '+(isL?'high':'low'),P],[4,'[tf] 5m -> 1m · waiting for the close',P],
-      [5,'>> '+dir+' BREAKOUT · filled '+f(lv.entry),O],[5,'   stop '+f(lv.stop)+'   target '+f(lv.target),W],[6,'[tf] 1m -> 5m · managing the trade',P],[7,'[$$] TRADE CLOSED · WIN · +$221.00',G]];
+      [5,'>> '+dir+' BREAKOUT · filled '+f(lv.entry),O],[5,'   stop '+f(lv.stop)+'   target '+f(lv.target),W],[6,'[tf] 1m -> 5m · managing the trade',P],[7,'[$$] TRADE CLOSED · WIN · +$663.00',G]];
     var want=L.filter(function(r){ return r[0]<=step.ev; });
     var have=term.querySelectorAll('div');
     if(have.length>want.length || term.dataset.scen!==String(scen)){ term.innerHTML=''; have=[]; }
