@@ -995,28 +995,43 @@
   }
 
   /* FOOTER */
-  footer {
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    padding: 24px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  /* FOOTER */
+  footer.ft { position: relative; overflow: hidden; background: var(--bg2); border-top: 1px solid var(--border); padding: 56px 48px 28px; }
+  footer.ft::before { content: ''; position: absolute; left: 50%; top: 40%; width: 900px; height: 420px; transform: translate(-50%,-50%); background: radial-gradient(closest-side, rgba(249,115,22,.14), transparent); pointer-events: none; }
+  .ft-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .ft-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .ft-brand img { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold); animation: ftGlow 3.2s ease-in-out infinite; }
+  .ft-brand span { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: .02em; color: var(--white); }
+  .ft-brand span b { font-weight: 400; color: var(--gold); }
+  @keyframes ftGlow { 50% { box-shadow: 0 0 0 2px var(--gold), 0 0 28px 4px rgba(249,115,22,.45); } }
+  .ft-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .ft-links a { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .ft-links a:hover { color: var(--gold); }
+  .ft-name { position: relative; margin: 40px 0 0; font-family: 'Anton', sans-serif; font-weight: 400 !important; text-transform: uppercase; line-height: .86; font-size: min(12.6vw, 212px); letter-spacing: .005em; white-space: nowrap; display: flex; gap: .18em; transform: skewX(-7deg); transform-origin: left bottom; }
+  .ft-name .w { display: inline-flex; overflow: hidden; padding: .04em .02em .02em; }
+  .ft-name .l { display: inline-block; transform: translateY(105%); transition: transform .7s cubic-bezier(.2,.9,.25,1); }
+  .ft-name.in .l { transform: none; }
+  .ft-first .l { color: transparent; -webkit-text-stroke: 2px var(--white); }
+  .ft-last .l { color: var(--gold); background: linear-gradient(100deg, #F97316 0 42%, #FFE2C2 50%, #F97316 58% 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .ft-name.in .ft-last .l { animation: ftShine 4.5s ease-in-out 1.4s infinite; }
+  @keyframes ftShine { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0 0; } }
+  .ft-bar { position: relative; height: 3px; margin-top: 18px; background: linear-gradient(90deg, var(--gold), #C084FC 70%, transparent); transform: scaleX(0); transform-origin: left; transition: transform 1.1s cubic-bezier(.2,.9,.25,1) .5s; }
+  .ft-name.in + .ft-bar { transform: none; }
+  .ft-tag { position: relative; margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: var(--text); }
+  .ft-tag i { font-style: normal; color: var(--gold); }
+  .ft-bottom { position: relative; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .08em; color: var(--muted); }
+  @media (max-width: 760px) {
+    footer.ft { padding: 40px 20px 24px; }
+    .ft-top { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .ft-links { gap: 14px 18px; }
+    .ft-name { flex-direction: column; gap: 0; font-size: 23vw; margin-top: 28px; }
+    .ft-tag { font-size: 10.5px; letter-spacing: .14em; line-height: 1.7; }
+    .ft-bottom { flex-direction: column; }
   }
-
-  .footer-logo {
-    font-family: 'Anton', 'Impact', sans-serif;
-    font-weight: 800;
-    font-size: 16px;
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  @media (prefers-reduced-motion: reduce) {
+    .ft-name .l, .ft-bar { transition: none; transform: none; }
+    .ft-brand img, .ft-name.in .ft-last .l { animation: none; }
   }
-
-  .footer-logo span { color: var(--gold); }
-  .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
-  .footer-disclaimer { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.05em; }
 
   .divider {
     width: 100%;
@@ -1123,7 +1138,6 @@
     .btn-journal { width: 100%; text-align: center; padding: 12px 16px; font-size: 10px; box-sizing: border-box; }
     .contact-inner { padding: 0 16px; }
     .contact-email { font-size: clamp(14px, 5vw, 28px); }
-    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px 16px; }
     .verse-corner { display: block; bottom: 16px; right: 16px; max-width: 140px; }
     #contact { padding-bottom: 40px; }
    .open-dashboard-btn { font-size: 8px; padding: 6px 8px; letter-spacing: 0.04em; max-width: 120px; overflow: hidden; }
@@ -1320,7 +1334,7 @@
 
   /* ===== RESTYLE: match the Order Flow hero ===== */
   body { font-synthesis: none; }
-  .section-title, .nav-logo, .stat-value, .contact-email, .footer-logo, .journal-title, .fg-num, .chart-sym-title, .dash-logo, .setup-name, #fgNum { font-weight: 400 !important; letter-spacing: 0.01em !important; }
+  .section-title, .nav-logo, .stat-value, .contact-email, .journal-title, .fg-num, .chart-sym-title, .dash-logo, .setup-name, #fgNum { font-weight: 400 !important; letter-spacing: 0.01em !important; }
   .section-title { text-transform: uppercase; font-size: clamp(44px, 6vw, 80px); line-height: 0.92; }
   .section-title .gold, .section-title span { color: var(--gold); }
   .journal-title { font-size: 32px; text-transform: uppercase; }
@@ -2475,14 +2489,31 @@
 </div>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-logo">
-    <img src="favicon.ico" width="20" height="20" alt="">
-    J<span>.</span>QUIAMBAO
+<footer class="ft">
+  <div class="ft-top">
+    <a class="ft-brand" href="#" aria-label="TopTickGorilla, back to top"><img src="/icons/badge-256.png" width="64" height="64" alt=""><span>TOPTICK<b>GORILLA</b></span></a>
+    <div class="ft-links" role="navigation" aria-label="Footer">
+      <a href="#setups">Setups</a><a href="#tech">Tech</a><a href="#journal">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </div>
   </div>
-  <div class="footer-copy">© 2026 ALL RIGHTS RESERVED</div>
-  <div class="footer-disclaimer">NFA</div>
+  <div class="ft-name" id="ftName" role="img" aria-label="Joshua Quiambao"><span class="w ft-first">JOSHUA</span><span class="w ft-last">QUIAMBAO</span></div>
+  <div class="ft-bar" aria-hidden="true"></div>
+  <div class="ft-tag">FULL-TIME FUTURES TRADER <i>&middot;</i> 80X FUNDED <i>&middot;</i> BUILDER OF CLANKER</div>
+  <div class="ft-bottom"><span>&copy; 2026 TOPTICKGORILLA. ALL RIGHTS RESERVED.</span><span>NOT FINANCIAL ADVICE. FUTURES TRADING INVOLVES SUBSTANTIAL RISK OF LOSS.</span></div>
 </footer>
+<script>
+(function () {
+  var n = document.getElementById('ftName'); if (!n) return;
+  var k = 0;
+  n.querySelectorAll('.w').forEach(function (w) {
+    var t = w.textContent; w.textContent = '';
+    t.split('').forEach(function (ch) { var s = document.createElement('span'); s.className = 'l'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch; s.style.transitionDelay = (k * 55) + 'ms'; if (w.classList.contains('ft-last')) s.style.animationDelay = (1.4 + k * 0.07).toFixed(2) + 's'; k++; w.appendChild(s); });
+  });
+  if (!('IntersectionObserver' in window)) { n.classList.add('in'); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { n.classList.add('in'); io.disconnect(); } }); }, { threshold: .35 });
+  io.observe(n);
+})();
+</script>
 <!-- DASHBOARD OVERLAY -->
 <div class="dashboard-overlay" id="dashOverlay" role="dialog" aria-modal="true" aria-label="Live market dashboard">
   <div class="dash-panel">
