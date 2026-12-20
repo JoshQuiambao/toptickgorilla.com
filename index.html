@@ -2346,7 +2346,6 @@
     <div class="reveal">
       <div class="section-label">Pop Quiz</div>
       <h2 class="section-title">Think you know the markets<span>?</span></h2>
-      <p class="quiz-lede"><b id="qCount">364</b> questions on futures, the Fed, earnings, IPOs, geopolitics and market history, plus trading math that never runs out. A new Daily 10 drops every day at midnight ET.</p>
     </div>
     <div class="qz-stats">
       <div class="qz-stat"><b id="qsStreak">0</b><span>Day streak</span></div>
@@ -3437,7 +3436,7 @@
     if(el.play.hidden||!G||e.metaKey||e.ctrlKey||e.altKey) return;
     var k='1234abcd'.indexOf(e.key.toLowerCase()); if(k>=0 && !G.locked){ answer(k%4); e.preventDefault(); }
   });
-  $('qCount').textContent=BANK.length;
+  if($('qCount'))$('qCount').textContent=BANK.length;
   stats(); setMode('daily');
 })();
 </script>
