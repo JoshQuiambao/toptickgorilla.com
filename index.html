@@ -1114,7 +1114,9 @@
     .stat-value { font-size: 22px; }
     .stat-label { font-size: 9px; }
     .hero-ctas .btn-primary, .hero-ctas .btn-secondary { flex: 1 1 100%; text-align: center; }
-    .verse-corner { display: none; }
+    .verse-corner { display: block; position: static; max-width: 320px; margin: 0 auto; padding: 8px 24px 28px; text-align: center; }
+    .verse-corner .verse-text { font-size: 12px; color: rgba(249,115,22,0.55); }
+    .verse-corner .verse-ref { font-size: 10px; color: rgba(249,115,22,0.4); }
     .open-dashboard-btn { max-width:none; font-size:9px; padding:8px 10px; }
     .about-cards { position: static; }
     .price-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -1322,11 +1324,6 @@
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- Bible Verse Corner -->
-<div class="verse-corner" id="verseCorner">
-  <div class="verse-text" id="verseText"></div>
-  <div class="verse-ref" id="verseRef"></div>
-</div>
 
 <!-- NAV -->
 <nav>
@@ -2023,6 +2020,12 @@
     </p>
   </div>
 </section>
+
+<!-- Bible Verse Corner -->
+<div class="verse-corner" id="verseCorner">
+  <div class="verse-text" id="verseText"></div>
+  <div class="verse-ref" id="verseRef"></div>
+</div>
 
 <!-- FOOTER -->
 <footer>
