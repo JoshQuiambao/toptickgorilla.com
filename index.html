@@ -1522,6 +1522,7 @@
   }
 
   /* DAILY ORB */
+  #orb-today { background: var(--bg2); padding-top: 24px; }
   .orbd-lede { max-width:720px; color:var(--text); font-size:15px; line-height:1.7; margin:0 0 22px; }
   .orbd-tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
   .orbd-tab { padding:10px 16px; border-radius:10px; border:1px solid #2E2340; background:var(--bg); color:var(--text); font:700 12px 'JetBrains Mono',monospace; letter-spacing:.06em; cursor:pointer; }
@@ -2150,30 +2151,6 @@
   </div>
   </div>
 </section>
-<div class="divider"></div>
-
-<!-- DAILY 8AM ORB (data: orb.json on the data branch, written by .github/workflows/orb-daily.yml) -->
-<section id="orb-today" class="orbd">
-  <div class="section-label">Daily &middot; Real CME data</div>
-  <h2 class="section-title">Did the 8AM ORB trigger today<span>?</span></h2>
-  <p class="orbd-lede">Every weekday morning the Playbook's 8AM ORB rules run on real ES and NQ data: the 8:00&ndash;8:15 range, the break, the retest of the middle after the 9:30 bell, the stop past the wick, 2R. Wins, losses and no-trade days all stay up. No cherry-picking.</p>
-  <div class="orbd-tabs" role="group" aria-label="Instrument">
-    <button type="button" class="orbd-tab on" data-sym="ES" aria-pressed="true">ES &middot; S&amp;P 500</button>
-    <button type="button" class="orbd-tab" data-sym="NQ" aria-pressed="false">NQ &middot; Nasdaq 100</button>
-  </div>
-  <div class="orbd-card" id="orbdCard" aria-live="polite">
-    <div class="orbd-head"><span class="orbd-date" id="orbdDate">Loading today's session&hellip;</span><span class="orbd-badge" id="orbdBadge" hidden></span></div>
-    <div class="orbd-chart" id="orbdChart"></div>
-    <p class="orbd-note" id="orbdNote"></p>
-    <div class="orbd-levels" id="orbdLevels"></div>
-    <div class="orbd-histwrap" id="orbdHistWrap" hidden>
-      <div class="orbd-sub">Last <span id="orbdN"></span> sessions &middot; tap a day</div>
-      <div class="orbd-hist" id="orbdHist"></div>
-      <div class="orbd-stats" id="orbdStats"></div>
-    </div>
-  </div>
-  <p class="orbd-fine" id="orbdFine">Updates every 15 minutes from 8:15 to 11:00 AM ET on trading days. Rules applied mechanically to 1-minute bars; if a bar touches both the stop and the target, it counts as a loss. Results are per 1 contract before commissions. Educational, not financial advice.</p>
-</section>
 
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Setup video">
   <div class="vmodal-box">
@@ -2241,6 +2218,29 @@
       <div><b>Auto Trade Journal</b><span>CSV logging · Google Sheets compatible</span></div>
     </div>
   </div>
+</section>
+
+<!-- DAILY 8AM ORB (data: orb.json on the data branch, written by .github/workflows/orb-daily.yml) -->
+<section id="orb-today" class="orbd">
+  <div class="section-label">Daily &middot; Real CME data</div>
+  <h2 class="section-title">Did the 8AM ORB trigger today<span>?</span></h2>
+  <p class="orbd-lede">Every weekday morning the Playbook's 8AM ORB rules run on real ES and NQ data: the 8:00&ndash;8:15 range, the break, the retest of the middle after the 9:30 bell, the stop past the wick, 2R. Wins, losses and no-trade days all stay up. No cherry-picking.</p>
+  <div class="orbd-tabs" role="group" aria-label="Instrument">
+    <button type="button" class="orbd-tab on" data-sym="ES" aria-pressed="true">ES &middot; S&amp;P 500</button>
+    <button type="button" class="orbd-tab" data-sym="NQ" aria-pressed="false">NQ &middot; Nasdaq 100</button>
+  </div>
+  <div class="orbd-card" id="orbdCard" aria-live="polite">
+    <div class="orbd-head"><span class="orbd-date" id="orbdDate">Loading today's session&hellip;</span><span class="orbd-badge" id="orbdBadge" hidden></span></div>
+    <div class="orbd-chart" id="orbdChart"></div>
+    <p class="orbd-note" id="orbdNote"></p>
+    <div class="orbd-levels" id="orbdLevels"></div>
+    <div class="orbd-histwrap" id="orbdHistWrap" hidden>
+      <div class="orbd-sub">Last <span id="orbdN"></span> sessions &middot; tap a day</div>
+      <div class="orbd-hist" id="orbdHist"></div>
+      <div class="orbd-stats" id="orbdStats"></div>
+    </div>
+  </div>
+  <p class="orbd-fine" id="orbdFine">Updates every 15 minutes from 8:15 to 11:00 AM ET on trading days. Rules applied mechanically to 1-minute bars; if a bar touches both the stop and the target, it counts as a loss. Results are per 1 contract before commissions. Educational, not financial advice.</p>
 </section>
 
 <div class="divider"></div>
