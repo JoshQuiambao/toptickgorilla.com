@@ -4969,6 +4969,7 @@
   var API=null, sym='ES', tf=1, hist={}, histVer=0, baseC=null, tfNeed={3:['m1'],5:['m1'],15:['m1'],60:['m1','h1'],240:['m1','h1'],1440:['m1','h1','d1'],10080:['m1','h1','d1']}, vis=false, timer=0, lbTimer=0, period='day', busy=false, pendingSide=null, hover=0, pvUntil=0;
   var acct=null; try{ acct=JSON.parse(localStorage.getItem(AKEY)||'null'); }catch(e){}
   var me=null, knownOpen={}, queue=[], drag=null, parts=[], LAG=3000;
+  var view={endT:null};
   var T={qty:1,stop:{ES:8,GC:5},target:{ES:16,GC:10}}, OT='market', oPx={ES:null,GC:null}, knownOrd={};
   var alerts={ES:[],GC:[]}; try{ var _a=JSON.parse(localStorage.getItem('ttgDeskAlerts')||'null'); if(_a&&_a.ES&&_a.GC) alerts=_a; }catch(e){}
   var feed={}; Object.keys(SY).forEach(function(k){ feed[k]={m1:[],s1:[],now:0,perf:0,open:false,last:null,loaded:false}; });
@@ -5198,7 +5199,7 @@
     need.forEach(function(src){ var h=H[src]; if(h&&(h.busy||Date.now()-h.at<(src==='m1'?5:30)*60e3)) return; H[src]=h=h||{}; h.busy=true;
       call('/history?sym='+k+'&src='+src).then(function(j){ h.bars=j.bars; h.at=Date.now(); histVer++; }).catch(function(){ h.at=Date.now(); }).then(function(){ h.busy=false; }); }); }
   // ---------- chart ----------
-  var W=0,H=0,DPR=1, AX=64, BX=22, geo=null, cross=null, view={endT:null}, zoom=0, pan=null;
+  var W=0,H=0,DPR=1, AX=64, BX=22, geo=null, cross=null, zoom=0, pan=null;
   function size(){ var r=wrap.getBoundingClientRect(); DPR=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; [cv,fx].forEach(function(c){ c.width=Math.round(W*DPR); c.height=Math.round(H*DPR); }); }
   if(window.ResizeObserver) new ResizeObserver(size).observe(wrap); else window.addEventListener('resize',size);
   // ---- candles for any timeframe. 4H, 1D and 1W follow the CME session, which opens at 6 PM ET ----
