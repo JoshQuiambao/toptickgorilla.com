@@ -314,12 +314,12 @@
   function save(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
 
   // ---------- passcode gate (keeps casual visitors out; nothing here is uploaded anywhere) ----------
-  var HASH = '5771bacba3178990c9e4d9447ff0e07c601c0f3be9a11155aac1883dfe124473', SALT = 'ttg-studio-v1:';
+  var HASH = '67e5fd59eaa4047c159e2b1caf3d60d4309f0ba8b40ae9ae93f0f3ef1c7d8d28', SALT = 'ttg-studio-v1:';
   function sha(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }); }
   function unlock() { document.body.classList.remove('locked'); load(Object.keys(VIDEOS)[0]); }
   if (localStorage.getItem('ttg-studio') === HASH) unlock();
   $('gateForm').addEventListener('submit', function (e) {
-    e.preventDefault(); var t = $('gateIn').value.trim().toLowerCase();
+    e.preventDefault(); var t = $('gateIn').value.trim();
     sha(t).then(function (h) { if (h === HASH) { localStorage.setItem('ttg-studio', HASH); unlock(); } else { $('gateMsg').textContent = 'That passcode isn\u2019t right.'; $('gateIn').select(); } });
   });
   if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) warn('You\u2019re in Instagram\u2019s browser, which can\u2019t record. Tap \u2026 then Open in Safari (or your browser).');
