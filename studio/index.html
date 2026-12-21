@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>VO Studio · TopTickGorilla</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Anton&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0A0710; --bg2:#0E0A16; --line:#2E2340; --line2:#241B33; --white:#F0EAFB; --text:#C4BCD6; --muted:#9C93B3; --gold:#F97316; --purple:#C084FC; --yel:#FDE047; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 'DM Sans',system-ui,sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:20px 16px 120px; }
+  h1 { font:400 clamp(34px,8vw,56px)/1 Anton,Impact,sans-serif; color:var(--white); margin:6px 0 6px; letter-spacing:.01em; }
+  h1 span { color:var(--gold); }
+  .kick { font:700 11px 'JetBrains Mono',monospace; letter-spacing:.16em; color:var(--gold); text-transform:uppercase; }
+  .lede { max-width:720px; margin:0 0 16px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 16px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--white); font:700 13px 'JetBrains Mono',monospace; letter-spacing:.03em; cursor:pointer; text-decoration:none; }
+  .btn:hover, .btn:focus-visible { border-color:var(--gold); }
+  .btn.pri { background:var(--gold); border-color:var(--gold); color:#0A0710; }
+  .btn.rec { background:#E11D48; border-color:#E11D48; color:#fff; }
+  .btn.sm { padding:8px 11px; font-size:12px; }
+  .btn[disabled] { opacity:.45; cursor:default; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .panel { background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .vidwrap { position:sticky; top:0; z-index:4; background:var(--bg); padding:10px 0 8px; margin:10px 0 0; }
+  .vid { max-width:560px; }
+  .tipsbox { margin:6px 0 14px; }
+  .vid { position:relative; border-radius:12px; overflow:hidden; background:#000; aspect-ratio:16/9; }
+  .vid video { width:100%; height:100%; display:block; }
+  .vid .badge { position:absolute; left:10px; top:10px; padding:5px 10px; border-radius:999px; background:rgba(10,7,16,.8); font:700 11px 'JetBrains Mono',monospace; color:var(--white); }
+  .vid .cd { position:absolute; inset:0; display:none; align-items:center; justify-content:center; font:400 120px Anton,sans-serif; color:#fff; background:rgba(10,7,16,.5); }
+  .vid.rec { outline:3px solid #E11D48; }
+  .vid.rec .badge { background:#E11D48; }
+  .meter { height:10px; border-radius:999px; background:var(--line2); overflow:hidden; margin:10px 0 4px; }
+  .meter i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--purple),var(--gold)); transition:width .06s; }
+  .small { font-size:13px; color:var(--muted); }
+  .mono { font-family:'JetBrains Mono',monospace; }
+  .prog { font:700 12px 'JetBrains Mono',monospace; color:var(--white); }
+  .tips { margin:0; padding-left:18px; font-size:14px; }
+  .tips li { margin-bottom:4px; }
+  .seg { background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+  .seg.on { border-color:var(--gold); }
+  .seg.done .num { background:var(--purple); color:#0A0710; }
+  .seg-h { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .num { width:30px; height:30px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--line2); color:var(--white); font:700 12px 'JetBrains Mono',monospace; }
+  .seg-h .meta { margin-left:auto; font:700 11px 'JetBrains Mono',monospace; color:var(--muted); }
+  textarea { width:100%; min-height:62px; resize:vertical; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:var(--bg); color:var(--white); font:500 17px/1.5 'DM Sans',sans-serif; }
+  textarea:focus { outline:none; border-color:var(--purple); }
+  .edited { font:700 10px 'JetBrains Mono',monospace; color:var(--yel); letter-spacing:.08em; margin-left:6px; }
+  .seg .bar { margin-top:10px; }
+  .takes { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+  .take { display:flex; align-items:center; gap:8px; padding:6px 8px; border:1px solid var(--line2); border-radius:10px; font:700 12px 'JetBrains Mono',monospace; }
+  .take.keep { border-color:var(--purple); background:rgba(192,132,252,.08); }
+  .take .lab { flex:1; color:var(--white); }
+  .take .lab small { color:var(--muted); font-weight:400; }
+  .take button { padding:6px 9px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:700 11px 'JetBrains Mono',monospace; cursor:pointer; }
+  .take.keep .kp { background:var(--purple); color:#0A0710; border-color:var(--purple); }
+  .foot { position:fixed; left:0; right:0; bottom:0; background:rgba(10,7,16,.94); border-top:1px solid var(--line); padding:12px 16px calc(12px + env(safe-area-inset-bottom)); backdrop-filter:blur(8px); z-index:5; }
+  .foot .bar { max-width:980px; margin:0 auto; }
+  .warn { display:none; margin:10px 0; padding:10px 12px; border-radius:10px; border:1px solid #7C2D12; background:rgba(249,115,22,.1); color:var(--white); font-size:14px; }
+  select { padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--white); font:700 13px 'JetBrains Mono',monospace; }
+  @media (min-width:900px) { .vidwrap { display:grid; grid-template-columns:560px 1fr; gap:6px 16px; align-items:end; } .vidwrap .meter, .vidwrap .small { grid-column:2; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">TopTickGorilla · private</div>
+  <h1>VO Studio<span>.</span></h1>
+  <p class="lede">Record your own voice over the Playbook videos, one line at a time. Your takes stay in this browser until you download them. When a video is done, download the takes and send the file to Claude to cut the new video.</p>
+  <div class="bar">
+    <select id="pick" aria-label="Video"></select>
+    <button class="btn" id="mic">Turn on the mic</button>
+    <span class="small" id="micInfo">Mic is off.</span>
+  </div>
+  <div class="warn" id="warn"></div>
+
+<div class="vidwrap">
+      <div class="vid" id="vid"><video id="v" playsinline preload="auto"></video><span class="badge" id="vbadge">B-ROLL</span><div class="cd" id="cd">3</div></div>
+      <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
+      <div class="small mono" id="lvlTxt">Input level</div>
+</div>
+  <div class="panel tipsbox">
+      <div class="prog" id="prog">0 of 0 lines recorded</div>
+      <ul class="tips">
+        <li><b>Headphones on</b>, so the AI reference line doesn't leak into your mic.</li>
+        <li>Quiet room, phone about a hand's length from your mouth. Soft things around you (couch, closet, bed) kill echo.</li>
+        <li>Talk like you're explaining it to a friend at the desk. Your pace sets the video's pace: every scene stretches or shrinks to fit your take.</li>
+        <li>Don't worry about the breath before or after. Claude trims the silence and evens out the volume.</li>
+        <li>Edit the words if you'd say it differently. The on-screen caption will use your words.</li>
+      </ul>
+    </div>
+
+  <div id="segs"></div>
+</div>
+
+<div class="foot">
+  <div class="bar">
+    <button class="btn pri" id="dl">Download takes</button>
+    <button class="btn" id="playAll">Play my version</button>
+    <span class="small" id="footInfo"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Narration lines per video, with where each line sits in the current AI-voiced cut (seconds).
+  var VIDEOS = {
+    'setup-02': { name: '8AM ORB Breakout', video: '../videos/setup-02.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 3.344, text: 'Setup two: the 8AM Opening Range Breakout.' },
+      { start: 4.394, dur: 7.308, text: 'On the 15-minute, the 8:00 to 8:15 candle is your range. Mark its high and low, wicks included.' },
+      { start: 12.152, dur: 5.468, text: 'Drop to the 5-minute and mark the middle of that range. That is your entry level.' },
+      { start: 18.07, dur: 4.08, text: 'Zoom into the 1-minute and wait for a break of the high or the low.' },
+      { start: 22.6, dur: 7.404, text: 'Entries only trigger at or after the 9:30 New York bell. Before that, you wait.' },
+      { start: 30.454, dur: 6.6, text: "Don't chase the break. It tells you the side. Let price come back to the middle." },
+      { start: 37.504, dur: 5.532, text: 'When it retests the middle, that is your entry. Long here, because the high broke.' },
+      { start: 43.486, dur: 5.12, text: 'Stop goes just past the 15-minute wick, on the other side of the range.' },
+      { start: 49.056, dur: 2.736, text: 'Target two times your risk, and let it run.' },
+      { start: 52.242, dur: 5.056, text: "If the low breaks instead, it's the same plan flipped short: retest of the middle, stop above the high wick." },
+      { start: 57.748, dur: 5.856, text: "And if price breaks both the high and the low of the 8:00 candle before you're in, there's no trade that day." },
+      { start: 64.054, dur: 5.996, text: 'One trade a day, disciplined execution. It is the setup behind the automated ORB bot.' }
+    ] }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var v = $('v'), vid = $('vid'), cur = null, curId = null, stream = null, ac = null, an = null, rec = null, recSeg = -1, stopAt = null, playTok = 0;
+
+  // ---------- storage (IndexedDB): takes + per-video state ----------
+  var dbp = new Promise(function (ok, no) { var r = indexedDB.open('tt-vo-studio', 1);
+    r.onupgradeneeded = function () { var d = r.result; d.createObjectStore('takes', { keyPath: 'id' }).createIndex('vid', 'vid'); d.createObjectStore('state'); };
+    r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; });
+  function tx(store, mode, fn) { return dbp.then(function (d) { return new Promise(function (ok, no) { var t = d.transaction(store, mode), s = t.objectStore(store), out = fn(s); t.oncomplete = function () { ok(out instanceof IDBRequest ? out.result : undefined); }; t.onerror = function () { no(t.error); }; }); }); }
+  function allTakes(id) { return tx('takes', 'readonly', function (s) { return s.index('vid').getAll(id); }); }
+  function putTake(t) { return tx('takes', 'readwrite', function (s) { s.put(t); }); }
+  function delTake(key) { return tx('takes', 'readwrite', function (s) { s.delete(key); }); }
+  function getState(id) { return tx('state', 'readonly', function (s) { return s.get(id); }); }
+  function putState(id, st) { return tx('state', 'readwrite', function (s) { s.put(st, id); }); }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+
+  var S = { texts: {}, keep: {} }, TAKES = [];
+  function fmt(s) { return s.toFixed(1) + 's'; }
+
+  // ---------- video picker ----------
+  Object.keys(VIDEOS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = VIDEOS[k].name; $('pick').appendChild(o); });
+  $('pick').addEventListener('change', function () { load($('pick').value); });
+
+  function load(id) {
+    curId = id; cur = VIDEOS[id]; v.src = cur.video; v.muted = true;
+    Promise.all([getState(id), allTakes(id)]).then(function (r) { S = r[0] || { texts: {}, keep: {} }; TAKES = r[1] || []; render(); });
+  }
+
+  // ---------- segments ----------
+  function takesFor(i) { return TAKES.filter(function (t) { return t.seg === i; }).sort(function (a, b) { return a.created - b.created; }); }
+  function kept(i) { var ts = takesFor(i), k = S.keep[i]; return ts.filter(function (t) { return t.id === k; })[0] || ts[ts.length - 1] || null; }
+  function render() {
+    var box = $('segs'); box.innerHTML = '';
+    cur.segments.forEach(function (sg, i) {
+      var el = document.createElement('div'), ts = takesFor(i), k = kept(i), txt = S.texts[i] != null ? S.texts[i] : sg.text;
+      el.className = 'seg' + (k ? ' done' : ''); el.id = 'seg' + i;
+      el.innerHTML = '<div class="seg-h"><span class="num">' + (i + 1) + '</span><b class="mono" style="color:var(--white);font-size:12px">LINE ' + (i + 1) + '</b>' +
+        (txt !== sg.text ? '<span class="edited">EDITED</span>' : '') + '<span class="meta">AI ' + fmt(sg.dur) + (k ? ' · YOU ' + fmt(k.dur) : '') + '</span></div>' +
+        '<textarea aria-label="Script for line ' + (i + 1) + '"></textarea>' +
+        '<div class="bar"><button class="btn rec sm" data-a="rec">&#9679; Record</button><button class="btn sm" data-a="ai">Hear AI line</button><button class="btn sm" data-a="broll">Watch b-roll</button>' +
+        (txt !== sg.text ? '<button class="btn sm" data-a="undo">Use original words</button>' : '') + '</div><div class="takes"></div>';
+      var ta = el.querySelector('textarea'); ta.value = txt;
+      ta.addEventListener('change', function () { if (ta.value.trim() === sg.text || !ta.value.trim()) delete S.texts[i]; else S.texts[i] = ta.value.trim(); putState(curId, S); render(); });
+      el.querySelector('[data-a=rec]').addEventListener('click', function () { rec && recSeg === i ? stopRec() : startRec(i); });
+      el.querySelector('[data-a=ai]').addEventListener('click', function () { playWindow(i, false); });
+      el.querySelector('[data-a=broll]').addEventListener('click', function () { playWindow(i, true); });
+      var u = el.querySelector('[data-a=undo]'); if (u) u.addEventListener('click', function () { delete S.texts[i]; putState(curId, S); render(); });
+      var tl = el.querySelector('.takes');
+      ts.forEach(function (t, n) {
+        var row = document.createElement('div'); row.className = 'take' + (k && k.id === t.id ? ' keep' : '');
+        row.innerHTML = '<span class="lab">Take ' + (n + 1) + ' <small>' + fmt(t.dur) + '</small></span><button data-a="p">&#9654; Play</button><button data-a="pp">+ Video</button><button class="kp" data-a="k">' + (k && k.id === t.id ? 'Keeping' : 'Keep') + '</button><button data-a="d" aria-label="Delete take">&#10005;</button>';
+        row.querySelector('[data-a=p]').addEventListener('click', function () { playTake(t, i, false); });
+        row.querySelector('[data-a=pp]').addEventListener('click', function () { playTake(t, i, true); });
+        row.querySelector('[data-a=k]').addEventListener('click', function () { S.keep[i] = t.id; putState(curId, S); render(); });
+        row.querySelector('[data-a=d]').addEventListener('click', function () { if (!confirm('Delete take ' + (n + 1) + '?')) return; delTake(t.id).then(function () { TAKES = TAKES.filter(function (x) { return x.id !== t.id; }); if (S.keep[i] === t.id) delete S.keep[i]; putState(curId, S); render(); }); });
+        tl.appendChild(row);
+      });
+      box.appendChild(el);
+    });
+    var done = cur.segments.filter(function (_, i) { return kept(i); }).length;
+    $('prog').textContent = done + ' of ' + cur.segments.length + ' lines recorded';
+    $('footInfo').textContent = done === cur.segments.length ? 'All lines done. Download and send to Claude.' : (cur.segments.length - done) + ' lines to go';
+  }
+
+  // ---------- playback ----------
+  function stopAll() { playTok++; v.pause(); if (window._ta) { window._ta.pause(); window._ta = null; } }
+  function seek(t) { return new Promise(function (ok) { if (Math.abs(v.currentTime - t) < 0.05) return ok(); var h = function () { v.removeEventListener('seeked', h); ok(); }; v.addEventListener('seeked', h); v.currentTime = t; }); }
+  function watchUntil(t, tok) { var f = function () { if (tok !== playTok) return; if (v.currentTime >= t) { v.pause(); return; } requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  function playWindow(i, muted) {
+    stopAll(); var tok = playTok, sg = cur.segments[i]; v.muted = muted; $('vbadge').textContent = muted ? 'B-ROLL · LINE ' + (i + 1) : 'AI VOICE · LINE ' + (i + 1);
+    seek(sg.start).then(function () { if (tok !== playTok) return; v.play(); watchUntil(sg.start + sg.dur + cur.gap, tok); });
+  }
+  function playTake(t, i, pic) {
+    stopAll(); var tok = playTok, a = new Audio(URL.createObjectURL(t.blob)); window._ta = a; $('vbadge').textContent = 'YOUR TAKE · LINE ' + (i + 1);
+    if (!pic) { a.play(); return Promise.resolve(); }
+    v.muted = true; var sg = cur.segments[i];
+    return seek(sg.start).then(function () { if (tok !== playTok) return; v.playbackRate = Math.max(0.5, Math.min(2, sg.dur / Math.max(0.5, t.dur))); v.play(); a.play();
+      return new Promise(function (ok) { a.onended = function () { v.pause(); v.playbackRate = 1; ok(); }; }); });
+  }
+  function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  $('playAll').addEventListener('click', function () {
+    stopAll(); var tok = playTok, i = 0;
+    (function next() {
+      if (tok !== playTok || i >= cur.segments.length) { v.playbackRate = 1; return; }
+      var k = i++, t = kept(k), sg = cur.segments[k];
+      var p = t ? playTake(t, k, true) : (playWindow(k, false), sleep((sg.dur + cur.gap) * 1000));
+      tok = playTok;
+      p.then(function () { if (tok === playTok) setTimeout(next, 250); });
+    })();
+  });
+
+  // ---------- mic + recording ----------
+  $('mic').addEventListener('click', function () { getMic().catch(function () {}); });
+  function getMic() {
+    if (stream) return Promise.resolve(stream);
+    if (!navigator.mediaDevices || !window.MediaRecorder) { warn('This browser can\u2019t record. On iPhone open this page in Safari (not inside Instagram); on desktop use Chrome or Safari.'); return Promise.reject(); }
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }).then(function (s) {
+      stream = s; $('mic').textContent = 'Mic on'; $('mic').disabled = true;
+      var tr = s.getAudioTracks()[0]; $('micInfo').textContent = tr && tr.label ? tr.label : 'Mic is on.';
+      ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(s).connect(an);
+      var buf = new Float32Array(an.fftSize);
+      (function meter() { an.getFloatTimeDomainData(buf); var pk = 0; for (var j = 0; j < buf.length; j++) pk = Math.max(pk, Math.abs(buf[j]));
+        var db = 20 * Math.log10(pk || 1e-6); $('lvl').style.width = Math.max(0, Math.min(100, (db + 60) / 60 * 100)) + '%';
+        $('lvlTxt').textContent = pk > 0.98 ? 'Too loud: back off the mic a little' : db > -30 ? 'Good level' : 'Input level'; requestAnimationFrame(meter); })();
+      return s;
+    }).catch(function (e) { warn('Mic access was blocked. Allow the microphone for this site in your browser settings, then reload.'); throw e; });
+  }
+  function warn(m) { var w = $('warn'); w.textContent = m; w.style.display = 'block'; }
+  function mime() { var c = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus']; for (var j = 0; j < c.length; j++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c[j])) return c[j]; return ''; }
+  function startRec(i) {
+    if (rec) stopRec();
+    getMic().then(function () {
+      if (ac.state === 'suspended') ac.resume();
+      stopAll(); var tok = playTok, sg = cur.segments[i];
+      document.querySelectorAll('.seg').forEach(function (e) { e.classList.remove('on'); }); $('seg' + i).classList.add('on');
+      $('seg' + i).scrollIntoView({ block: 'center', behavior: 'smooth' });
+      seek(sg.start).then(function () {
+        var n = 3, cd = $('cd'); cd.style.display = 'flex'; cd.textContent = n;
+        var iv = setInterval(function () { if (tok !== playTok) { clearInterval(iv); cd.style.display = 'none'; return; }
+          if (--n > 0) { cd.textContent = n; return; } clearInterval(iv); cd.style.display = 'none';
+          var m = mime(), chunks = [], r = new MediaRecorder(stream, m ? { mimeType: m, audioBitsPerSecond: 128000 } : undefined), t0 = performance.now();
+          rec = r; recSeg = i; vid.classList.add('rec'); $('vbadge').textContent = '\u25CF REC · LINE ' + (i + 1);
+          var b = $('seg' + i).querySelector('[data-a=rec]'); b.innerHTML = '&#9632; Stop'; b.classList.remove('rec'); b.classList.add('pri');
+          r.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+          r.onstop = function () {
+            var dur = (performance.now() - t0) / 1000, blob = new Blob(chunks, { type: r.mimeType || m || 'audio/webm' });
+            var t = { id: curId + ':' + i + ':' + Date.now(), vid: curId, seg: i, blob: blob, mime: blob.type, dur: dur, created: Date.now() };
+            putTake(t).then(function () { TAKES.push(t); S.keep[i] = t.id; putState(curId, S); render(); });
+          };
+          r.start(); v.muted = true; v.play();
+          stopAt = setTimeout(function () { if (rec === r) stopRec(); }, 60000);
+        }, 700);
+      });
+    });
+  }
+  function stopRec() { if (!rec) return; clearTimeout(stopAt); var r = rec; rec = null; recSeg = -1; vid.classList.remove('rec'); v.pause(); $('vbadge').textContent = 'B-ROLL'; if (r.state !== 'inactive') r.stop(); }
+
+  // ---------- export: a plain zip with the kept takes + manifest ----------
+  var CRC = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files) {
+    var parts = [], central = [], off = 0, enc = new TextEncoder();
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), d = f.data, crc = crc32(d), h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, name.length, true);
+      parts.push(h.buffer, name, d);
+      var c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      central.push(c.buffer, name); off += 30 + name.length + d.length;
+    });
+    var size = central.reduce(function (a, b) { return a + (b.byteLength || b.length); }, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(central, [e.buffer]), { type: 'application/zip' });
+  }
+  function ext(m) { return /mp4|aac|m4a/.test(m) ? 'm4a' : /ogg/.test(m) ? 'ogg' : 'webm'; }
+  $('dl').addEventListener('click', function () {
+    var lines = cur.segments.map(function (sg, i) { return { i: i, t: kept(i) }; }).filter(function (x) { return x.t; });
+    if (!lines.length) { alert('Record at least one line first.'); return; }
+    Promise.all(lines.map(function (x) { return x.t.blob.arrayBuffer(); })).then(function (bufs) {
+      var files = [], man = { video: curId, name: cur.name, exported: new Date().toISOString(), lines: [] };
+      cur.segments.forEach(function (sg, i) {
+        var x = lines.filter(function (l) { return l.i === i; })[0], text = S.texts[i] != null ? S.texts[i] : sg.text;
+        var ent = { i: i, text: text, original: sg.text, edited: text !== sg.text };
+        if (x) { var fn = curId + '-line' + String(i + 1).padStart(2, '0') + '.' + ext(x.t.mime); ent.file = fn; ent.seconds = +x.t.dur.toFixed(2); files.push({ name: fn, data: new Uint8Array(bufs[lines.indexOf(x)]) }); }
+        man.lines.push(ent);
+      });
+      files.unshift({ name: 'manifest.json', data: new TextEncoder().encode(JSON.stringify(man, null, 1)) });
+      var blob = zip(files), name = 'vo-' + curId + '-' + new Date().toISOString().slice(0, 10) + '.zip';
+      var file = window.File ? new File([blob], name, { type: 'application/zip' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /iPhone|iPad|Android/.test(navigator.userAgent)) { navigator.share({ files: [file] }).catch(function () { save(blob, name); }); return; }
+      save(blob, name);
+    });
+  });
+  function save(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+
+  if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) warn('You\u2019re in Instagram\u2019s browser, which can\u2019t record. Tap \u2026 then Open in Safari (or your browser).');
+  load(Object.keys(VIDEOS)[0]);
+})();
+</script>
+</body>
+</html>
