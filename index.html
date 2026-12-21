@@ -4029,7 +4029,7 @@
     chart.appendChild(inner);
     if(lock){ inner.appendChild(el('clk-box','left:'+(step.v===15?(60-vw.a)/vw.tf*cw:0)+'%;right:0;top:'+yc(lv.H)+'px;height:'+Math.max(2,yc(lv.L)-yc(lv.H))+'px')); }
     if(trig){
-      [[lv.target,G,'TARGET 2R '],[lv.stop,'#FDBA74','STOP · 15m WICK ']].forEach(function(z){
+      [[lv.target,P,'TARGET 2R '],[lv.stop,'#FDBA74','STOP · 15m WICK ']].forEach(function(z){
         var yy=y(z[0]), off=yy<2||yy>PH-2, yp=yc(z[0]);
         inner.appendChild(el('clk-line','top:'+yp+'px;border-color:'+z[1]+(off?';opacity:.5':'')));
         var up=yp<PH/2;
@@ -4049,7 +4049,7 @@
     if(lock) inner.appendChild(el('clk-lbl','left:8px;top:'+Math.min(PH-16,yc(lv.L)+4)+'px;color:#D8B4FE','ORB 08:00-08:15 · 17.5 PTS'));
     bars.forEach(function(b,i){
       var key=step.v+':'+b.s+':'+(b.s+vw.tf<=step.m?'f':step.m); nseen[key]=1;
-      var col=b.c>=b.o?G:O, d=el('clk-c'+(seen[key]||newView?'':' nw'),'left:'+(i*cw)+'%;width:'+cw+'%');
+      var col=b.c>=b.o?P:O, d=el('clk-c'+(seen[key]||newView?'':' nw'),'left:'+(i*cw)+'%;width:'+cw+'%');
       var w=document.createElement('i'); w.style.cssText='left:calc(50% - 1px);width:2px;top:'+y(b.h)+'px;height:'+Math.max(1,y(b.l)-y(b.h))+'px;background:'+col;
       var bd=document.createElement('i'); bd.style.cssText='left:'+(vw.tf===1?'12%':'18%')+';right:'+(vw.tf===1?'12%':'18%')+';top:'+y(Math.max(b.o,b.c))+'px;height:'+Math.max(2,Math.abs(y(b.o)-y(b.c)))+'px;background:'+col+';border-radius:1px';
       d.appendChild(w); d.appendChild(bd); inner.appendChild(d);
