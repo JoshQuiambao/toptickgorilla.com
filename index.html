@@ -1669,6 +1669,30 @@
   .a2hs.a2hs-wrap .a2hs-txt { flex: 1; min-width: 0; line-height: 1.4; }
   .a2hs.a2hs-wrap .a2hs-go { white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .a2hs { transition: none; } }
+  /* ===== Trade row in the dashboard: Paper Desk + P&L calculator ===== */
+  .dash-trade { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr); border-bottom:1px solid var(--border); }
+  .dash-trade > .dash-desk { border-bottom:none; }
+  .dash-calc { border-left:1px solid var(--border); min-width:0; }
+  .dash-calc > .dash-section { border-bottom:none; }
+  .dash-desk .pd-app { padding:12px; box-shadow:none; }
+  .dash-desk .pd-fine { margin-top:12px; font-size:11px; }
+  .pd-app { container-type:inline-size; }
+  @container (max-width: 760px) {
+    .pd-app .pd-main, .pd-app .pd-bottom { grid-template-columns:1fr; }
+    .pd-app .pd-chartwrap { height:min(62vh,420px); }
+  }
+  @container (min-width: 540px) and (max-width: 760px) {
+    .pd-app .pd-side { display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+    .pd-app .pd-side .pd-msg, .pd-app .pd-side .pd-other { grid-column:1 / -1; }
+  }
+  .calc-send { width:100%; margin-top:10px; padding:10px; border-radius:6px; border:1px solid rgba(192,132,252,.5); background:rgba(192,132,252,.08); color:#C084FC; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  .calc-send:hover { background:rgba(192,132,252,.16); }
+  .pd-feats { list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px; padding:0; }
+  .pd-feats li { padding:10px 14px; border:1px solid #2A2138; border-radius:10px; background:var(--panel); color:var(--text); font-size:14px; }
+  .pd-feats b { color:var(--white); }
+  .pd-cta { font-size:18px; padding:18px 34px; }
+  .pd-cta-sub { margin:12px 0 0; font-size:13px; color:var(--muted); }
+  @media (max-width: 1100px) { .dash-trade { grid-template-columns:1fr; } .dash-calc { border-left:none; border-top:1px solid var(--border); } }
   /* ===== PAPER DESK ===== */
   .pd-lede { max-width:720px; margin:0 0 28px; color:var(--text); font-size:16px; line-height:1.6; }
   .pd-app { position:relative; background:var(--panel); border:1px solid #2A2138; border-radius:16px; padding:16px; box-shadow:0 30px 80px rgba(0,0,0,.35); }
@@ -1914,7 +1938,7 @@
   </div>
 
   <ul class="nav-links">
-    <li><a href="#desk">Paper Desk</a></li>
+    <li><a href="#trade" onclick="openDesk(); return false;">Paper Desk</a></li>
     <li><a href="#setups">Setups</a></li>
     <li><a href="#tech">Tech</a></li>
     <li><a href="#orderflow">Order Flow</a></li>
@@ -1929,7 +1953,7 @@
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#desk">Paper Desk</a>
+  <a href="#trade" onclick="openDesk(); return false;">Paper Desk</a>
   <a href="#setups">Setups</a>
   <a href="#tech">Tech</a>
   <a href="#orderflow">Order Flow</a>
@@ -2007,7 +2031,7 @@
       </div>
       <p class="hx-desc">Key levels, economic calendar, P&amp;L calculator and live prices for ES, NQ, GC and CL. One free hub from a full-time futures trader.</p>
       <div class="hx-ctas">
-        <button type="button" class="hx-btn" onclick="openDash()">Open Live Dashboard</button>
+        <button type="button" class="hx-btn" onclick="openDesk()">Trade Now</button>
         <a href="#journal" class="hx-btn ghost">Free Resources</a>
       </div>
       <div class="hx-stats">6+ yrs in markets · GC/ES primary · 80x funded accounts · copy trading tech</div>
@@ -2181,79 +2205,14 @@
   <div class="section-label">Paper trading &middot; Real CME prices</div>
   <h2 class="section-title">The Paper Desk<span>.</span></h2>
   <p class="pd-lede">$50,000 of paper money, a real ES or Gold chart, and your own stop and target. Pick a size, hit Buy or Sell, drag your levels on the chart and find out what it actually feels like when price comes for them. Prices run 15 minutes behind the live market.</p>
-  <div class="pd-app" id="pdApp">
-    <div class="pd-soon" id="pdSoon" hidden><b>The desk is warming up.</b><span id="pdSoonTxt">Live prices are being connected. Check back soon.</span></div>
-    <div class="pd-top">
-      <div class="pd-tabs" role="group" aria-label="Market">
-        <button type="button" class="pd-tab on" data-sym="ES" aria-pressed="true">ES <small>S&amp;P 500</small></button>
-        <button type="button" class="pd-tab" data-sym="GC" aria-pressed="false">GOLD <small>GC</small></button>
-      </div>
-      <div class="pd-quote"><span class="pd-px" id="pdPx">&ndash;</span><span class="pd-chg" id="pdChg"></span></div>
-      <span class="pd-status" id="pdStatus"><i></i><span>Connecting&hellip;</span></span>
-    </div>
-    <div class="pd-main">
-      <div class="pd-chartcol">
-        <div class="pd-tfs" id="pdTfs" role="group" aria-label="Timeframe"><button type="button" data-tf="0" aria-label="1000 tick" aria-pressed="false">1000T</button><button type="button" data-tf="1" aria-label="1 minute" class="on" aria-pressed="true">1m</button><button type="button" data-tf="3" aria-label="3 minutes" aria-pressed="false">3m</button><button type="button" data-tf="5" aria-label="5 minutes" aria-pressed="false">5m</button><button type="button" data-tf="15" aria-label="15 minutes" aria-pressed="false">15m</button><button type="button" data-tf="60" aria-label="1 hour" aria-pressed="false">1H</button><button type="button" data-tf="240" aria-label="4 hours" aria-pressed="false">4H</button><button type="button" data-tf="1440" aria-label="1 day" aria-pressed="false">1D</button><button type="button" data-tf="10080" aria-label="1 week" aria-pressed="false">1W</button></div>
-      <div class="pd-chartwrap" id="pdWrap">
-        <canvas id="pdChart" aria-label="Price chart with your position, stop and target"></canvas>
-        <canvas id="pdFx" class="pd-fx" aria-hidden="true"></canvas>
-        <button type="button" class="pd-handle sl" id="pdHSl" hidden aria-label="Stop loss: drag to move"></button>
-        <button type="button" class="pd-handle tp" id="pdHTp" hidden aria-label="Take profit: drag to move"></button>
-        <div class="pd-closed" id="pdClosed" hidden><b id="pdClosedT">Market closed</b><span id="pdClosedS"></span></div>
-        <div class="pd-stamp" id="pdStamp" aria-live="assertive"></div>
-        <div class="pd-note" id="pdNote" hidden></div>
-      </div>
-      </div>
-      <aside class="pd-side">
-        <div class="pd-acct">
-          <div class="pd-acct-top"><span class="pd-name" id="pdName">Guest trader</span><span class="pd-rank" id="pdRank">PAPER TRADER</span></div>
-          <div class="pd-bal" id="pdBal">$50,000.00</div>
-          <div class="pd-acct-row"><span>Net <b id="pdNet">$0.00</b></span><span>Trades <b id="pdTrades">0</b></span><span>Win rate <b id="pdWin">&ndash;</b></span></div>
-          <div class="pd-xp"><i id="pdXp"></i></div>
-          <div class="pd-xp-t" id="pdXpT">Take your first trade to start your evaluation.</div>
-        </div>
-        <div class="pd-ticket" id="pdTicket">
-          <div class="pd-step"><span>Size</span><button type="button" data-k="qty" data-d="-1" aria-label="Smaller size">&minus;</button><b id="pdQty">1</b><button type="button" data-k="qty" data-d="1" aria-label="Bigger size">+</button><em id="pdQtyU">contract</em></div>
-          <div class="pd-step"><span>Stop</span><button type="button" data-k="stop" data-d="-1" aria-label="Tighter stop">&minus;</button><b id="pdStop">8</b><button type="button" data-k="stop" data-d="1" aria-label="Wider stop">+</button><em>pts</em></div>
-          <div class="pd-step"><span>Target</span><button type="button" data-k="target" data-d="-1" aria-label="Closer target">&minus;</button><b id="pdTgt">16</b><button type="button" data-k="target" data-d="1" aria-label="Farther target">+</button><em>pts</em></div>
-          <div class="pd-rr" id="pdRR">Risk $400 &middot; Reward $800 &middot; 1:2</div>
-          <div class="pd-go"><button type="button" class="pd-buy" id="pdBuy">Buy <small>market</small></button><button type="button" class="pd-sell" id="pdSell">Sell <small>market</small></button></div>
-        </div>
-        <div class="pd-pos" id="pdPos" hidden>
-          <div class="pd-pos-h"><span id="pdPosSide">LONG</span><span id="pdPosTxt"></span></div>
-          <div class="pd-upl" id="pdUpl">$0.00</div>
-          <div class="pd-r" id="pdR">0.0R</div>
-          <div class="pd-lv"><span class="sl">Stop</span><button type="button" data-lv="sl" data-d="-1" aria-label="Move stop down">&minus;</button><b id="pdSl"></b><button type="button" data-lv="sl" data-d="1" aria-label="Move stop up">+</button></div>
-          <div class="pd-lv"><span class="tp">Target</span><button type="button" data-lv="tp" data-d="-1" aria-label="Move target down">&minus;</button><b id="pdTp"></b><button type="button" data-lv="tp" data-d="1" aria-label="Move target up">+</button></div>
-          <p class="pd-tip">Drag the stop and target tags on the chart, or nudge them here.</p>
-          <button type="button" class="pd-flat" id="pdFlat">Close position</button>
-        </div>
-        <div class="pd-other" id="pdOther" hidden></div>
-        <div class="pd-msg" id="pdMsg" role="status"></div>
-      </aside>
-    </div>
-    <div class="pd-bottom">
-      <div class="pd-board">
-        <div class="pd-bh"><b>Leaderboard</b><div class="pd-btabs" role="group" aria-label="Period"><button type="button" class="on" data-p="day">Today</button><button type="button" data-p="week">This week</button></div></div>
-        <ol class="pd-lb" id="pdLb"><li class="pd-empty">No trades yet today. Be the first on the board.</li></ol>
-        <div class="pd-mine" id="pdMine"></div>
-      </div>
-      <div class="pd-hist">
-        <div class="pd-bh"><b>Your trades</b><button type="button" class="pd-reset" id="pdReset" hidden>Reset account</button></div>
-        <ol class="pd-tr" id="pdTr"><li class="pd-empty">Your fills, stops and targets show up here.</li></ol>
-      </div>
-    </div>
-  </div>
-  <div class="pd-name-modal" id="pdNameM" hidden role="dialog" aria-modal="true" aria-labelledby="pdNameH">
-    <form class="pd-name-box" id="pdNameF" novalidate>
-      <h3 id="pdNameH">Pick your trader name</h3>
-      <p>It goes on the leaderboard. Your account lives in this browser, no email or password.</p>
-      <input type="text" name="n" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. tape_reader" aria-label="Trader name">
-      <div class="pd-name-err" id="pdNameE" role="alert"></div>
-      <div class="pd-name-act"><button type="button" class="pd-ghost" id="pdNameX">Cancel</button><button type="submit" class="pd-buy">Start trading</button></div>
-    </form>
-  </div>
-  <p class="pd-fine">Paper trading only: no real money, orders or advice. Prices are CME Globex data via Databento, delayed 15 minutes, continuous front month. Market orders fill at the last price; stops fill at your stop, or at the open of the bar if price gaps past it; targets fill at your target. If one 1-second bar touches both, the stop counts. $5 per contract round trip in fees. The desk is open when CME Globex is: Sunday 6 PM to Friday 5 PM ET, closed 5&ndash;6 PM daily. Futures trading involves substantial risk of loss and isn&rsquo;t right for everyone.</p>
+  <ul class="pd-feats">
+    <li><b>$50,000</b> paper account</li>
+    <li><b>ES &amp; Gold</b> on real CME prices</li>
+    <li><b>1000T to 1W</b> charts</li>
+    <li><b>Daily &amp; weekly</b> leaderboard</li>
+  </ul>
+  <button type="button" class="hx-btn pd-cta" onclick="openDesk()">Trade now &rarr;</button>
+  <p class="pd-cta-sub">Opens the desk inside the Live Dashboard, right next to the P&amp;L calculator.</p>
 </section>
 
 <div class="divider"></div>
@@ -3384,7 +3343,7 @@
   <div class="ft-top">
     <a class="ft-brand" href="#" aria-label="TopTickGorilla, back to top"><img src="/icons/badge-256.png" width="64" height="64" alt=""><span>TOPTICK<b>GORILLA</b></span></a>
     <div class="ft-links" role="navigation" aria-label="Footer">
-      <a href="#desk">Paper Desk</a><a href="#setups">Setups</a><a href="#tech">Tech</a><a href="#orderflow">Order Flow</a><a href="#journal">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#trade" onclick="openDesk(); return false;">Paper Desk</a><a href="#setups">Setups</a><a href="#tech">Tech</a><a href="#orderflow">Order Flow</a><a href="#journal">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#contact">Contact</a>
     </div>
   </div>
   <div class="ft-name" id="ftName" role="img" aria-label="Joshua Quiambao"><span class="w ft-first">JOSHUA</span><span class="w ft-last">QUIAMBAO</span></div>
@@ -3505,6 +3464,123 @@
         </div>
       </div>
 
+      <!-- TRADE ROW: Paper Desk + P&L calculator side by side -->
+      <div class="dash-trade">
+        <div class="dash-section dash-desk" id="dashDesk">
+          <div class="dash-section-title">// Paper Desk &middot; ES &amp; Gold</div>
+  <div class="pd-app" id="pdApp">
+    <div class="pd-soon" id="pdSoon" hidden><b>The desk is warming up.</b><span id="pdSoonTxt">Live prices are being connected. Check back soon.</span></div>
+    <div class="pd-top">
+      <div class="pd-tabs" role="group" aria-label="Market">
+        <button type="button" class="pd-tab on" data-sym="ES" aria-pressed="true">ES <small>S&amp;P 500</small></button>
+        <button type="button" class="pd-tab" data-sym="GC" aria-pressed="false">GOLD <small>GC</small></button>
+      </div>
+      <div class="pd-quote"><span class="pd-px" id="pdPx">&ndash;</span><span class="pd-chg" id="pdChg"></span></div>
+      <span class="pd-status" id="pdStatus"><i></i><span>Connecting&hellip;</span></span>
+    </div>
+    <div class="pd-main">
+      <div class="pd-chartcol">
+        <div class="pd-tfs" id="pdTfs" role="group" aria-label="Timeframe"><button type="button" data-tf="0" aria-label="1000 tick" aria-pressed="false">1000T</button><button type="button" data-tf="1" aria-label="1 minute" class="on" aria-pressed="true">1m</button><button type="button" data-tf="3" aria-label="3 minutes" aria-pressed="false">3m</button><button type="button" data-tf="5" aria-label="5 minutes" aria-pressed="false">5m</button><button type="button" data-tf="15" aria-label="15 minutes" aria-pressed="false">15m</button><button type="button" data-tf="60" aria-label="1 hour" aria-pressed="false">1H</button><button type="button" data-tf="240" aria-label="4 hours" aria-pressed="false">4H</button><button type="button" data-tf="1440" aria-label="1 day" aria-pressed="false">1D</button><button type="button" data-tf="10080" aria-label="1 week" aria-pressed="false">1W</button></div>
+      <div class="pd-chartwrap" id="pdWrap">
+        <canvas id="pdChart" aria-label="Price chart with your position, stop and target"></canvas>
+        <canvas id="pdFx" class="pd-fx" aria-hidden="true"></canvas>
+        <button type="button" class="pd-handle sl" id="pdHSl" hidden aria-label="Stop loss: drag to move"></button>
+        <button type="button" class="pd-handle tp" id="pdHTp" hidden aria-label="Take profit: drag to move"></button>
+        <div class="pd-closed" id="pdClosed" hidden><b id="pdClosedT">Market closed</b><span id="pdClosedS"></span></div>
+        <div class="pd-stamp" id="pdStamp" aria-live="assertive"></div>
+        <div class="pd-note" id="pdNote" hidden></div>
+      </div>
+      </div>
+      <aside class="pd-side">
+        <div class="pd-acct">
+          <div class="pd-acct-top"><span class="pd-name" id="pdName">Guest trader</span><span class="pd-rank" id="pdRank">PAPER TRADER</span></div>
+          <div class="pd-bal" id="pdBal">$50,000.00</div>
+          <div class="pd-acct-row"><span>Net <b id="pdNet">$0.00</b></span><span>Trades <b id="pdTrades">0</b></span><span>Win rate <b id="pdWin">&ndash;</b></span></div>
+          <div class="pd-xp"><i id="pdXp"></i></div>
+          <div class="pd-xp-t" id="pdXpT">Take your first trade to start your evaluation.</div>
+        </div>
+        <div class="pd-ticket" id="pdTicket">
+          <div class="pd-step"><span>Size</span><button type="button" data-k="qty" data-d="-1" aria-label="Smaller size">&minus;</button><b id="pdQty">1</b><button type="button" data-k="qty" data-d="1" aria-label="Bigger size">+</button><em id="pdQtyU">contract</em></div>
+          <div class="pd-step"><span>Stop</span><button type="button" data-k="stop" data-d="-1" aria-label="Tighter stop">&minus;</button><b id="pdStop">8</b><button type="button" data-k="stop" data-d="1" aria-label="Wider stop">+</button><em>pts</em></div>
+          <div class="pd-step"><span>Target</span><button type="button" data-k="target" data-d="-1" aria-label="Closer target">&minus;</button><b id="pdTgt">16</b><button type="button" data-k="target" data-d="1" aria-label="Farther target">+</button><em>pts</em></div>
+          <div class="pd-rr" id="pdRR">Risk $400 &middot; Reward $800 &middot; 1:2</div>
+          <div class="pd-go"><button type="button" class="pd-buy" id="pdBuy">Buy <small>market</small></button><button type="button" class="pd-sell" id="pdSell">Sell <small>market</small></button></div>
+        </div>
+        <div class="pd-pos" id="pdPos" hidden>
+          <div class="pd-pos-h"><span id="pdPosSide">LONG</span><span id="pdPosTxt"></span></div>
+          <div class="pd-upl" id="pdUpl">$0.00</div>
+          <div class="pd-r" id="pdR">0.0R</div>
+          <div class="pd-lv"><span class="sl">Stop</span><button type="button" data-lv="sl" data-d="-1" aria-label="Move stop down">&minus;</button><b id="pdSl"></b><button type="button" data-lv="sl" data-d="1" aria-label="Move stop up">+</button></div>
+          <div class="pd-lv"><span class="tp">Target</span><button type="button" data-lv="tp" data-d="-1" aria-label="Move target down">&minus;</button><b id="pdTp"></b><button type="button" data-lv="tp" data-d="1" aria-label="Move target up">+</button></div>
+          <p class="pd-tip">Drag the stop and target tags on the chart, or nudge them here.</p>
+          <button type="button" class="pd-flat" id="pdFlat">Close position</button>
+        </div>
+        <div class="pd-other" id="pdOther" hidden></div>
+        <div class="pd-msg" id="pdMsg" role="status"></div>
+      </aside>
+    </div>
+    <div class="pd-bottom">
+      <div class="pd-board">
+        <div class="pd-bh"><b>Leaderboard</b><div class="pd-btabs" role="group" aria-label="Period"><button type="button" class="on" data-p="day">Today</button><button type="button" data-p="week">This week</button></div></div>
+        <ol class="pd-lb" id="pdLb"><li class="pd-empty">No trades yet today. Be the first on the board.</li></ol>
+        <div class="pd-mine" id="pdMine"></div>
+      </div>
+      <div class="pd-hist">
+        <div class="pd-bh"><b>Your trades</b><button type="button" class="pd-reset" id="pdReset" hidden>Reset account</button></div>
+        <ol class="pd-tr" id="pdTr"><li class="pd-empty">Your fills, stops and targets show up here.</li></ol>
+      </div>
+    </div>
+  </div>
+  <div class="pd-name-modal" id="pdNameM" hidden role="dialog" aria-modal="true" aria-labelledby="pdNameH">
+    <form class="pd-name-box" id="pdNameF" novalidate>
+      <h3 id="pdNameH">Pick your trader name</h3>
+      <p>It goes on the leaderboard. Your account lives in this browser, no email or password.</p>
+      <input type="text" name="n" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. tape_reader" aria-label="Trader name">
+      <div class="pd-name-err" id="pdNameE" role="alert"></div>
+      <div class="pd-name-act"><button type="button" class="pd-ghost" id="pdNameX">Cancel</button><button type="submit" class="pd-buy">Start trading</button></div>
+    </form>
+  </div>
+  <p class="pd-fine">Paper trading only: no real money, orders or advice. Prices are CME Globex data via Databento, delayed 15 minutes, continuous front month. Market orders fill at the last price; stops fill at your stop, or at the open of the bar if price gaps past it; targets fill at your target. If one 1-second bar touches both, the stop counts. $5 per contract round trip in fees. The desk is open when CME Globex is: Sunday 6 PM to Friday 5 PM ET, closed 5&ndash;6 PM daily. Futures trading involves substantial risk of loss and isn&rsquo;t right for everyone.</p>
+        </div>
+        <div class="dash-calc">
+          <!-- P&L CALCULATOR -->
+          <div class="dash-section">
+            <div class="dash-section-title">// P&amp;L Calculator</div>
+            <form class="calc-grid" onsubmit="event.preventDefault(); calcPnL();">
+              <label style="grid-column:1 / -1;">
+                <div class="level-label">Instrument</div>
+                <select id="calc-instrument" class="calc-input">
+                  <option value="ES">ES — E-mini S&amp;P</option>
+                  <option value="MES">MES — Micro S&amp;P</option>
+                  <option value="NQ">NQ — E-mini Nasdaq</option>
+                  <option value="MNQ">MNQ — Micro Nasdaq</option>
+                  <option value="GC">GC — Gold</option>
+                  <option value="MGC">MGC — Micro Gold</option>
+                </select>
+              </label>
+              <label><div class="level-label">Contracts</div><input id="calc-contracts-in" class="calc-input" type="number" inputmode="decimal" placeholder="2" min="1" step="1"></label>
+              <label><div class="level-label">Entry Price</div><input id="calc-entry" class="calc-input" type="number" inputmode="decimal" placeholder="6374.75" step="any"></label>
+              <label><div class="level-label">Stop Loss</div><input id="calc-stop" class="calc-input" type="number" inputmode="decimal" placeholder="6350.25" step="any"></label>
+              <label><div class="level-label">Take Profit</div><input id="calc-tp" class="calc-input" type="number" inputmode="decimal" placeholder="6450.00" step="any"></label>
+              <button type="submit" class="calc-btn" style="grid-column:1 / -1;">Calculate</button>
+            </form>
+            <div class="calc-error" id="calc-error" role="alert"></div>
+            <button type="button" class="calc-send" id="calcSend">Load into Paper Desk ticket &rarr;</button>
+            <div class="calc-result" id="calc-result">
+              <div class="calc-row" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
+                <div class="calc-cell"><div class="level-label">If TP Hits</div><div class="calc-big" id="calc-win" style="color:var(--green);">--</div></div>
+                <div class="calc-cell"><div class="level-label">If SL Hits</div><div class="calc-big" id="calc-loss" style="color:var(--red);">--</div></div>
+              </div>
+              <div class="calc-row" style="grid-template-columns:1fr 1fr 1fr;">
+                <div class="calc-cell"><div class="level-label">R:R</div><div class="calc-small" id="calc-rr" style="color:var(--gold);">--</div></div>
+                <div class="calc-cell"><div class="level-label">Point Value</div><div class="calc-small" id="calc-pointval">--</div></div>
+                <div class="calc-cell"><div class="level-label">Tick Value</div><div class="calc-small" id="calc-tickval">--</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="dash-cols">
         <div class="dash-col">
           <!-- KEY LEVELS (auto: see .github/workflows/key-levels.yml) -->
@@ -3582,41 +3658,6 @@
         </div>
 
         <div class="dash-col">
-          <!-- P&L CALCULATOR -->
-          <div class="dash-section">
-            <div class="dash-section-title">// P&amp;L Calculator</div>
-            <form class="calc-grid" onsubmit="event.preventDefault(); calcPnL();">
-              <label style="grid-column:1 / -1;">
-                <div class="level-label">Instrument</div>
-                <select id="calc-instrument" class="calc-input">
-                  <option value="ES">ES — E-mini S&amp;P</option>
-                  <option value="MES">MES — Micro S&amp;P</option>
-                  <option value="NQ">NQ — E-mini Nasdaq</option>
-                  <option value="MNQ">MNQ — Micro Nasdaq</option>
-                  <option value="GC">GC — Gold</option>
-                  <option value="MGC">MGC — Micro Gold</option>
-                </select>
-              </label>
-              <label><div class="level-label">Contracts</div><input id="calc-contracts-in" class="calc-input" type="number" inputmode="decimal" placeholder="2" min="1" step="1"></label>
-              <label><div class="level-label">Entry Price</div><input id="calc-entry" class="calc-input" type="number" inputmode="decimal" placeholder="6374.75" step="any"></label>
-              <label><div class="level-label">Stop Loss</div><input id="calc-stop" class="calc-input" type="number" inputmode="decimal" placeholder="6350.25" step="any"></label>
-              <label><div class="level-label">Take Profit</div><input id="calc-tp" class="calc-input" type="number" inputmode="decimal" placeholder="6450.00" step="any"></label>
-              <button type="submit" class="calc-btn" style="grid-column:1 / -1;">Calculate</button>
-            </form>
-            <div class="calc-error" id="calc-error" role="alert"></div>
-            <div class="calc-result" id="calc-result">
-              <div class="calc-row" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
-                <div class="calc-cell"><div class="level-label">If TP Hits</div><div class="calc-big" id="calc-win" style="color:var(--green);">--</div></div>
-                <div class="calc-cell"><div class="level-label">If SL Hits</div><div class="calc-big" id="calc-loss" style="color:var(--red);">--</div></div>
-              </div>
-              <div class="calc-row" style="grid-template-columns:1fr 1fr 1fr;">
-                <div class="calc-cell"><div class="level-label">R:R</div><div class="calc-small" id="calc-rr" style="color:var(--gold);">--</div></div>
-                <div class="calc-cell"><div class="level-label">Point Value</div><div class="calc-small" id="calc-pointval">--</div></div>
-                <div class="calc-cell"><div class="level-label">Tick Value</div><div class="calc-small" id="calc-tickval">--</div></div>
-              </div>
-            </div>
-          </div>
-
           <!-- ECONOMIC CALENDAR (TradingView: US, high-impact events) -->
           <div class="dash-section">
             <div class="dash-section-title">// Economic Calendar · US High Impact</div>
@@ -3748,11 +3789,20 @@
     document.body.style.overflow = 'hidden';
     initMag7();
     if (location.hash !== '#dashboard') history.replaceState(null, '', '#dashboard');
+    window.dispatchEvent(new Event('ttg-dash'));
+  }
+  // "Trade Now": open the dashboard at the Paper Desk (also from toptickgorilla.com/#trade)
+  function openDesk() {
+    openDash();
+    history.replaceState(null, '', '#trade');
+    requestAnimationFrame(function(){ var d = document.getElementById('dashDesk'); if (d) d.scrollIntoView({ block: 'start' }); });
+    if (window.gtag) gtag('event', 'trade_now');
   }
   function closeDash() {
     document.getElementById('dashOverlay').classList.remove('active');
     document.body.style.overflow = '';
-    if (location.hash === '#dashboard') history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash === '#dashboard' || location.hash === '#trade') history.replaceState(null, '', location.pathname + location.search);
+    window.dispatchEvent(new Event('ttg-dash'));
   }
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -3765,6 +3815,8 @@
     }
   });
   if (location.hash === '#dashboard') window.addEventListener('load', openDash);
+  if (location.hash === '#trade') window.addEventListener('load', openDesk);
+  window.addEventListener('hashchange', function () { if (location.hash === '#trade') openDesk(); else if (location.hash === '#dashboard') openDash(); });
 
   // ---------- Fear & Greed (live) ----------
   // A GitHub Action checks CNN every 15 min and commits fear-greed.json to the "data" branch
@@ -3949,6 +4001,21 @@
     MGC: { tickSize: 0.10, tickValue: 1.00 },
   };
 
+  // Calculator -> Paper Desk ticket: same contracts, stop and target distances
+  document.getElementById('calcSend').addEventListener('click', function () {
+    const val = id => parseFloat(document.getElementById(id).value);
+    const ins = document.getElementById('calc-instrument').value, n = val('calc-contracts-in'), entry = val('calc-entry'), stop = val('calc-stop'), tp = val('calc-tp');
+    const err = document.getElementById('calc-error');
+    if (!(n > 0) || !(entry > 0) || !(stop > 0) || !(tp > 0)) { err.textContent = 'Fill in contracts, entry, stop & target first.'; return; }
+    if ((tp > entry && stop >= entry) || (tp < entry && stop <= entry)) { err.textContent = 'Stop must be on the opposite side of entry from the target.'; return; }
+    const k = { ES: 'ES', MES: 'ES', GC: 'GC', MGC: 'GC' }[ins], micro = ins === 'MES' || ins === 'MGC';
+    if (!k) { err.textContent = 'The Paper Desk trades ES and Gold. Pick ES, MES, GC or MGC.'; return; }
+    const q = micro ? Math.max(1, Math.round(n / 10)) : n;
+    const r = window.TTGDesk ? window.TTGDesk.ticket(k, q, Math.abs(entry - stop), Math.abs(tp - entry)) : 'The Paper Desk is still loading.';
+    if (r) { err.textContent = r; return; }
+    err.textContent = micro ? 'Loaded as ' + q + ' full-size ' + (k === 'ES' ? 'ES' : 'GC') + ' (the desk trades full-size contracts).' : '';
+    const d = document.getElementById('dashDesk'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   function calcPnL() {
     const val = id => parseFloat(document.getElementById(id).value);
     const instrument = document.getElementById('calc-instrument').value;
@@ -5007,9 +5074,16 @@
   }
   requestAnimationFrame(frame);
   // ---------- start ----------
+  // lets the P&L calculator load its numbers into the ticket
+  window.TTGDesk={ticket:function(k,q,st,tg){ if(!SY[k]) return 'The Paper Desk trades ES and Gold.'; if(k!==sym) setSym(k); var S=SY[k], cl=function(v){ return Math.max(S.tick,Math.min(S.max,snap(v,k))); };
+    if(myPos(k)) return 'Close your open '+S.name+' position first.'; T.qty=Math.max(1,Math.min(10,Math.round(q))); T.stop[k]=cl(st); T.target[k]=cl(tg); ticketState(); pvUntil=performance.now()+5000; return ''; }};
   function start(api){ API=api.replace(/\/+$/,''); poll(); board(); loadHist(sym); }
-  var io=window.IntersectionObserver?new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!vis){ vis=true; if(!API) boot(); else { poll(); board(); } } vis=v; },{rootMargin:'300px'}):null;
-  if(io) io.observe(app); else { vis=true; }
+  // the desk lives in the Live Dashboard: only fetch prices while the dashboard is open and the desk is on screen
+  var ov=document.getElementById('dashOverlay'), seen=!window.IntersectionObserver;
+  function upd(){ var v=seen&&(!ov||ov.classList.contains('active')); if(v&&!vis){ vis=true; if(!API) boot(); else { poll(); board(); loadHist(sym); } } vis=v; }
+  var io=window.IntersectionObserver?new IntersectionObserver(function(es){ seen=es[0].isIntersecting; upd(); },{rootMargin:'300px'}):null;
+  if(io) io.observe(app); else upd();
+  window.addEventListener('ttg-dash',function(){ setTimeout(upd,60); });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden&&vis&&API) poll(); });
   var booted=false;
   function boot(){ if(booted) return; booted=true;
