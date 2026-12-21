@@ -63,10 +63,26 @@
   .foot .bar { max-width:980px; margin:0 auto; }
   .warn { display:none; margin:10px 0; padding:10px 12px; border-radius:10px; border:1px solid #7C2D12; background:rgba(249,115,22,.1); color:var(--white); font-size:14px; }
   select { padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--white); font:700 13px 'JetBrains Mono',monospace; }
+  body.locked .wrap, body.locked .foot { display:none; }
+  .gate { display:none; min-height:100vh; align-items:center; justify-content:center; padding:20px; }
+  body.locked .gate { display:flex; }
+  .gate-box { width:min(360px,100%); display:flex; flex-direction:column; gap:12px; }
+  .gate-box input { padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--white); font:500 16px 'JetBrains Mono',monospace; }
+  .gate-box input:focus { outline:none; border-color:var(--purple); }
   @media (min-width:900px) { .vidwrap { display:grid; grid-template-columns:560px 1fr; gap:6px 16px; align-items:end; } .vidwrap .meter, .vidwrap .small { grid-column:2; } }
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate" id="gate">
+  <form class="gate-box" id="gateForm">
+    <div class="kick">TopTickGorilla · private</div>
+    <h1>VO Studio<span>.</span></h1>
+    <p class="small">This page is private. Enter the passcode.</p>
+    <input id="gateIn" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-label="Passcode" placeholder="Passcode">
+    <button class="btn pri" type="submit">Unlock</button>
+    <p class="small" id="gateMsg" role="status"></p>
+  </form>
+</div>
 <div class="wrap">
   <div class="kick">TopTickGorilla · private</div>
   <h1>VO Studio<span>.</span></h1>
@@ -297,8 +313,16 @@
   });
   function save(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
 
+  // ---------- passcode gate (keeps casual visitors out; nothing here is uploaded anywhere) ----------
+  var HASH = '5771bacba3178990c9e4d9447ff0e07c601c0f3be9a11155aac1883dfe124473', SALT = 'ttg-studio-v1:';
+  function sha(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }); }
+  function unlock() { document.body.classList.remove('locked'); load(Object.keys(VIDEOS)[0]); }
+  if (localStorage.getItem('ttg-studio') === HASH) unlock();
+  $('gateForm').addEventListener('submit', function (e) {
+    e.preventDefault(); var t = $('gateIn').value.trim().toLowerCase();
+    sha(t).then(function (h) { if (h === HASH) { localStorage.setItem('ttg-studio', HASH); unlock(); } else { $('gateMsg').textContent = 'That passcode isn\u2019t right.'; $('gateIn').select(); } });
+  });
   if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) warn('You\u2019re in Instagram\u2019s browser, which can\u2019t record. Tap \u2026 then Open in Safari (or your browser).');
-  load(Object.keys(VIDEOS)[0]);
 })();
 </script>
 </body>
