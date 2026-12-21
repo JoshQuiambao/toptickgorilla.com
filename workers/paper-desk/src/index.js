@@ -10,6 +10,7 @@ export const SYMS = {
 // 1-second bars are kept for 40 minutes; 1-minute history is refreshed every 5 minutes up to 30 minutes back,
 // so the two always overlap and the chart has no gap.
 const START = 50000, FEE = 5, MAXQ = 10, S1_WINDOW = 30 * 60e3, S1_KEEP = 40 * 60e3, DAY = 86400e3;
+const WIPE = 1; // leaderboard wipe version
 // longer history for the 15m-1W timeframes; hourly and daily bars are only fetched when someone asks for them
 const HIST = { m1: { schema: 'ohlcv-1m', span: 3 * DAY, every: 60e3 }, h1: { schema: 'ohlcv-1h', span: 30 * DAY, every: 10 * 60e3 }, d1: { schema: 'ohlcv-1d', span: 730 * DAY, every: 60 * 60e3 } };
 // 1000-tick bars are built from Databento trades, only while someone is watching that timeframe
@@ -59,6 +60,14 @@ export class Desk {
     this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_day ON positions(day)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_week ON positions(week)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS regs(ip TEXT, day TEXT, n INTEGER, PRIMARY KEY(ip, day))`);
+    // One-time wipes: bump WIPE to clear the leaderboard (finished trades) and put every account back to the start.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v INTEGER)`);
+    const wiped = this.sql.exec(`SELECT v FROM meta WHERE k='wipe'`).toArray();
+    if ((wiped.length ? wiped[0].v : 0) < WIPE) {
+      this.sql.exec(`DELETE FROM positions WHERE status='closed'`);
+      this.sql.exec(`UPDATE players SET balance=?, trades=0, wins=0`, START);
+      this.sql.exec(`INSERT OR REPLACE INTO meta(k, v) VALUES('wipe', ?)`, WIPE);
+    }
   }
 
   async db(path, params, post) {

@@ -4849,7 +4849,7 @@
   }
   function status(){
     var f=feed[sym], el=$('pdStatus'), D=dclock();
-    el.classList.toggle('live',f.open); el.querySelector('span').textContent=f.open?'Live \u00b7 '+(f.delay||15)+' min delayed':(mOpen(D)?'No trading now':'Market closed');
+    el.classList.toggle('live',f.open); var lag=f.now&&f.wall?(f.wall-f.now)/60000:(f.delay||15), lagTxt=lag<60?Math.max(f.delay||15,Math.round(lag))+' min':(lag<90?'1 hr':Math.round(lag/60)+' hrs'); el.querySelector('span').textContent=f.open?'Live \u00b7 '+lagTxt+' delayed':(mOpen(D)?'No trading now':'Market closed');
     var c=$('pdClosed'); c.hidden=f.open||!f.now;
     if(!f.open&&f.now){ var no=nextOpen(D+60e3), left=no?no-D:0, h=Math.floor(left/3600e3), m=Math.floor(left%3600e3/60e3);
       $('pdClosedT').textContent=mOpen(D)?'No live prices right now':'Market closed';
