@@ -9,7 +9,11 @@ export const SYMS = {
 };
 // 1-second bars are kept for 40 minutes; 1-minute history is refreshed every 5 minutes up to 30 minutes back,
 // so the two always overlap and the chart has no gap.
-const START = 50000, FEE = 5, MAXQ = 10, S1_WINDOW = 30 * 60e3, S1_KEEP = 40 * 60e3, M1_LOOKBACK = 4 * 3600e3;
+const START = 50000, FEE = 5, MAXQ = 10, S1_WINDOW = 30 * 60e3, S1_KEEP = 40 * 60e3, DAY = 86400e3;
+// longer history for the 15m-1W timeframes; hourly and daily bars are only fetched when someone asks for them
+const HIST = { m1: { schema: 'ohlcv-1m', span: 3 * DAY, every: 60e3 }, h1: { schema: 'ohlcv-1h', span: 30 * DAY, every: 10 * 60e3 }, d1: { schema: 'ohlcv-1d', span: 730 * DAY, every: 60 * 60e3 } };
+// 1000-tick bars are built from Databento trades, only while someone is watching that timeframe
+const TICKS = 1000, TICK_KEEP = 150, TICK_BACK = 8 * 3600e3;
 
 // ---------- time (US/Eastern) ----------
 const etFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -28,13 +32,15 @@ async function sha256(s) { const b = await crypto.subtle.digest('SHA-256', new T
 const BAD = /(fuck|shit|cunt|nigg|fag|bitch|whore|slut|rape|nazi|hitler|retard|kike|spic|chink)/i;
 
 // ---------- Databento (historical HTTP API, CSV) ----------
+export function mergeBars(old, nb) { if (!nb.length) return old; const t0 = nb[0].t; let k = old.length; while (k > 0 && old[k - 1].t >= t0) k--; return old.slice(0, k).concat(nb); }
 function pxNum(s) { const v = Number(s); return v > 1e7 ? v / 1e9 : v; }
 function tsMs(s) { return /T/.test(s) ? Date.parse(s) : Number(BigInt(s) / 1000000n); }
 export function parseCsv(txt) {
   const lines = txt.split('\n'); if (lines.length < 2) return [];
-  const h = lines[0].trim().split(','), I = k => h.indexOf(k), it = I('ts_event'), io = I('open'), ih = I('high'), il = I('low'), ic = I('close'), iv = I('volume');
+  const h = lines[0].trim().split(','), I = k => h.indexOf(k), it = I('ts_event'), io = I('open'), ih = I('high'), il = I('low'), ic = I('close'), iv = I('volume'), ip = I('price');
   const out = [];
   for (let i = 1; i < lines.length; i++) { const l = lines[i]; if (!l) continue; const c = l.split(',');
+    if (ip >= 0) { out.push({ t: tsMs(c[it]), p: pxNum(c[ip]) }); continue; }
     out.push({ t: tsMs(c[it]), o: pxNum(c[io]), h: pxNum(c[ih]), l: pxNum(c[il]), c: pxNum(c[ic]), v: +c[iv] || 0 }); }
   out.sort((a, b) => a.t - b.t); return out;
 }
@@ -43,7 +49,7 @@ export class Desk {
   constructor(state, env) {
     this.state = state; this.env = env; this.sql = state.storage.sql;
     this.delay = (env.DELAY_MIN !== undefined && isFinite(+env.DELAY_MIN) ? +env.DELAY_MIN : 15) * 60e3;
-    this.feed = {}; for (const k in SYMS) this.feed[k] = { s1: [], s1End: 0, poll: 0, m1: [], m1At: 0, pending: null };
+    this.feed = {}; for (const k in SYMS) this.feed[k] = { s1: [], s1End: 0, poll: 0, m1: [], m1At: 0, h1: [], h1At: 0, d1: [], d1At: 0, pending: null, tk: null, tkWant: 0 };
     this.avail = { end: 0, at: 0 }; this.lastOrder = new Map();
     this.forceOpen = env.DEV === '1' && env.FORCE_OPEN === '1'; // local testing only
     this.sql.exec(`CREATE TABLE IF NOT EXISTS players(id TEXT PRIMARY KEY, token TEXT UNIQUE, name TEXT UNIQUE COLLATE NOCASE, created INTEGER, balance REAL, trades INTEGER DEFAULT 0, wins INTEGER DEFAULT 0, resets INTEGER DEFAULT 0)`);
@@ -108,15 +114,46 @@ export class Desk {
         const cut = end - S1_KEEP; let k = 0; while (k < f.s1.length && f.s1[k].t < cut) k++; if (k) f.s1.splice(0, k);
         f.s1End = end; f.poll = Date.now();
         this.resolve(sym, nb, false);
-        if (Date.now() - f.m1At > (this.isOpen(end) ? 5 * 60e3 : 30 * 60e3)) {
-          const look = this.isOpen(end) ? M1_LOOKBACK : 3 * 86400e3;
-          const m = await this.bars(sym, 'ohlcv-1m', end - look, end - S1_WINDOW + 60e3);
-          f.m1 = m.slice(-240); f.m1At = Date.now();
-        }
+        // 1-minute history reaches at least 30 minutes back from now, so it always overlaps the 40 minutes of 1-second bars
+        if (Date.now() - f.m1At > HIST.m1.every) await this.hist(sym, 'm1', end - S1_WINDOW + 60e3);
+        if (Date.now() - f.tkWant < 120e3) await this.ticks(sym, end); else f.tk = null;
       } catch (e) { f.poll = Date.now(); f.error = String(e.message || e); console.log('feed', sym, f.error); }
       finally { f.pending = null; }
     })();
     return f.pending;
+  }
+
+  // Keeps f[src] (m1, h1 or d1) filled for its span, fetching only what's new after the first load.
+  async hist(sym, src, upto) {
+    const f = this.feed[sym], H = HIST[src], arr = f[src], end = upto || await this.dataEnd();
+    const from = arr.length ? arr[arr.length - 1].t : end - H.span;
+    f[src + 'At'] = Date.now();
+    const nb = await this.bars(sym, H.schema, from, end);
+    const cut = end - H.span, m = mergeBars(arr, nb); let k = 0; while (k < m.length && m[k].t < cut) k++;
+    f[src] = k ? m.slice(k) : m;
+  }
+  // 1000-tick bars: forward from where we started watching, and backward a chunk per poll to fill the chart.
+  async ticks(sym, end) {
+    const f = this.feed[sym];
+    if (!f.tk || end - f.tk.end > 10 * 60e3) f.tk = { bars: [], cur: null, end: end - 2 * 60e3, back: end - 2 * 60e3, chunk: 3 * 60e3, bpart: null };
+    const T = f.tk;
+    for (const x of await this.bars(sym, 'trades', T.end, end)) {
+      if (!T.cur) T.cur = { t: x.t, o: x.p, h: x.p, l: x.p, c: x.p, n: 0 };
+      const c = T.cur; if (x.p > c.h) c.h = x.p; if (x.p < c.l) c.l = x.p; c.c = x.p; c.n++;
+      if (c.n >= TICKS) { T.bars.push(c); T.cur = null; }
+    }
+    T.end = end;
+    if (T.bars.length < TICK_KEEP && T.back > end - TICK_BACK) {
+      const tr = await this.bars(sym, 'trades', T.back - T.chunk, T.back), older = [];
+      for (let i = tr.length - 1; i >= 0; i--) { const x = tr[i];
+        if (!T.bpart) T.bpart = { t: x.t, o: x.p, h: x.p, l: x.p, c: x.p, n: 0 };
+        const b = T.bpart; if (x.p > b.h) b.h = x.p; if (x.p < b.l) b.l = x.p; b.o = x.p; b.t = x.t; b.n++;
+        if (b.n >= TICKS) { older.unshift(b); T.bpart = null; } }
+      T.bars = older.concat(T.bars); T.back -= T.chunk;
+      // size the next chunk for roughly 3,000-8,000 trades: fast in quiet hours, light on CPU in busy ones
+      T.chunk = tr.length > 8000 ? Math.max(60e3, T.chunk / 2) : tr.length < 3000 ? Math.min(60 * 60e3, T.chunk * 2) : T.chunk;
+    }
+    if (T.bars.length > TICK_KEEP) T.bars = T.bars.slice(-TICK_KEEP);
   }
 
   // Walk open positions through new bars. If one bar touches both stop and target, the stop wins.
@@ -166,10 +203,18 @@ export class Desk {
         const f = this.feed[sym], since = +url.searchParams.get('since') || 0, now = f.s1End || (Date.now() - this.delay);
         const pack = b => [b.t, b.o, b.h, b.l, b.c, b.v];
         const out = { sym, now, delay: this.delay / 60e3, open: this.isOpen(now) && this.fresh(sym, now), last: this.last(sym), s1: f.s1.filter(b => b.t > since).map(pack) };
-        if (!since) out.m1 = f.m1.map(pack);
+        if (!since) out.m1 = f.m1.slice(-240).map(pack);
+        if (url.searchParams.has('tk')) { f.tkWant = Date.now(); const T = f.tk; out.tk = T ? { bars: T.bars.map(b => [b.t, b.o, b.h, b.l, b.c]), cur: T.cur ? [T.cur.t, T.cur.o, T.cur.h, T.cur.l, T.cur.c, T.cur.n] : null } : { bars: [], cur: null, warming: true }; }
         if (f.error && !f.s1.length) out.warn = 'feed';
         out.me = this.me(pl ? this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one() : null);
         return json(out);
+      }
+      if (path === '/history') {
+        const sym = url.searchParams.get('sym'), src = url.searchParams.get('src'); if (!SYMS[sym] || !HIST[src]) return err('Bad request');
+        if (!this.env.DATABENTO_API_KEY) return err('Feed not configured', 503);
+        const f = this.feed[sym];
+        if (src === 'm1') await this.ensure(sym); else if (!f[src].length || Date.now() - f[src + 'At'] > HIST[src].every) await this.hist(sym, src);
+        return json({ sym, src, bars: f[src].map(b => [b.t, b.o, b.h, b.l, b.c, b.v]) });
       }
       if (path === '/leaderboard') {
         const per = url.searchParams.get('period') === 'week' ? 'week' : 'day', now = Date.now() - this.delay, key = per === 'day' ? tradeDay(now) : tradeWeek(now);

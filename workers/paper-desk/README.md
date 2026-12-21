@@ -6,6 +6,9 @@ Cloudflare Worker + one SQLite Durable Object behind the site's Paper Desk (`#de
   historical API, 1-second and 1-minute bars, held 15 minutes behind real time (`DELAY_MIN`).
   All visitors share one cached feed, so Databento is called about every 2 seconds per market
   while someone is watching, never once per visitor.
+- **Timeframes:** the site builds 1m-1W candles from 1-second bars plus `/history` (1-minute for 3 days,
+  hourly for 30 days, daily for 2 years; hourly and daily load only when someone opens those timeframes).
+  1000-tick bars come from Databento `trades`, fetched only while someone is on that timeframe.
 - **Fills are decided here, not in the browser:** market orders fill at the last price, stops at the
   stop (or the bar's open if price gaps through), targets at the target; if one 1-second bar touches
   both, the stop counts. $5 per contract round trip. One position per market per player, 1-10 contracts.
