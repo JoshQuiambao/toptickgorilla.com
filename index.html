@@ -490,6 +490,74 @@
 
   .section-title span { color: var(--gold); }
 
+  /* ORDER FLOW GUIDE */
+  .of-lede { max-width:760px; color:var(--text); font-size:15px; line-height:1.7; margin:0 0 18px; }
+  .of-body { max-width:980px; }
+  .of-toc { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+  .of-toc a { padding:7px 11px; border:1px solid #2E2340; border-radius:999px; color:var(--text); text-decoration:none; font:700 11px 'JetBrains Mono',monospace; letter-spacing:.04em; }
+  .of-toc a:hover, .of-toc a:focus-visible { border-color:var(--gold); color:var(--white); }
+  .of-ch { border:1px solid #2E2340; border-radius:14px; background:#0E0A16; margin-bottom:10px; scroll-margin-top:96px; }
+  .of-ch > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:16px 18px; font:600 17px 'DM Sans',sans-serif; color:var(--white); }
+  .of-ch > summary::-webkit-details-marker { display:none; }
+  .of-ch > summary span { font:700 12px 'JetBrains Mono',monospace; color:var(--gold); min-width:22px; }
+  .of-ch > summary::after { content:'+'; margin-left:auto; color:var(--gold); font:700 18px 'JetBrains Mono',monospace; }
+  .of-ch[open] > summary::after { content:'\2212'; }
+  .of-ch[open] > summary { border-bottom:1px solid #241B33; }
+  .of-ch > .of-txt, .of-ch > .of-gl { padding:16px 18px 18px; }
+  .of-txt p { color:var(--text); font-size:15px; line-height:1.75; margin:0 0 12px; }
+  .of-txt b { color:var(--white); }
+  .of-list, .of-steps { margin:6px 0 0; padding-left:20px; color:var(--text); font-size:15px; line-height:1.7; }
+  .of-list li, .of-steps li { margin-bottom:8px; }
+  .of-key { margin:14px 0; padding:14px 16px; border-left:3px solid var(--gold); background:rgba(249,115,22,.07); border-radius:0 10px 10px 0; color:var(--text); font-size:15px; line-height:1.65; }
+  .of-fp-row { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:20px; align-items:start; margin:10px 0 6px; }
+  .of-fp-row.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .of-fp-row > .of-txt { padding:0; }
+  .of-fig { margin:0; }
+  .of-fig.wide { margin:10px 0 14px; }
+  .of-fig figcaption { margin-top:8px; font-size:13px; line-height:1.55; color:var(--muted); }
+  .of-fp { background:var(--bg); border:1px solid #241B33; border-radius:10px; padding:10px; font:700 12px 'JetBrains Mono',monospace; }
+  .of-fp-h { display:grid; grid-template-columns:76px 1fr 1fr; gap:4px; color:var(--muted); font-size:9px; letter-spacing:.12em; margin-bottom:4px; }
+  .of-fp-r { display:grid; grid-template-columns:76px 1fr 1fr; gap:4px; margin-bottom:3px; }
+  .of-fp-r > span { padding:4px 6px; border-radius:4px; }
+  .of-fp-r .p { color:var(--muted); }
+  .of-fp-r .b { text-align:right; color:#FFD9BC; background:rgba(249,115,22,var(--a)); }
+  .of-fp-r .a { color:#F1E2FF; background:rgba(192,132,252,var(--a)); }
+  .of-fp-r .imb-b { outline:2px solid #C084FC; color:#fff; }
+  .of-fp-r .imb-s { outline:2px solid #F97316; color:#fff; }
+  .of-fp-r.poc { box-shadow:0 0 0 1px #FDE047; border-radius:5px; }
+  .of-fp-f { display:flex; justify-content:space-between; margin-top:8px; padding-top:8px; border-top:1px solid #241B33; color:var(--muted); font-size:11px; }
+  .of-fp-f b.pos { color:#C084FC; } .of-fp-f b.neg { color:#F97316; }
+  .of-cvd svg, .of-vp svg { display:block; width:100%; height:auto; background:var(--bg); border:1px solid #241B33; border-radius:10px; }
+  .of-cvd text, .of-vp text { font-family:'JetBrains Mono',monospace; }
+  .of-dom { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:16px; margin:14px 0; }
+  .of-dom-ladder { background:var(--bg); border:1px solid #241B33; border-radius:10px; padding:8px; font:700 12px 'JetBrains Mono',monospace; }
+  .of-dom-r { display:grid; grid-template-columns:1fr 84px 1fr; gap:4px; margin-bottom:2px; }
+  .of-dom-r span { padding:4px 8px; border-radius:4px; transition:background .25s; }
+  .of-dom-r .bid { text-align:right; color:#FFD9BC; }
+  .of-dom-r .bid.on { background:rgba(249,115,22,.18); }
+  .of-dom-r .ask { color:#F1E2FF; }
+  .of-dom-r .ask.on { background:rgba(192,132,252,.18); }
+  .of-dom-r .px { text-align:center; color:var(--muted); }
+  .of-dom-r.last .px { color:#0A0710; background:#FDE047; }
+  .of-dom-r .hit { background:rgba(253,224,71,.35) !important; }
+  .of-dom-side { display:flex; flex-direction:column; gap:10px; }
+  .of-dom-tape { background:var(--bg); border:1px solid #241B33; border-radius:10px; padding:8px 10px; min-height:132px; font:700 12px 'JetBrains Mono',monospace; }
+  .of-mini { font:700 9px 'JetBrains Mono',monospace; letter-spacing:.12em; color:var(--muted); margin-bottom:6px; }
+  #ofDomTape div { display:flex; justify-content:space-between; gap:10px; }
+  #ofDomTape .buy { color:#C084FC; } #ofDomTape .sell { color:#F97316; }
+  .of-dom-msg { margin:0; min-height:48px; color:var(--white); font-size:14px; line-height:1.55; }
+  .of-dom-btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .of-gl { display:grid; grid-template-columns:max-content 1fr; gap:8px 18px; margin:0; font-size:14px; line-height:1.55; }
+  .of-gl dt { font:700 12px 'JetBrains Mono',monospace; color:var(--gold); padding-top:2px; }
+  .of-gl dd { margin:0; color:var(--text); }
+  .of-fine { margin:12px 0 0; font-size:12px; color:var(--muted); }
+  @media (max-width:760px) {
+    .of-fp-row, .of-fp-row.two, .of-dom { grid-template-columns:1fr; }
+    .of-ch > summary { font-size:16px; padding:14px; }
+    .of-ch > .of-txt, .of-ch > .of-gl { padding:14px; }
+    .of-gl { grid-template-columns:1fr; gap:2px 0; } .of-gl dd { margin-bottom:8px; }
+  }
+
   /* ABOUT */
   #about { background: var(--bg2); }
 
@@ -1673,6 +1741,7 @@
   <ul class="nav-links">
     <li><a href="#setups">Setups</a></li>
     <li><a href="#tech">Tech</a></li>
+    <li><a href="#orderflow">Order Flow</a></li>
     <li><a href="#journal">Resources</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -1686,6 +1755,7 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#setups">Setups</a>
   <a href="#tech">Tech</a>
+  <a href="#orderflow">Order Flow</a>
   <a href="#journal">Resources</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
@@ -2109,6 +2179,229 @@
       <svg width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="Auto trade journal"><rect x="4" y="2" width="16" height="20" rx="2" fill="#0F9D58"/><path d="M7.5 10h9v7h-9zM7.5 13.5h9M12 10v7" stroke="#fff" stroke-width="1.3" fill="none"/></svg>
       <div><b>Auto Trade Journal</b><span>CSV logging · Google Sheets compatible</span></div>
     </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<!-- ORDER FLOW GUIDE -->
+<section id="orderflow" class="of">
+  <div class="section-label">Order Flow</div>
+  <h2 class="section-title">Read the Tape<span>.</span></h2>
+  <p class="of-lede">Price is the result. Order flow is the cause. This is the whole nine yards: the DOM, the tape, footprints, delta, imbalances, absorption, auctions, profile, icebergs and spoofs, and how it all plugs into the 8AM ORB. Plain English, no hand-waving.</p>
+  <button type="button" class="story-drop" id="ofDrop" aria-expanded="false" aria-controls="ofBody">
+    <span class="sd-candles" aria-hidden="true"><i class="u"></i><i class="d"></i><i class="u"></i></span>
+    <span class="sd-txt">Open the order flow guide: click here to drop down</span>
+    <span class="sd-arrow" aria-hidden="true">&#9662;</span>
+  </button>
+
+  <div class="story-body of-body" id="ofBody" hidden>
+    <nav class="of-toc" aria-label="Order flow chapters">
+      <a href="#of-1">01 What it is</a><a href="#of-2">02 The DOM</a><a href="#of-3">03 The tape</a><a href="#of-4">04 Footprints</a><a href="#of-5">05 Delta</a><a href="#of-6">06 Imbalances</a><a href="#of-7">07 Absorption &amp; exhaustion</a><a href="#of-8">08 Auctions</a><a href="#of-9">09 Volume profile</a><a href="#of-10">10 Icebergs &amp; spoofs</a><a href="#of-11">11 The 8AM ORB</a><a href="#of-12">12 Data &amp; mistakes</a><a href="#of-g">Glossary</a>
+    </nav>
+
+    <details class="of-ch" id="of-1" open>
+      <summary><span>01</span>What order flow actually is</summary>
+      <div class="of-txt">
+        <p>Every trade needs two sides. One side is <b>passive</b>: a limit order resting in the book, waiting. The other side is <b>aggressive</b>: a market order (or a marketable limit) that crosses the spread and takes that resting liquidity. The aggressor is who pays the spread, and the aggressor is who moves price.</p>
+        <p>Price only ticks up when buyers lift every contract offered at the current ask. It only ticks down when sellers hit every contract bid at the current bid. So price moves for one of two reasons: aggressors <b>consume</b> the liquidity at a level, or the passive side <b>pulls</b> it. Order flow is the study of that fight, contract by contract.</p>
+        <div class="of-key"><b>The core idea.</b> Aggression moves price; passive liquidity stops it. When heavy aggression stops moving price, someone big is sitting on the other side. That is most of what order flow tells you.</div>
+        <p>It sits inside a bigger frame, <b>auction market theory</b>: the market's job is to facilitate trade. It auctions higher to find sellers and lower to find buyers. When it finds two-sided trade, it builds value and rotates. When one side gives up, it moves directionally to find the other side. Order flow shows you, in real time, whether the auction is being accepted or rejected.</p>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-2">
+      <summary><span>02</span>The DOM: resting liquidity</summary>
+      <div class="of-txt">
+        <p>The DOM (depth of market, the ladder) shows the limit orders resting at each price: bids below, offers above. On CME futures you see the book aggregated by price (market by price, 10 levels deep on the public feed), and with an MBO feed (market by order) you see every individual order and its place in the queue.</p>
+        <p>Watch the demo. A market buy comes in larger than what's offered at the ask. It fills the whole ask, then the next level, and price ticks up. That's a <b>sweep</b>: the aggressor paid up through multiple prices to get filled now.</p>
+        <div class="of-dom" id="ofDom" aria-label="Animated depth of market: market orders consume resting liquidity and move price">
+          <div class="of-dom-ladder" id="ofDomLadder"></div>
+          <div class="of-dom-side">
+            <div class="of-dom-tape"><div class="of-mini">TIME &amp; SALES</div><div id="ofDomTape"></div></div>
+            <p class="of-dom-msg" id="ofDomMsg">Press play.</p>
+            <div class="of-dom-btns"><button type="button" class="qz-btn" id="ofDomPlay">Play</button><button type="button" class="qz-btn qz-ghost" id="ofDomStep">Step</button><button type="button" class="qz-btn qz-ghost" id="ofDomReset">Reset</button></div>
+          </div>
+        </div>
+        <ul class="of-list">
+          <li><b>Size on the book is a promise, not a trade.</b> Resting orders can be cancelled in microseconds. Treat displayed size as information about intent, not commitment.</li>
+          <li><b>Pulling and stacking.</b> When the offers above get pulled while bids stack below, the path up is getting easier. That shift often leads price by a few seconds.</li>
+          <li><b>Queue position matters.</b> Futures match FIFO at a price (most products, including ES and NQ). Joining a big bid late puts you at the back of the line. You only get filled if the whole queue in front of you trades, which often means price is about to go through.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-3">
+      <summary><span>03</span>Time &amp; Sales: the tape</summary>
+      <div class="of-txt">
+        <p>The tape is every trade that printed: time, price, size and who was the aggressor. CME tags the aggressor on every trade (the aggressor side field on the trade summary), so a good feed tells you exactly whether a print was a buyer lifting or a seller hitting. Cheaper feeds guess by comparing the print to the last bid and ask, and they guess wrong in fast markets.</p>
+        <ul class="of-list">
+          <li><b>Pace.</b> Speed of the tape is participation. A breakout on a sleepy tape is a different trade from a breakout while the tape is flying.</li>
+          <li><b>Size clusters.</b> Repeated same-size prints at one price (say 50, 50, 50, 50) are often an algo working an order. Watch where they stop.</li>
+          <li><b>Sweeps.</b> One aggressive order printing across several prices in the same millisecond. It means urgency: someone needed in now and didn't care about a few ticks.</li>
+          <li><b>Split prints.</b> One big market order shows up as many prints, one per resting order it matched. A 300-lot can print as forty lines. Platforms that sum prints by order show you the real size.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-4">
+      <summary><span>04</span>Footprint charts</summary>
+      <div class="of-txt">
+        <p>A footprint opens up each candle and shows the volume traded at every price inside it, split by aggressor: <b>bid volume</b> on the left (sellers hitting bids) and <b>ask volume</b> on the right (buyers lifting offers). The footer shows the bar's <b>delta</b>: ask volume minus bid volume.</p>
+        <div class="of-fp-row">
+          <figure class="of-fig"><div class="of-fp" data-fp="read"></div><figcaption>How to read one: each row is a price. Left = sold at the bid, right = bought at the ask. The box marks the bar's point of control, the price with the most volume.</figcaption></figure>
+          <div class="of-txt">
+            <ul class="of-list">
+              <li><b>Read diagonally, not across.</b> At any moment the bid sits one tick below the ask. So the buyers lifting at 5,301.00 are trading against the same moment's bid at 5,300.75. Imbalance math compares diagonals for that reason (chapter 06).</li>
+              <li><b>POC per bar.</b> Where most volume traded inside the candle. A POC at the top of an up bar means buyers did most of their work at the highs: strong, or trapped, depending on what comes next.</li>
+              <li><b>Settings matter.</b> Group by 1 tick on ES. Grouping 4 or 8 ticks hides the detail you came for. Use a time or volume bar size that gives each candle enough trades to mean something, not hundreds of thin rows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-5">
+      <summary><span>05</span>Delta and cumulative delta</summary>
+      <div class="of-txt">
+        <p><b>Delta</b> is aggressive buying minus aggressive selling for a bar. <b>Cumulative delta (CVD)</b> adds it up across the session, reset at the open you choose (Globex open or 9:30). Here CVD is drawn as candles, because that's how it should be read: each bar has an open, high, low and close of running delta.</p>
+        <figure class="of-fig wide"><div class="of-cvd" id="ofCvd"></div><figcaption>Top: price. Bottom: cumulative delta as candles. Price makes a higher high at the right; delta makes a lower high. Aggressive buyers are getting fewer contracts done to push it up: divergence.</figcaption></figure>
+        <ul class="of-list">
+          <li><b>Delta is not direction.</b> Positive delta means buyers were the aggressors. It does not mean price must go up. Positive delta with price failing to rise is absorption: passive sellers taking everything.</li>
+          <li><b>Divergence needs a level.</b> CVD diverging in the middle of nowhere is noise. Divergence at a prior high, the overnight high, the 8AM range edge: that's a signal.</li>
+          <li><b>Delta at the extreme.</b> The biggest negative delta of the day printing right at the low, followed by no follow-through, is classic trapped shorts. Their stops are your fuel.</li>
+          <li><b>Big delta is information, not a trigger.</b> A bar with heavy delta that closes against its delta is often more useful than one that agrees.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-6">
+      <summary><span>06</span>Imbalances and stacked imbalances</summary>
+      <div class="of-txt">
+        <p>An imbalance is a diagonal comparison. A <b>buy imbalance</b> at a price means ask volume there is at least 3 times (300%) the bid volume one tick below. A <b>sell imbalance</b> means bid volume at a price is at least 3 times the ask volume one tick above. Most traders also set a minimum volume, so 6 vs 2 doesn't count.</p>
+        <div class="of-fp-row">
+          <figure class="of-fig"><div class="of-fp" data-fp="stack"></div><figcaption>Three buy imbalances in a row (highlighted): a stacked imbalance. Aggressive buyers overwhelmed the offers at three straight prices.</figcaption></figure>
+          <div class="of-txt">
+            <ul class="of-list">
+              <li><b>Stacked imbalances</b> (three or more consecutive) mark where one side took control. That zone often acts as support (buy stack) or resistance (sell stack) on the retest.</li>
+              <li><b>Imbalances that fail</b> are just as useful. A stack of buy imbalances that price falls back through means those aggressive buyers are now trapped and underwater.</li>
+              <li><b>Imbalances inside a balanced range</b> mean very little. Imbalances that launch price out of a range, the 8AM range included, are the ones to mark.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-7">
+      <summary><span>07</span>Absorption vs exhaustion</summary>
+      <div class="of-txt">
+        <p>Both show up at turning points. They look opposite on a footprint, and knowing which one you're looking at is most of the skill.</p>
+        <div class="of-fp-row two">
+          <figure class="of-fig"><div class="of-fp" data-fp="absorb"></div><figcaption><b>Absorption at the low.</b> Huge selling at the bid on the bottom prices, delta deeply negative, and price won't go lower. A passive buyer is taking every contract. Sellers spent their ammo and didn't move it.</figcaption></figure>
+          <figure class="of-fig"><div class="of-fp" data-fp="exhaust"></div><figcaption><b>Exhaustion at the high.</b> Volume thins out to single digits at the top prices. Not a big seller stepping in: buyers just ran out. Nobody else wants to pay up.</figcaption></figure>
+        </div>
+        <ul class="of-list">
+          <li><b>Absorption = effort without result.</b> Lots of aggressive volume, little price movement. Look for it at a level you already care about.</li>
+          <li><b>Exhaustion = no effort left.</b> The move dies from lack of interest, not from a wall.</li>
+          <li><b>Confirm it.</b> Absorption is only proven when the absorbing side starts moving price the other way. Until then, the wall can get pulled or eaten.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-8">
+      <summary><span>08</span>Finished and unfinished auctions</summary>
+      <div class="of-txt">
+        <p>Look at the extreme price of a bar or a session. If the high traded only on the bid, with zero lifted at the ask, buyers refused to pay up there: a <b>finished auction</b>. If the high shows volume on both sides, the auction there is <b>unfinished</b>, and markets have a strong habit of coming back to finish it.</p>
+        <ul class="of-list">
+          <li><b>Poor highs and lows</b> in profile terms are the same idea at session scale: a flat, heavy extreme instead of a clean tail. They're magnets for a later revisit.</li>
+          <li><b>Tails</b> (single prints at the extreme of a profile) are the opposite: clean rejection, an auction that found the other side fast. Strong reference levels.</li>
+          <li><b>Use them as targets, not entries.</b> An unfinished high above you is a reasonable place for price to visit, which makes it a sensible target and a bad place to put a short stop.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-9">
+      <summary><span>09</span>Volume profile and value</summary>
+      <div class="of-txt">
+        <div class="of-fp-row">
+          <figure class="of-fig"><div class="of-vp" id="ofVp"></div><figcaption>A session profile: volume at each price. POC, value area (70% of volume), high- and low-volume nodes.</figcaption></figure>
+          <div class="of-txt">
+            <ul class="of-list">
+              <li><b>POC</b> (point of control): the price with the most volume. Fair price for that session. Prices tend to rotate back to it inside balance.</li>
+              <li><b>Value area</b>: the range holding about 70% of the volume, built outward from the POC. VAH and VAL are its edges.</li>
+              <li><b>HVN / LVN</b>: high-volume nodes are where the market agreed; price slows there. Low-volume nodes are where it rejected; price moves through them fast.</li>
+              <li><b>Open in relation to value</b> sets the day: open inside yesterday's value and the market usually rotates; open outside and hold, and it's looking for new value. If it opens outside and gets back in, it often runs to the other side of value (the 80% rule traders talk about, a tendency, not a law).</li>
+              <li><b>Initiative vs responsive</b>: buying above value is initiative (new business); buying below value is responsive (bargain hunting). Initiative activity that holds is what trends are made of.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-10">
+      <summary><span>10</span>Icebergs, spoofs and pulled liquidity</summary>
+      <div class="of-txt">
+        <ul class="of-list">
+          <li><b>Icebergs.</b> CME supports native iceberg orders: you show a small display quantity and the rest refills as it trades. On the tape it looks like a level that keeps trading far more than the DOM ever showed. 40 on the bid, 600 trades there, the bid still says 40. That's a refill. MBO data shows it directly.</li>
+          <li><b>Spoofing</b> is placing orders you intend to cancel before execution, to push others around. It's illegal (the Dodd-Frank Act made it a federal violation) and it still happens. Big size that flickers in and out, always just ahead of price and pulled as price approaches, is the tell.</li>
+          <li><b>Pulled liquidity.</b> Not every disappearing order is a spoof. Market makers widen and pull ahead of news and in fast tape. Thin books before data releases are normal: it's why price can jump 10 points on a few hundred contracts at 8:30.</li>
+          <li><b>The rule:</b> trust trades over orders. Prints happened; resting size might not be there when you get to it.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-11">
+      <summary><span>11</span>Order flow on the 8AM ORB</summary>
+      <div class="of-txt">
+        <p>The ORB gives you the where and the when: the 8:00&ndash;8:15 range, its middle, the 9:30 bell. Order flow tells you whether to trust it.</p>
+        <ol class="of-steps">
+          <li><b>The break.</b> A real break shows initiative: rising tape pace, positive delta (for a long), and ideally buy imbalances stacking through the range high. A break on thin volume with weak delta is a warning.</li>
+          <li><b>Absorption at the edge.</b> Heavy aggressive buying at the range high with price stalling is a passive seller absorbing. That's how the both-sides-broken days start. Respect it.</li>
+          <li><b>The retest of the middle.</b> After the bell, on the pullback to the middle you want to see sellers fail: negative delta into the mid with price holding, or volume drying up into it (exhaustion). That's your confirmation the mid is being defended.</li>
+          <li><b>In the trade.</b> Stacked buy imbalances above your entry should hold as support. If price falls back through them, the buyers who broke it out are now trapped, and you're early to know it.</li>
+          <li><b>Targets.</b> The 2R target is the plan. An unfinished auction or a poor high just beyond it is a reason to have confidence in it; a clean tail just before it is a reason to manage.</li>
+        </ol>
+        <div class="of-key"><b>Keep it mechanical.</b> Order flow is a filter on a plan, not a new plan every 30 seconds. The rules decide entry, stop and target. Order flow decides whether you take it and how you manage it.</div>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-12">
+      <summary><span>12</span>Data, platforms and common mistakes</summary>
+      <div class="of-txt">
+        <ul class="of-list">
+          <li><b>Use unfiltered tick data.</b> Order flow needs every trade with its aggressor. Rithmic, CQG and direct exchange feeds give you that. Snapshot or aggregated feeds blur footprints and delta.</li>
+          <li><b>Read ES even if you trade MES.</b> The micros are a separate, thinner book. ES and NQ are where the real flow is; MES follows it.</li>
+          <li><b>Mind the roll.</b> Volume moves to the next contract roughly a week before expiry. Read the contract the volume is in.</li>
+          <li><b>Session context first.</b> The same footprint means different things at 3 AM, at 8:30 news, and at 10 AM with the cash market open.</li>
+          <li><b>Don't read every print.</b> You'll find a reason for any trade if you look at enough numbers. Read order flow at your levels, at your times, for your setup.</li>
+          <li><b>Delta isn't intent.</b> Big funds execute passively. The largest buyer of the day may never show up as positive delta. Aggressors are often the impatient side.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="of-ch" id="of-g">
+      <summary><span>&rarr;</span>Glossary</summary>
+      <dl class="of-gl">
+        <dt>Aggressor</dt><dd>The side that crossed the spread with a market or marketable order.</dd>
+        <dt>Passive</dt><dd>A resting limit order that got filled by an aggressor.</dd>
+        <dt>DOM</dt><dd>Depth of market: the ladder of resting bids and offers by price.</dd>
+        <dt>MBP / MBO</dt><dd>Market by price (size summed per price) vs market by order (every order, with queue position).</dd>
+        <dt>Footprint</dt><dd>Candle showing bid and ask volume at each price inside the bar.</dd>
+        <dt>Delta</dt><dd>Ask volume minus bid volume: aggressive buys minus aggressive sells.</dd>
+        <dt>CVD</dt><dd>Cumulative delta across the session.</dd>
+        <dt>Imbalance</dt><dd>Diagonal ratio of 300%+ between ask at a price and bid one tick below (or the reverse).</dd>
+        <dt>Stacked imbalance</dt><dd>Three or more consecutive imbalances on the same side.</dd>
+        <dt>Absorption</dt><dd>Heavy aggression meeting passive size, with little price movement.</dd>
+        <dt>Exhaustion</dt><dd>Volume drying up at an extreme as aggressors run out.</dd>
+        <dt>Sweep</dt><dd>An aggressive order filling across several prices at once.</dd>
+        <dt>Iceberg</dt><dd>An order showing a small size that refills as it trades.</dd>
+        <dt>Spoofing</dt><dd>Placing orders intending to cancel them to mislead. Illegal.</dd>
+        <dt>POC</dt><dd>Point of control: the price with the most volume.</dd>
+        <dt>Value area</dt><dd>The price range holding about 70% of a session's volume.</dd>
+        <dt>HVN / LVN</dt><dd>High- and low-volume nodes in a profile.</dd>
+        <dt>Unfinished auction</dt><dd>An extreme with trades on both bid and ask: likely to be revisited.</dd>
+      </dl>
+    </details>
+    <p class="of-fine">Educational, not financial advice. Footprint and profile numbers on this page are illustrations.</p>
   </div>
 </section>
 
@@ -2602,12 +2895,135 @@
   <div class="verse-ref" id="verseRef"></div>
 </div>
 
+<script>
+/* Order flow guide: footprints, cumulative delta candles, volume profile and an animated DOM. All numbers are illustrations. */
+(function () {
+  var root = document.getElementById('orderflow'); if (!root) return;
+  var T = 0.25, f2 = function (v) { return v.toFixed(2); };
+  // ---- footprints: rows top to bottom [price, bid volume, ask volume]
+  var FP = {
+    read:    { top: 5302.00, rows: [[12, 18], [35, 41], [62, 55], [88, 120], [104, 97], [71, 64], [40, 22], [15, 6]] },
+    stack:   { top: 5304.00, rows: [[4, 31], [9, 47], [14, 88], [21, 96], [18, 102], [35, 30], [40, 26], [22, 9]] },
+    absorb:  { top: 5296.00, rows: [[6, 9], [22, 14], [48, 25], [95, 41], [160, 52], [410, 61], [520, 48], [380, 12]] },
+    exhaust: { top: 5312.00, rows: [[3, 1], [6, 4], [9, 12], [30, 41], [52, 77], [68, 94], [70, 81], [44, 39]] }
+  };
+  function footprint(el, d) {
+    var rows = d.rows, n = rows.length, max = 0, poc = 0, bid = 0, ask = 0;
+    rows.forEach(function (r, i) { var v = r[0] + r[1]; if (v > max) { max = v; poc = i; } bid += r[0]; ask += r[1]; });
+    var top = Math.max.apply(null, rows.map(function (r) { return Math.max(r[0], r[1]); }));
+    var h = '<div class="of-fp-h"><span>PRICE</span><span style="text-align:right">BID</span><span>ASK</span></div>';
+    rows.forEach(function (r, i) {
+      // buy imbalance: ask here vs bid one tick lower (next row); sell imbalance: bid here vs ask one tick higher (previous row)
+      var buy = i < n - 1 && r[1] >= 10 && r[1] >= 3 * Math.max(1, rows[i + 1][0]);
+      var sell = i > 0 && r[0] >= 10 && r[0] >= 3 * Math.max(1, rows[i - 1][1]);
+      h += '<div class="of-fp-r' + (i === poc ? ' poc' : '') + '"><span class="p">' + f2(d.top - i * T) + '</span>' +
+        '<span class="b' + (sell ? ' imb-s' : '') + '" style="--a:' + (0.08 + 0.5 * r[0] / top).toFixed(2) + '">' + r[0] + '</span>' +
+        '<span class="a' + (buy ? ' imb-b' : '') + '" style="--a:' + (0.08 + 0.5 * r[1] / top).toFixed(2) + '">' + r[1] + '</span></div>';
+    });
+    var dl = ask - bid;
+    h += '<div class="of-fp-f"><span>VOL <b>' + (bid + ask) + '</b></span><span>DELTA <b class="' + (dl >= 0 ? 'pos' : 'neg') + '">' + (dl > 0 ? '+' : '') + dl + '</b></span></div>';
+    el.innerHTML = h;
+  }
+  root.querySelectorAll('[data-fp]').forEach(function (el) { footprint(el, FP[el.dataset.fp]); });
+
+  // ---- price + cumulative delta, both as candles, with a divergence at the end
+  (function () {
+    var el = document.getElementById('ofCvd'); if (!el) return;
+    var P = [], C = [], p = 5300, c = 0;
+    var steps = [[2, 120], [1.5, 90], [-1, -60], [2.5, 180], [1, 70], [-2, -150], [-1, -40], [1.5, 110], [2, 160], [0.5, 30], [-1.5, -120], [-1, -80],
+                 [1, 60], [1.75, 90], [1.5, 40], [0.75, 10], [-0.5, -50], [1.25, 20], [0.75, -10], [-1.5, -110], [-1, -70]];
+    steps.forEach(function (s) { var o = p, oc = c; p += s[0]; c += s[1];
+      P.push([o, Math.max(o, p) + 0.5, Math.min(o, p) - 0.5, p]); C.push([oc, Math.max(oc, c) + 25, Math.min(oc, c) - 25, c]); });
+    var W = 640, H = 300, mid = 176, L = 10, R = 64, n = P.length, cw = (W - L - R) / n;
+    function panel(D, y0, y1, col) {
+      var hi = Math.max.apply(null, D.map(function (d) { return d[1]; })), lo = Math.min.apply(null, D.map(function (d) { return d[2]; }));
+      var y = function (v) { return y0 + (hi - v) / (hi - lo) * (y1 - y0); }, s = '';
+      D.forEach(function (d, i) { var x = L + i * cw + cw / 2, up = d[3] >= d[0], c = up ? '#C084FC' : '#F97316', t = y(Math.max(d[0], d[3])), b = y(Math.min(d[0], d[3]));
+        s += '<line x1="' + x + '" x2="' + x + '" y1="' + y(d[1]) + '" y2="' + y(d[2]) + '" stroke="' + c + '" stroke-width="1.4"/><rect x="' + (x - cw * .32) + '" y="' + t + '" width="' + (cw * .64) + '" height="' + Math.max(1.5, b - t) + '" fill="' + c + '"/>'; });
+      return { s: s, y: y };
+    }
+    var a = panel(P, 34, mid - 22), b = panel(C, mid + 8, H - 14);
+    var am = function (D, a0, a1) { var k = a0; for (var j = a0; j <= a1; j++) if (D[j][1] > D[k][1]) k = j; return k; }, i1 = am(P, 0, 11), i2 = am(P, 12, n - 1), x1 = L + i1 * cw + cw / 2, x2 = L + i2 * cw + cw / 2;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Price candles above cumulative delta candles, showing price making a higher high while delta makes a lower high">' + a.s + b.s +
+      '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (mid - 6) + '" y2="' + (mid - 6) + '" stroke="#241B33"/>' +
+      '<text x="' + (W - R + 6) + '" y="28" fill="#9C93B3" font-size="11">PRICE</text><text x="' + (W - R + 6) + '" y="' + (mid + 20) + '" fill="#9C93B3" font-size="11">CVD</text>' +
+      '<circle cx="' + x1 + '" cy="' + (a.y(P[i1][1]) - 8) + '" r="4" fill="#FDE047"/><circle cx="' + x2 + '" cy="' + (a.y(P[i2][1]) - 8) + '" r="4" fill="#FDE047"/>' +
+      '<text x="' + x2 + '" y="' + (a.y(P[i2][1]) - 16) + '" fill="#FDE047" font-size="11" text-anchor="middle">HIGHER HIGH</text>' +
+      '<circle cx="' + x1 + '" cy="' + (b.y(C[i1][1]) - 8) + '" r="4" fill="#FDE047"/><circle cx="' + x2 + '" cy="' + (b.y(C[i2][1]) - 8) + '" r="4" fill="#FDE047"/>' +
+      '<text x="' + x2 + '" y="' + (b.y(C[i2][1]) - 16) + '" fill="#FDE047" font-size="11" text-anchor="middle">LOWER HIGH</text></svg>';
+    el.innerHTML = s;
+  })();
+
+  // ---- session volume profile
+  (function () {
+    var el = document.getElementById('ofVp'); if (!el) return;
+    var vols = [3, 6, 4, 2, 5, 9, 14, 22, 30, 41, 55, 62, 70, 58, 47, 39, 33, 12, 4, 3, 8, 15, 19, 11, 5, 2];
+    var top = 5318, n = vols.length, max = Math.max.apply(null, vols), poc = vols.indexOf(max), tot = vols.reduce(function (a, b) { return a + b; }, 0);
+    var lo = poc, hi = poc, acc = max;
+    while (acc < tot * 0.7) { var up = hi + 1 < n ? vols[hi + 1] : -1, dn = lo - 1 >= 0 ? vols[lo - 1] : -1; if (up >= dn) { hi++; acc += up; } else { lo--; acc += dn; } }
+    var W = 300, rh = 11, H = n * rh + 20, X0 = 62, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Volume profile with point of control and value area">';
+    s += '<rect x="0" y="' + (10 + lo * rh - 1) + '" width="' + W + '" height="' + ((hi - lo + 1) * rh + 1) + '" fill="rgba(192,132,252,.07)"/>';
+    vols.forEach(function (v, i) { var y = 10 + i * rh, w = v / max * (W - X0 - 70), inVa = i >= lo && i <= hi;
+      s += '<rect x="' + X0 + '" y="' + y + '" width="' + w + '" height="' + (rh - 2) + '" rx="1.5" fill="' + (i === poc ? '#FDE047' : inVa ? '#C084FC' : '#5B4A78') + '"/>';
+      if (i % 4 === 0) s += '<text x="4" y="' + (y + 8) + '" fill="#9C93B3" font-size="9">' + (top - i).toFixed(2) + '</text>'; });
+    var lab = function (i, t, c) { return '<text x="' + (W - 4) + '" y="' + (10 + i * rh + 8) + '" fill="' + c + '" font-size="9" text-anchor="end">' + t + '</text>'; };
+    s += lab(lo, 'VAH', '#D8B4FE') + lab(poc, 'POC', '#FDE047') + lab(hi, 'VAL', '#D8B4FE') + lab(18, 'LVN', '#9C93B3') + lab(22, 'HVN', '#9C93B3');
+    el.innerHTML = s + '</svg>';
+  })();
+
+  // ---- animated DOM ladder
+  (function () {
+    var lad = document.getElementById('ofDomLadder'); if (!lad) return;
+    var tape = document.getElementById('ofDomTape'), msg = document.getElementById('ofDomMsg'), playB = document.getElementById('ofDomPlay');
+    var book, last, step, timer = null, ice = 0;
+    function reset() {
+      book = {}; [[5302.25, 0, 85], [5302.00, 0, 70], [5301.75, 0, 60], [5301.50, 0, 44], [5301.25, 0, 52], [5301.00, 0, 38],
+        [5300.75, 45, 0], [5300.50, 62, 0], [5300.25, 58, 0], [5300.00, 90, 0], [5299.75, 66, 0], [5299.50, 40, 0]].forEach(function (r) { book[f2(r[0])] = { b: r[1], a: r[2] }; });
+      last = 5300.75; step = 0; ice = 0; tape.innerHTML = ''; msg.textContent = 'Bid 5,300.75, ask 5,301.00. Press play.'; draw([]); stop();
+    }
+    function bestAsk() { var k = Object.keys(book).map(Number).filter(function (p) { return book[f2(p)].a > 0; }); return Math.min.apply(null, k); }
+    function bestBid() { var k = Object.keys(book).map(Number).filter(function (p) { return book[f2(p)].b > 0; }); return Math.max.apply(null, k); }
+    function draw(hits) {
+      var ps = Object.keys(book).map(Number).sort(function (a, b) { return b - a; }), ba = bestAsk(), bb = bestBid(), h = '';
+      ps.forEach(function (p) { var r = book[f2(p)], hit = hits.indexOf(f2(p)) >= 0;
+        h += '<div class="of-dom-r' + (p === last ? ' last' : '') + '"><span class="bid' + (r.b ? ' on' : '') + (hit && r.side === 'b' ? ' hit' : '') + '">' + (r.b || '') + '</span><span class="px">' + p.toFixed(2) + '</span><span class="ask' + (r.a ? ' on' : '') + (hit && r.side === 'a' ? ' hit' : '') + '">' + (r.a || '') + '</span></div>'; });
+      lad.innerHTML = h;
+    }
+    function print(side, px, q) { var d = document.createElement('div'); d.className = side; d.innerHTML = '<span>' + px.toFixed(2) + '</span><span>' + q + '</span><span>' + (side === 'buy' ? 'BUY' : 'SELL') + '</span>'; tape.insertBefore(d, tape.firstChild); while (tape.children.length > 7) tape.removeChild(tape.lastChild); }
+    function market(side, q) {
+      var hits = [];
+      while (q > 0) { var p = side === 'buy' ? bestAsk() : bestBid(), r = book[f2(p)], k = side === 'buy' ? 'a' : 'b', take = Math.min(q, r[k]);
+        r[k] -= take; q -= take; last = p; r.side = k; hits.push(f2(p)); print(side, p, take); }
+      return hits;
+    }
+    var S = [
+      function () { return [market('buy', 12), 'A 12-lot market buy lifts the offer at 5,301.00. It only takes 12 of the 38 offered, so price stays put.']; },
+      function () { return [market('sell', 20), 'A 20-lot market sell hits the bid at 5,300.75. Bid drops from 45 to 25. Still no price change: the level absorbed it.']; },
+      function () { return [market('buy', 90), 'A 90-lot market buy is bigger than the offer. It eats 5,301.00, then 5,301.25, then part of 5,301.50. Three prices in one go: a sweep. Price is up 3 ticks.']; },
+      function () { book['5301.75'].a = 12; book['5302.00'].a = 16; book['5301.75'].side = book['5302.00'].side = 'a'; book['5301.25'].b = 40; book['5301.00'].b = 55; return [['5301.75', '5302.00'], 'Offers above get pulled (60 to 12, 70 to 16) while buyers step up and bid 5,301.25 and 5,301.00. The path up just got thinner.']; },
+      function () { var h = market('sell', 40); book['5301.25'].b = 40; ice += 40; h = h.concat(market('sell', 40)); book['5301.25'].b = 40; ice += 40; h = h.concat(market('sell', 40)); book['5301.25'].b = 40; ice += 40;
+        return [h, '120 contracts sold into the 5,301.25 bid, and the bid still shows 40. It refilled three times. That is an iceberg: a buyer much bigger than the book showed. Absorption.']; },
+      function () { return [market('buy', 70), 'Sellers failed against the iceberg. Now a 70-lot buy hits the thin offers and price runs to 5,302.25. Absorption, then initiative: that is the turn.']; }
+    ];
+    function next() { if (step >= S.length) { stop(); return false; } var r = S[step++](); draw(r[0]); msg.textContent = r[1]; if (step >= S.length) { stop(); playB.textContent = 'Replay'; } return true; }
+    function stop() { clearInterval(timer); timer = null; playB.textContent = step >= S.length ? 'Replay' : 'Play'; }
+    playB.addEventListener('click', function () { if (timer) { stop(); return; } if (step >= S.length) reset(); next(); timer = setInterval(next, 3600); playB.textContent = 'Pause'; });
+    document.getElementById('ofDomStep').addEventListener('click', function () { stop(); if (step >= S.length) reset(); next(); });
+    document.getElementById('ofDomReset').addEventListener('click', reset);
+    reset();
+  })();
+
+  // ---- table of contents opens the chapter it points to
+  root.querySelectorAll('.of-toc a').forEach(function (a) { a.addEventListener('click', function () { var d = document.querySelector(a.getAttribute('href')); if (d) d.open = true; }); });
+})();
+</script>
+
 <!-- FOOTER -->
 <footer class="ft">
   <div class="ft-top">
     <a class="ft-brand" href="#" aria-label="TopTickGorilla, back to top"><img src="/icons/badge-256.png" width="64" height="64" alt=""><span>TOPTICK<b>GORILLA</b></span></a>
     <div class="ft-links" role="navigation" aria-label="Footer">
-      <a href="#setups">Setups</a><a href="#tech">Tech</a><a href="#journal">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#setups">Setups</a><a href="#tech">Tech</a><a href="#orderflow">Order Flow</a><a href="#journal">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#contact">Contact</a>
     </div>
   </div>
   <div class="ft-name" id="ftName" role="img" aria-label="Joshua Quiambao"><span class="w ft-first">JOSHUA</span><span class="w ft-last">QUIAMBAO</span></div>
@@ -3271,6 +3687,7 @@
     };
     drop(sd, sb, '#about', 'Who built this? Click here to drop down', 'Close the story');
     drop(document.getElementById('playDrop'), document.getElementById('playBody'), '#setups', 'Open the setups: click here to drop down', 'Close the playbook');
+    drop(document.getElementById('ofDrop'), document.getElementById('ofBody'), '#orderflow', 'Open the order flow guide: click here to drop down', 'Close the guide');
     const st = document.getElementById('storyToggle');
     const more = document.getElementById('storyMore');
     if (st && more) st.addEventListener('click', () => {
