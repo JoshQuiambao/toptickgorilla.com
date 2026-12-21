@@ -1,0 +1,81 @@
+name: Daily 8AM ORB
+
+# Runs the site's 8AM ORB rules on Databento CME data for ES and NQ every 15 minutes through
+# the morning (covers 7:00 AM to 12:45 PM ET in both summer and winter time) and commits
+# orb.json to the "data" branch when anything changes. The first run backfills recent sessions.
+#
+# Needs the same repository secret as Key Levels: DATABENTO_API_KEY. Without it, runs skip quietly.
+on:
+  schedule:
+    - cron: "*/15 12-16 * * 1-5"   # Monday-Friday (UTC)
+    - cron: "45 17 * * 1-5"        # final settle after the 11:00 AM ET close
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/orb_daily.py
+      - .github/workflows/orb-daily.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+    steps:
+      - name: Check Databento key
+        id: check
+        run: |
+          if [ -z "$DATABENTO_API_KEY" ]; then
+            echo "::notice::DATABENTO_API_KEY not set yet; skipping."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out site
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Check out data branch
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+
+      - name: Set up Python
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Databento client
+        if: steps.check.outputs.ready == 'true'
+        run: pip install "databento==0.93.0"
+
+      - name: Run the ORB rules
+        if: steps.check.outputs.ready == 'true'
+        run: python site/scripts/orb_daily.py data/orb.json
+
+      - name: Commit if anything changed
+        if: steps.check.outputs.ready == 'true'
+        working-directory: data
+        run: |
+          [ -f orb.json ] || exit 0
+          git add orb.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daily ORB: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin data
+          git push origin HEAD:data
