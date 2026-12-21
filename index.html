@@ -1471,6 +1471,10 @@
   .lib-book-vol { position:absolute; left:28px; top:20px; font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:.2em; color:var(--gold); }
   .lib-book-title { position:absolute; left:28px; right:10px; top:40px; font-family:'Anton',sans-serif; font-size:24px; line-height:1; color:var(--white); }
   .lib-book svg { position:absolute; left:28px; bottom:40px; width:124px; height:54px; }
+  .lib-book-tf { position:absolute; left:28px; bottom:98px; display:flex; align-items:center; gap:5px; font-family:'JetBrains Mono',monospace; font-size:7px; letter-spacing:.14em; color:var(--muted); }
+  .lib-book-tf i { width:5px; height:5px; border-radius:50%; background:#C084FC; animation:libPulse 1.6s ease-in-out infinite; }
+  @keyframes libPulse { 50% { opacity:.25; } }
+  @media (prefers-reduced-motion: reduce) { .lib-book-tf i { animation:none; } }
   .lib-book-by { position:absolute; left:28px; bottom:16px; font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:.16em; color:var(--muted); }
   .lib-guide-text { flex:1 1 240px; display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
   .lib-guide-text h3, .lib-start-head h3 { font-family:'Anton',sans-serif; font-weight:400; font-size:32px; line-height:1.05; color:var(--white); text-transform:uppercase; margin:0; }
@@ -2112,7 +2116,8 @@
       <div class="lib-book" aria-hidden="true">
         <span class="lib-book-vol">FREE · VOL. 02</span>
         <span class="lib-book-title">FUTURES<br>FIELD<br>GUIDE</span>
-        <svg viewBox="0 0 140 60"><line x1="6.0" y1="36" x2="6.0" y2="56" stroke="#C084FC" stroke-width="1.2"/><rect x="2.0" y="40" width="8" height="6" fill="#C084FC"/><line x1="19.5" y1="38" x2="19.5" y2="53" stroke="#F97316" stroke-width="1.2"/><rect x="15.5" y="40" width="8" height="3" fill="#F97316"/><line x1="33.0" y1="31" x2="33.0" y2="51" stroke="#C084FC" stroke-width="1.2"/><rect x="29.0" y="34" width="8" height="9" fill="#C084FC"/><line x1="46.5" y1="32" x2="46.5" y2="46" stroke="#F97316" stroke-width="1.2"/><rect x="42.5" y="34" width="8" height="3" fill="#F97316"/><line x1="60.0" y1="24" x2="60.0" y2="45" stroke="#C084FC" stroke-width="1.2"/><rect x="56.0" y="27" width="8" height="10" fill="#C084FC"/><line x1="73.5" y1="25" x2="73.5" y2="39" stroke="#F97316" stroke-width="1.2"/><rect x="69.5" y="27" width="8" height="3" fill="#F97316"/><line x1="87.0" y1="17" x2="87.0" y2="38" stroke="#C084FC" stroke-width="1.2"/><rect x="83.0" y="20" width="8" height="10" fill="#C084FC"/><line x1="100.5" y1="18" x2="100.5" y2="32" stroke="#F97316" stroke-width="1.2"/><rect x="96.5" y="20" width="8" height="3" fill="#F97316"/><line x1="114.0" y1="10" x2="114.0" y2="31" stroke="#C084FC" stroke-width="1.2"/><rect x="110.0" y="13" width="8" height="10" fill="#C084FC"/><line x1="127.5" y1="3" x2="127.5" y2="21" stroke="#C084FC" stroke-width="1.2"/><rect x="123.5" y="6" width="8" height="7" fill="#C084FC"/></svg>
+        <span class="lib-book-tf"><i></i>ES · 1000T</span>
+        <svg viewBox="0 0 140 60" id="libBookChart"><line x1="6.0" y1="36" x2="6.0" y2="56" stroke="#C084FC" stroke-width="1.2"/><rect x="2.0" y="40" width="8" height="6" fill="#C084FC"/><line x1="19.5" y1="38" x2="19.5" y2="53" stroke="#F97316" stroke-width="1.2"/><rect x="15.5" y="40" width="8" height="3" fill="#F97316"/><line x1="33.0" y1="31" x2="33.0" y2="51" stroke="#C084FC" stroke-width="1.2"/><rect x="29.0" y="34" width="8" height="9" fill="#C084FC"/><line x1="46.5" y1="32" x2="46.5" y2="46" stroke="#F97316" stroke-width="1.2"/><rect x="42.5" y="34" width="8" height="3" fill="#F97316"/><line x1="60.0" y1="24" x2="60.0" y2="45" stroke="#C084FC" stroke-width="1.2"/><rect x="56.0" y="27" width="8" height="10" fill="#C084FC"/><line x1="73.5" y1="25" x2="73.5" y2="39" stroke="#F97316" stroke-width="1.2"/><rect x="69.5" y="27" width="8" height="3" fill="#F97316"/><line x1="87.0" y1="17" x2="87.0" y2="38" stroke="#C084FC" stroke-width="1.2"/><rect x="83.0" y="20" width="8" height="10" fill="#C084FC"/><line x1="100.5" y1="18" x2="100.5" y2="32" stroke="#F97316" stroke-width="1.2"/><rect x="96.5" y="20" width="8" height="3" fill="#F97316"/><line x1="114.0" y1="10" x2="114.0" y2="31" stroke="#C084FC" stroke-width="1.2"/><rect x="110.0" y="13" width="8" height="10" fill="#C084FC"/><line x1="127.5" y1="3" x2="127.5" y2="21" stroke="#C084FC" stroke-width="1.2"/><rect x="123.5" y="6" width="8" height="7" fill="#C084FC"/></svg>
         <span class="lib-book-by">TOPTICKGORILLA</span>
       </div>
       <div class="lib-guide-text">
@@ -2544,6 +2549,46 @@
   </div>
 </section>
 
+<script>
+/* Field Guide cover: live 1000-tick candles. The last candle builds tick by tick, then a new one prints and the chart scrolls. */
+(function () {
+  var svg = document.getElementById('libBookChart');
+  if (!svg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var UP = '#C084FC', DN = '#F97316', MAX = 10, T = 0.25, px = 5000, cs = [], n = 0, need = 0, on = true, timer = null;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  // seed with a short uptrend
+  for (var i = 0; i < MAX; i++) {
+    var o = px, c = o + Math.round(rnd(-5, 8)) * T;
+    cs.push({ o: o, c: c, h: Math.max(o, c) + Math.round(rnd(0, 4)) * T, l: Math.min(o, c) - Math.round(rnd(0, 4)) * T });
+    px = c;
+  }
+  function fresh() { cs.push({ o: px, c: px, h: px, l: px }); if (cs.length > MAX) cs.shift(); n = 0; need = Math.round(rnd(14, 30)); }
+  function draw() {
+    var hi = -1e9, lo = 1e9;
+    cs.forEach(function (k) { hi = Math.max(hi, k.h); lo = Math.min(lo, k.l); });
+    var pad = (hi - lo) * 0.08 + T, y = function (v) { return 57 - (v - lo + pad) / (hi - lo + 2 * pad) * 54; };
+    var out = '';
+    cs.forEach(function (k, i) {
+      var x = 7 + i * 13.5, col = k.c >= k.o ? UP : DN, t = Math.min(y(k.o), y(k.c)), b = Math.max(y(k.o), y(k.c));
+      out += '<line x1="' + x + '" y1="' + y(k.h).toFixed(1) + '" x2="' + x + '" y2="' + y(k.l).toFixed(1) + '" stroke="' + col + '" stroke-width="1.2"/>' +
+             '<rect x="' + (x - 4) + '" y="' + t.toFixed(1) + '" width="8" height="' + Math.max(b - t, 1.2).toFixed(1) + '" fill="' + col + '"/>';
+    });
+    svg.innerHTML = out;
+  }
+  function tick() {
+    var k = cs[cs.length - 1];
+    px += Math.round(rnd(-2.2, 2.6)) * T;                       // slight upward drift
+    k.c = px; k.h = Math.max(k.h, px); k.l = Math.min(k.l, px);
+    if (++n >= need) fresh();
+    draw();
+  }
+  function sync() { var run = on && !document.hidden; if (run && !timer) timer = setInterval(tick, 140); if (!run && timer) { clearInterval(timer); timer = null; } }
+  fresh(); draw();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { on = e[0].isIntersecting; sync(); }).observe(svg);
+  document.addEventListener('visibilitychange', sync);
+  sync();
+})();
+</script>
 <!-- Bible Verse Corner -->
 <div class="verse-corner" id="verseCorner">
   <div class="verse-text" id="verseText"></div>
