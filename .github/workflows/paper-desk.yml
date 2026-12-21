@@ -1,0 +1,86 @@
+name: Paper Desk server
+
+# Deploys the Paper Desk Cloudflare Worker (workers/paper-desk), gives it the Databento key,
+# and writes its address to paper.json on the "data" branch so the site can find it.
+#
+# Needs repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, DATABENTO_API_KEY.
+# Without the Cloudflare ones, runs skip quietly and the site shows "The desk is warming up".
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - workers/paper-desk/**
+      - .github/workflows/paper-desk.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+    steps:
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::Cloudflare secrets not set yet; skipping."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          path: site
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: "20"
+
+      - name: Deploy the Worker
+        id: deploy
+        if: steps.check.outputs.ready == 'true'
+        working-directory: site/workers/paper-desk
+        run: |
+          npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+          url=$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          if [ -z "$url" ]; then echo "::error::Could not find the workers.dev address. Turn on your workers.dev subdomain in the Cloudflare dashboard (Workers & Pages)."; exit 1; fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Give the Worker the Databento key
+        if: steps.check.outputs.ready == 'true'
+        working-directory: site/workers/paper-desk
+        run: |
+          if [ -z "$DATABENTO_API_KEY" ]; then echo "::warning::DATABENTO_API_KEY not set; the desk will show no prices."; exit 0; fi
+          printf '%s' "$DATABENTO_API_KEY" | npx --yes wrangler@4 secret put DATABENTO_API_KEY
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          ref: data
+          path: data
+
+      - name: Publish the address for the site
+        if: steps.check.outputs.ready == 'true'
+        working-directory: data
+        run: |
+          printf '{"api":"%s"}\n' "${{ steps.deploy.outputs.url }}" > paper.json
+          git add paper.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Paper Desk address"
+          git pull --rebase origin data
+          git push origin HEAD:data
