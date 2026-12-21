@@ -1534,6 +1534,32 @@
     .hx-btn.hx-trade { font-size: 22px; letter-spacing: .02em; padding: 22px 26px; min-height: 72px; border-radius: 10px; box-shadow: 0 10px 30px rgba(249,115,22,.35); }
   }
 
+  /* Hero name: same skew + metallic shine as the footer name */
+  .hx-title { transform: skewX(-7deg); transform-origin: left bottom; }
+  .hx-title > span { width: fit-content; }
+  .hx-solid { background: linear-gradient(100deg, #F97316 0 42%, #FFE2C2 50%, #F97316 58% 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 28px rgba(249,115,22,.28)); animation: hxShine 4.5s ease-in-out 1.2s infinite; }
+  @keyframes hxShine { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0 0; } }
+  .hx-bar { position: relative; z-index: 2; height: 3px; width: min(100%, 980px); margin-top: 16px; background: linear-gradient(90deg, #F97316, #C084FC 70%, transparent); transform-origin: left; animation: hxBar 1.1s cubic-bezier(.2,.9,.25,1) .3s both; }
+  @keyframes hxBar { from { transform: scaleX(0); } }
+  /* Hero buttons: slanted, Anton, shine sweep */
+  .hx-ctas { gap: 18px; padding-left: 6px; }
+  .hx-ctas .hx-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Anton', 'Impact', sans-serif; font-weight: 400; font-size: 21px; letter-spacing: .05em; text-transform: uppercase; padding: 18px 36px; min-height: 0; border-radius: 0; transform: skewX(-12deg); transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+  .hx-ctas .hx-btn > * { transform: skewX(12deg); }
+  .hx-ctas .hx-btn svg { width: 22px; height: 22px; flex: none; transition: transform .18s ease; }
+  .hx-ctas .hx-trade { color: #0A0710; border: 0; background: linear-gradient(100deg, #F97316 0 42%, #FFD9B3 50%, #F97316 58% 100%); background-size: 300% 100%; background-position: 100% 0; box-shadow: 0 0 0 1px rgba(255,226,194,.35) inset, 0 12px 34px -6px rgba(249,115,22,.6); animation: hxShine 4.5s ease-in-out 2s infinite; }
+  .hx-ctas .hx-trade:hover { transform: skewX(-12deg) translateY(-3px); box-shadow: 0 0 0 1px rgba(255,226,194,.5) inset, 0 18px 44px -6px rgba(249,115,22,.8); }
+  .hx-ctas .hx-btn:hover svg { transform: skewX(12deg) translateX(4px); }
+  .hx-ctas .hx-btn.ghost { color: #F0EAFB; background: rgba(192,132,252,.05); border: 2px solid; border-image: linear-gradient(90deg, #F97316, #C084FC) 1; }
+  .hx-ctas .hx-btn.ghost:hover { transform: skewX(-12deg) translateY(-3px); background: rgba(192,132,252,.14); box-shadow: 0 12px 30px -10px rgba(192,132,252,.6); }
+  .hx-ctas .hx-btn.ghost svg { color: #C084FC; }
+  .hx-ctas .hx-btn:focus-visible { outline: 2px solid #FDE047; outline-offset: 4px; }
+  @media (max-width: 768px) {
+    .hx-ctas { padding: 0 8px; }
+    .hx-ctas .hx-btn { flex: 1 1 100%; font-size: 24px; padding: 20px 26px; }
+    .hx-ctas .hx-btn.ghost { font-size: 19px; padding: 15px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hx-solid, .hx-ctas .hx-trade { animation: none; background-position: 0 0; } .hx-bar { animation: none; } }
+
   /* DAILY ORB */
   #orb-today { background: var(--bg2); padding-top: 24px; }
   .orbd-lede { max-width:720px; color:var(--text); font-size:15px; line-height:1.7; margin:0 0 22px; }
@@ -2155,6 +2181,7 @@
       <div class="hx-stage">
         <div class="hx-chart" id="hxChartWrap" aria-hidden="true"><canvas id="hxChart"></canvas></div>
         <h1 class="hx-title" aria-label="TopTickGorilla"><span class="hx-out"><span class="hx-t">T</span>OP<span class="hx-t t2">T</span>ICK</span><span class="hx-solid">GORILLA</span></h1>
+        <div class="hx-bar" aria-hidden="true"></div>
       </div>
       <div class="hx-legend" aria-hidden="true">
         <b>NQ · 1m</b><span id="hxTime">--:-- ET</span>
@@ -2162,8 +2189,8 @@
       </div>
       <p class="hx-desc">Learn your edge. Free trading guides, live market data, daily key levels &amp; the 8AM ORB bot.</p>
       <div class="hx-ctas">
-        <button type="button" class="hx-btn hx-trade" onclick="openDesk()">Trade Now</button>
-        <a href="#journal" class="hx-btn ghost">Free Resources</a>
+        <button type="button" class="hx-btn hx-trade" onclick="openDesk()"><span>Trade Now</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
+        <a href="#journal" class="hx-btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Free Resources</span></a>
       </div>
       <div class="hx-stats">6+ yrs in markets · GC/ES primary · 80x funded accounts · copy trading tech</div>
     </div>
