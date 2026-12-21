@@ -810,6 +810,14 @@
   .qz-grid i { width:22px; height:22px; border-radius:5px; }
   .qz-grid i.ok { background:var(--green); } .qz-grid i.no { background:var(--red); }
   .qz-rank { font-family:'Anton',sans-serif; font-size:30px; color:var(--gold); margin-top:12px; text-transform:uppercase; }
+  .qz-card-modal { position:fixed; inset:0; z-index:1200; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,3,10,.86); backdrop-filter:blur(6px); }
+  .qz-card-modal[hidden] { display:none; }
+  .qz-card-box { position:relative; width:min(360px,100%); text-align:center; }
+  .qz-card-box img { display:block; width:100%; height:auto; max-height:68vh; object-fit:contain; border-radius:16px; border:1px solid #2E2340; box-shadow:0 20px 60px rgba(0,0,0,.6); -webkit-touch-callout:default; }
+  .qz-card-box p { margin:14px 0 12px; font-size:14px; color:var(--text); }
+  .qz-card-act { display:flex; gap:10px; justify-content:center; }
+  .qz-card-act .qz-btn { text-decoration:none; }
+  .qz-card-x { position:absolute; top:-14px; right:-10px; width:36px; height:36px; border-radius:50%; border:1px solid #2E2340; background:#0E0A16; color:var(--white); font-size:16px; cursor:pointer; z-index:1; }
   .qz-endtext { max-width:480px; margin:8px auto 0; font-size:15px; line-height:1.6; color:var(--text); }
   .qz-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .qz-lib { display:inline-block; margin-top:18px; color:var(--gold); text-decoration:none; font-weight:700; font-size:14px; }
@@ -1445,6 +1453,35 @@
     .hx-btn { flex: 1 1 100%; text-align: center; }
   }
 
+  /* DAILY ORB */
+  .orbd-lede { max-width:720px; color:var(--text); font-size:15px; line-height:1.7; margin:0 0 22px; }
+  .orbd-tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .orbd-tab { padding:10px 16px; border-radius:10px; border:1px solid #2E2340; background:var(--bg); color:var(--text); font:700 12px 'JetBrains Mono',monospace; letter-spacing:.06em; cursor:pointer; }
+  .orbd-tab.on { border-color:var(--gold); color:var(--white); background:rgba(249,115,22,.1); }
+  .orbd-card { max-width:880px; background:#0E0A16; border:1px solid #2E2340; border-radius:16px; padding:20px; }
+  .orbd-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+  .orbd-date { font:700 12px 'JetBrains Mono',monospace; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; }
+  .orbd-badge { padding:6px 12px; border-radius:999px; font:700 12px 'JetBrains Mono',monospace; letter-spacing:.08em; color:#0A0710; background:#6B6280; }
+  .orbd-badge.win { background:#C084FC; } .orbd-badge.loss { background:#F97316; } .orbd-badge.flat { background:#D8B4FE; }
+  .orbd-badge.live { background:#FDE047; } .orbd-badge.wait { background:transparent; color:var(--text); border:1px solid #2E2340; }
+  .orbd-chart svg { display:block; width:100%; height:auto; }
+  .orbd-chart text { font-family:'JetBrains Mono',monospace; }
+  .orbd-note { margin:14px 0 0; color:var(--white); font-size:15px; line-height:1.6; }
+  .orbd-levels { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:14px; }
+  .orbd-levels div { background:var(--bg); border:1px solid #241B33; border-radius:10px; padding:8px 10px; }
+  .orbd-levels span { display:block; font:700 9px 'JetBrains Mono',monospace; letter-spacing:.12em; color:var(--muted); }
+  .orbd-levels b { font:700 14px 'JetBrains Mono',monospace; color:var(--white); }
+  .orbd-histwrap { margin-top:18px; padding-top:16px; border-top:1px solid #241B33; }
+  .orbd-sub { font:700 10px 'JetBrains Mono',monospace; letter-spacing:.12em; color:var(--muted); margin-bottom:10px; text-transform:uppercase; }
+  .orbd-hist { display:flex; align-items:center; gap:4px; height:64px; overflow-x:auto; scrollbar-width:none; }
+  .orbd-hist button { position:relative; flex:none; width:16px; height:64px; padding:0; border:0; border-radius:4px; background:transparent; cursor:pointer; }
+  .orbd-hist button::before { content:''; position:absolute; left:7px; width:2px; top:var(--wt); bottom:var(--wb); background:var(--c); }
+  .orbd-hist button::after { content:''; position:absolute; left:2px; right:2px; top:var(--bt); bottom:var(--bb); background:var(--c); border-radius:2px; }
+  .orbd-hist button.sel { background:rgba(240,234,251,.08); outline:1px solid #3A2E50; }
+  .orbd-stats { display:flex; gap:18px; flex-wrap:wrap; margin-top:10px; font:700 12px 'JetBrains Mono',monospace; color:var(--text); }
+  .orbd-stats b { color:var(--white); }
+  .orbd-fine { max-width:880px; margin:14px 0 0; font-size:12px; line-height:1.6; color:var(--muted); }
+  @media (max-width:700px) { .orbd-card { padding:14px; } .orbd-levels { grid-template-columns:repeat(3,minmax(0,1fr)); } }
   /* PLAYBOOK VIDEOS */
   .setup-thumb { position:relative; display:block; width:100%; aspect-ratio:128/57; margin:0 0 22px; padding:0; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#120D1C; cursor:pointer; z-index:1; }
   .setup-thumb img { width:100%; height:100%; object-fit:cover; display:block; opacity:.8; transition:opacity .25s ease, transform .4s ease; }
@@ -2043,6 +2080,30 @@
   </div>
   </div>
 </section>
+<div class="divider"></div>
+
+<!-- DAILY 8AM ORB (data: orb.json on the data branch, written by .github/workflows/orb-daily.yml) -->
+<section id="orb-today" class="orbd">
+  <div class="section-label">Daily &middot; Real CME data</div>
+  <h2 class="section-title">Did the 8AM ORB trigger today<span>?</span></h2>
+  <p class="orbd-lede">Every weekday morning the Playbook's 8AM ORB rules run on real ES and NQ data: the 8:00&ndash;8:15 range, the break, the retest of the middle after the 9:30 bell, the stop past the wick, 2R. Wins, losses and no-trade days all stay up. No cherry-picking.</p>
+  <div class="orbd-tabs" role="group" aria-label="Instrument">
+    <button type="button" class="orbd-tab on" data-sym="ES" aria-pressed="true">ES &middot; S&amp;P 500</button>
+    <button type="button" class="orbd-tab" data-sym="NQ" aria-pressed="false">NQ &middot; Nasdaq 100</button>
+  </div>
+  <div class="orbd-card" id="orbdCard" aria-live="polite">
+    <div class="orbd-head"><span class="orbd-date" id="orbdDate">Loading today's session&hellip;</span><span class="orbd-badge" id="orbdBadge" hidden></span></div>
+    <div class="orbd-chart" id="orbdChart"></div>
+    <p class="orbd-note" id="orbdNote"></p>
+    <div class="orbd-levels" id="orbdLevels"></div>
+    <div class="orbd-histwrap" id="orbdHistWrap" hidden>
+      <div class="orbd-sub">Last <span id="orbdN"></span> sessions &middot; tap a day</div>
+      <div class="orbd-hist" id="orbdHist"></div>
+      <div class="orbd-stats" id="orbdStats"></div>
+    </div>
+  </div>
+  <p class="orbd-fine" id="orbdFine">Updates every 15 minutes from 8:15 to 11:00 AM ET on trading days. Rules applied mechanically to 1-minute bars; if a bar touches both the stop and the target, it counts as a loss. Results are per 1 contract before commissions. Educational, not financial advice.</p>
+</section>
 
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Setup video">
   <div class="vmodal-box">
@@ -2397,7 +2458,7 @@
           <p class="qz-fine">One free session per person. Sessions are educational, not financial advice. Futures trading involves substantial risk of loss and isn't right for everyone; past results don't guarantee future results.</p>
         </div>
         <div class="qz-actions">
-          <button type="button" class="qz-btn" id="qEndShare">Share my score</button>
+          <button type="button" class="qz-btn" id="qEndShare">Share my score card</button>
           <button type="button" class="qz-btn qz-ghost" id="qEndMain">Play Endless</button>
         </div>
         <a class="qz-lib" href="#journal">Study up in the Library &rarr;</a>
@@ -2594,6 +2655,86 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { on = e[0].isIntersecting; sync(); }).observe(svg);
   document.addEventListener('visibilitychange', sync);
   sync();
+})();
+</script>
+<script>
+/* Daily 8AM ORB: reads orb.json (written every 15 min by .github/workflows/orb-daily.yml) and draws the session. */
+(function () {
+  var URL_ = window.ORB_URL || 'https://raw.githubusercontent.com/JoshQuiambao/toptickgorilla.com/data/orb.json';
+  var card = document.getElementById('orbdCard'); if (!card) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var UP = '#C084FC', DN = '#F97316', YEL = '#FDE047', MUT = '#6B6280', data = null, sym = 'ES', sel = 0, timer = null;
+  var BADGE = { win: ['win', 'WIN +2R'], loss: ['loss', 'LOSS -1R'], flat: ['flat', 'FLAT 11:00'], no_trade: ['', 'NO TRADE'], live: ['live', 'IN THE TRADE'], broke: ['wait', 'BROKE · WAITING'], waiting: ['wait', 'RANGE SET'], building: ['wait', 'BUILDING RANGE'] };
+  function f(v) { return v == null ? '–' : (+v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function nice(d) { var p = d.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  function mins(hm) { var p = hm.split(':'); return +p[0] * 60 + +p[1]; }
+  function chart(d) {
+    var bars = d.bars || []; if (!bars.length) return '';
+    var W0 = Math.max(560, bars.length * 12 + 120), k = Math.max(1, Math.min(1.9, W0 / (($('orbdChart').clientWidth) || W0))), fs = function (v) { return (v * k).toFixed(1); };
+    var n = bars.length, W = W0, H = Math.round(300 * Math.min(k, 1.5)), padL = 8, padR = Math.round(112 * k), top = 16 * k, bot = 26 * k, cw = (W - padL - padR) / n;
+    var hi = -1e9, lo = 1e9; bars.forEach(function (b) { hi = Math.max(hi, b[2]); lo = Math.min(lo, b[3]); });
+    ['stop', 'target', 'high', 'low'].forEach(function (k) { if (d[k] != null) { hi = Math.max(hi, d[k]); lo = Math.min(lo, d[k]); } });
+    var pad = (hi - lo) * 0.04 || 1, y = function (v) { return top + (hi + pad - v) / (hi - lo + 2 * pad) * (H - top - bot); };
+    var xOf = function (hm) { var m = mins(hm), i = 0; bars.forEach(function (b, j) { if (mins(b[0]) <= m) i = j; }); return padL + i * cw; };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="5-minute candles for ' + sym + ' on ' + nice(d.date) + ' with the 8AM opening range">';
+    if (d.high != null) {
+      s += '<rect x="' + xOf('8:00') + '" y="' + y(d.high) + '" width="' + (3 * cw) + '" height="' + (y(d.low) - y(d.high)) + '" fill="rgba(192,132,252,.10)" stroke="rgba(192,132,252,.35)"/>';
+      var lv = [['high', 'HIGH', '#D8B4FE', '0'], ['low', 'LOW', '#D8B4FE', '0'], ['mid', 'MID', YEL, '5 4']];
+      if (d.stop != null) lv.push(['stop', 'STOP', DN, '3 3'], ['target', 'TARGET', UP, '3 3']);
+      var used = [];
+      lv.forEach(function (l) { var v = d[l[0]], yy = y(v), ly = yy + 4 * k; used.forEach(function (u) { if (Math.abs(u - ly) < 13 * k) ly = u + 13 * k; }); used.push(ly);
+        s += '<line x1="' + padL + '" x2="' + (W - padR + 4) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + l[2] + '" stroke-width="1.2" stroke-dasharray="' + l[3] + '" opacity=".8"/>' +
+             '<text x="' + (W - padR + 8) + '" y="' + ly + '" fill="' + l[2] + '" font-size="' + fs(11) + '">' + l[1] + ' ' + f(v) + '</text>'; });
+    }
+    var bx = xOf('9:30'); if (mins(bars[n - 1][0]) >= 570 && mins(bars[0][0]) <= 570)
+      s += '<line x1="' + bx + '" x2="' + bx + '" y1="' + top + '" y2="' + (H - bot) + '" stroke="' + YEL + '" stroke-dasharray="4 4" opacity=".7"/><text x="' + (bx - 4) + '" y="' + (top + 10 * k) + '" fill="' + YEL + '" font-size="' + fs(10) + '" text-anchor="end">9:30 BELL</text>';
+    bars.forEach(function (b, i) { var x = padL + i * cw + cw / 2, up = b[4] >= b[1], c = up ? UP : DN, t = y(Math.max(b[1], b[4])), bt = y(Math.min(b[1], b[4]));
+      s += '<line x1="' + x + '" x2="' + x + '" y1="' + y(b[2]) + '" y2="' + y(b[3]) + '" stroke="' + c + '" stroke-width="1.2"/><rect x="' + (x - cw * 0.34) + '" y="' + t + '" width="' + (cw * 0.68) + '" height="' + Math.max(1.2, bt - t) + '" fill="' + c + '"/>';
+      if (i % (k > 1.3 ? 12 : 6) === 0) s += '<text x="' + (i ? x : padL) + '" y="' + (H - 8) + '" fill="' + MUT + '" font-size="' + fs(10) + '" text-anchor="' + (i ? 'middle' : 'start') + '">' + b[0] + '</text>'; });
+    function pin(hm, v, label, col) { var m = mins(hm), i = 0; bars.forEach(function (b, j) { if (mins(b[0]) <= m) i = j; }); var x = padL + i * cw + cw / 2, yy = y(v);
+      s += '<circle cx="' + x + '" cy="' + yy + '" r="' + fs(5) + '" fill="' + col + '" stroke="#0A0710" stroke-width="2"/><text x="' + x + '" y="' + (yy - 10 * k) + '" fill="' + col + '" font-size="' + fs(10) + '" text-anchor="middle" font-weight="700">' + label + '</text>'; }
+    if (d.entry_t) pin(d.entry_t, d.entry, 'ENTRY', YEL);
+    if (d.exit_t && d.exit != null && d.status !== 'flat') pin(d.exit_t, d.exit, d.status === 'win' ? 'TARGET' : 'STOP', d.status === 'win' ? UP : DN);
+    return s + '</svg>';
+  }
+  function hist(days) {
+    var box = $('orbdHist'); box.innerHTML = '';
+    days.slice().reverse().forEach(function (d) {
+      var i = days.indexOf(d), b = document.createElement('button'), st = d.status, c = st === 'win' ? UP : st === 'loss' ? DN : st === 'flat' ? '#D8B4FE' : '#3A2E50';
+      var body = st === 'win' ? [8, 22] : st === 'loss' ? [34, 12] : st === 'flat' ? [24, 28] : [29, 29];
+      b.type = 'button'; b.className = i === sel ? 'sel' : '';
+      b.style.cssText = '--c:' + c + ';--bt:' + body[0] + 'px;--bb:' + body[1] + 'px;--wt:' + (body[0] - 6) + 'px;--wb:' + (body[1] - 6) + 'px';
+      b.title = nice(d.date) + ' · ' + (BADGE[st] || ['', st])[1]; b.setAttribute('aria-label', b.title);
+      b.addEventListener('click', function () { sel = i; draw(); });
+      box.appendChild(b);
+    });
+    box.scrollLeft = box.scrollWidth;
+  }
+  function draw() {
+    var s = data && data.symbols && data.symbols[sym];
+    if (!s || !s.days.length) { $('orbdDate').textContent = 'No sessions yet'; $('orbdNote').textContent = 'The first results post at 8:15 AM ET on the next trading day.'; return; }
+    var d = s.days[sel] || s.days[0], b = BADGE[d.status] || ['', d.status.toUpperCase()];
+    $('orbdDate').textContent = nice(d.date) + ' · ' + sym + (sel === 0 && d.status !== 'no_trade' && /live|broke|waiting|building/.test(d.status) ? ' · LIVE' : '');
+    var badge = $('orbdBadge'); badge.hidden = false; badge.className = 'orbd-badge ' + b[0];
+    badge.textContent = d.status === 'flat' && d.r != null ? 'FLAT ' + (d.r >= 0 ? '+' : '') + d.r + 'R' : b[1];
+    $('orbdChart').innerHTML = chart(d);
+    $('orbdNote').textContent = d.note || '';
+    var cells = [['RANGE', d.range_pts != null ? d.range_pts + ' PTS' : '–'], ['HIGH', f(d.high)], ['MID', f(d.mid)], ['LOW', f(d.low)], ['STOP', f(d.stop)], ['TARGET', f(d.target)]];
+    if (d.pts != null) cells[0] = ['RESULT', (d.pts >= 0 ? '+' : '') + d.pts + ' PTS'];
+    $('orbdLevels').innerHTML = cells.map(function (c) { return '<div><span>' + c[0] + '</span><b>' + c[1] + '</b></div>'; }).join('');
+    $('orbdHistWrap').hidden = s.days.length < 2; $('orbdN').textContent = s.days.length; hist(s.days);
+    var m = s.summary; $('orbdStats').innerHTML = '<span>Trades <b>' + m.trades + '</b></span><span>Wins <b>' + m.wins + '</b></span><span>Losses <b>' + m.losses + '</b></span><span>No trade <b>' + (m.sessions - m.trades) + '</b></span><span>Net <b>' + (m.net_r >= 0 ? '+' : '') + m.net_r + 'R</b></span>';
+  }
+  function load() {
+    fetch(URL_ + (URL_.indexOf('?') < 0 ? '?t=' : '&t=') + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      data = j; draw();
+      var live = j.symbols && Object.keys(j.symbols).some(function (k) { return /live|broke|waiting|building/.test(j.symbols[k].days[0].status); });
+      clearTimeout(timer); if (live) timer = setTimeout(load, 5 * 60 * 1000);
+    }).catch(function () { $('orbdDate').textContent = 'Results unavailable right now'; $('orbdNote').textContent = 'The first results post at 8:15 AM ET on the next trading day.'; });
+  }
+  document.querySelectorAll('.orbd-tab').forEach(function (t) { t.addEventListener('click', function () {
+    sym = t.dataset.sym; sel = 0; document.querySelectorAll('.orbd-tab').forEach(function (x) { var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); draw(); }); });
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' }); io.observe(card); } else load();
 })();
 </script>
 <!-- Bible Verse Corner -->
@@ -3756,12 +3897,64 @@
         m.className='qz-msg err'; m.innerHTML='That didn\u2019t go through. <a href="'+mail+'">Tap here to email me your claim instead</a>.';
       });
   });
-  $('qEndShare').addEventListener('click',function(){
-    var sc=G.res.filter(Boolean).length, sq=G.res.map(function(ok){ return ok?'\uD83D\uDFE9':'\uD83D\uDFE5'; }).join('');
-    var txt='TopTickGorilla Daily 10 \u00b7 '+G.date+'\n'+sc+'/10 '+sq+'\nStreak: '+S.streak+'\nhttps://toptickgorilla.com/#quiz', b=$('qEndShare');
-    var done=function(){ b.textContent='Copied!'; setTimeout(function(){ b.textContent='Share my score'; },1800); };
-    if(navigator.share){ navigator.share({text:txt}).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(done,function(){}); }
-  });
+  // ---- Shareable score card: a 1080x1920 story image drawn on a canvas ----
+  function cardFonts(){ return document.fonts && document.fonts.load ? Promise.all(['400 120px Anton','700 40px "JetBrains Mono"','500 40px "DM Sans"'].map(function(f){ return document.fonts.load(f).catch(function(){}); })) : Promise.resolve(); }
+  function loadImg(src){ return new Promise(function(ok){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=function(){ ok(null); }; i.src=src; }); }
+  function drawCard(sc,res,streak,rank,date){
+    return Promise.all([cardFonts(),loadImg('icons/badge-256.png')]).then(function(r){
+      var logo=r[1], W=1080, H=1920, c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d');
+      var PUR='#C084FC', ORA='#F97316', WHITE='#F0EAFB', MUT='#9A8FB0';
+      x.fillStyle='#0A0710'; x.fillRect(0,0,W,H);
+      var g=x.createRadialGradient(W*.8,H*.18,0,W*.8,H*.18,900); g.addColorStop(0,'rgba(249,115,22,.30)'); g.addColorStop(1,'rgba(249,115,22,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+      g=x.createRadialGradient(W*.1,H*.85,0,W*.1,H*.85,900); g.addColorStop(0,'rgba(192,132,252,.26)'); g.addColorStop(1,'rgba(192,132,252,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+      x.strokeStyle='rgba(240,234,251,.04)'; x.lineWidth=2; for(var gx=0;gx<W;gx+=90){ x.beginPath(); x.moveTo(gx,0); x.lineTo(gx,H); x.stroke(); } for(var gy=0;gy<H;gy+=90){ x.beginPath(); x.moveTo(0,gy); x.lineTo(W,gy); x.stroke(); }
+      function candle(cx,cy,w,h,bull,ang,alpha){ var col=bull?[PUR,'#8B4FD0','#E2C4FF']:[ORA,'#B4500C','#FFB27A'], d=w*.45; x.save(); x.translate(cx,cy); x.rotate(ang); x.globalAlpha=alpha;
+        x.strokeStyle=col[0]; x.lineWidth=Math.max(2,w*.12); x.beginPath(); x.moveTo(d*.4,-h*.85); x.lineTo(d*.4,h*.8); x.stroke();
+        x.fillStyle=col[1]; x.beginPath(); x.moveTo(w/2,-h/2); x.lineTo(w/2+d,-h/2-d*.6); x.lineTo(w/2+d,h/2-d*.6); x.lineTo(w/2,h/2); x.fill();
+        x.fillStyle=col[2]; x.beginPath(); x.moveTo(-w/2,-h/2); x.lineTo(-w/2+d,-h/2-d*.6); x.lineTo(w/2+d,-h/2-d*.6); x.lineTo(w/2,-h/2); x.fill();
+        x.fillStyle=col[0]; x.fillRect(-w/2,-h/2,w,h); x.restore(); }
+      [[930,250,70,300,1,.18,.9],[1010,560,40,160,0,.25,.7],[820,130,28,110,1,.1,.5],[110,1560,80,330,0,-.2,.9],[60,1250,40,150,1,-.25,.6],[250,1760,30,120,1,-.1,.5],[980,1700,54,220,1,.22,.8],[140,330,36,140,0,-.15,.55]].forEach(function(a){ candle(a[0],a[1],a[2],a[3],a[4],a[5],a[6]); });
+      x.globalAlpha=1; x.textAlign='center';
+      if(logo){ x.save(); x.beginPath(); x.arc(W/2,300,110,0,Math.PI*2); x.clip(); x.drawImage(logo,W/2-110,190,220,220); x.restore(); }
+      x.font='400 64px Anton, Impact, sans-serif'; var w1=x.measureText('TOPTICK').width, w2=x.measureText('GORILLA').width;
+      x.textAlign='left'; x.fillStyle=WHITE; x.fillText('TOPTICK',W/2-(w1+w2)/2,500); x.fillStyle=ORA; x.fillText('GORILLA',W/2-(w1+w2)/2+w1,500); x.textAlign='center';
+      x.fillStyle=MUT; x.font='700 34px "JetBrains Mono", monospace'; x.fillText('DAILY 10  \u00b7  '+date,W/2,610);
+      x.font='400 360px Anton, Impact, sans-serif'; var big=String(sc), bw=x.measureText(big).width; x.font='400 160px Anton, Impact, sans-serif'; var sw=x.measureText('/10').width;
+      x.textAlign='left'; x.fillStyle=WHITE; x.font='400 360px Anton, Impact, sans-serif'; x.fillText(big,W/2-(bw+sw+8)/2,990);
+      x.fillStyle=ORA; x.font='400 160px Anton, Impact, sans-serif'; x.fillText('/10',W/2-(bw+sw+8)/2+bw+8,990); x.textAlign='center';
+      // the 10 answers as candles: purple = right, orange = missed
+      var n=res.length, gap=22, cw=58, total=n*cw+(n-1)*gap, x0=W/2-total/2;
+      res.forEach(function(ok,i){ var cx=x0+i*(cw+gap)+cw/2, top=ok?1080:1130, h=ok?150:100; x.fillStyle=ok?PUR:ORA; x.fillRect(cx-2,top-28,4,h+56); x.fillRect(cx-cw/2,top,cw,h); });
+      x.fillStyle=WHITE; x.font='400 92px Anton, Impact, sans-serif'; x.fillText(rank.toUpperCase(),W/2,1420);
+      x.fillStyle=ORA; x.font='700 40px "JetBrains Mono", monospace'; x.fillText('\uD83D\uDD25 '+streak+'-DAY STREAK',W/2,1500);
+      x.fillStyle=WHITE; x.font='500 46px "DM Sans", sans-serif'; x.fillText('Think you can beat it?',W/2,1660);
+      x.fillStyle=PUR; x.font='700 44px "JetBrains Mono", monospace'; x.fillText('toptickgorilla.com',W/2,1730);
+      return c;
+    });
+  }
+  function shareCard(){
+    var sc=G.res.filter(Boolean).length, rank=$('qEndRank').textContent, b=$('qEndShare'), lbl=b.textContent;
+    var sq=G.res.map(function(ok){ return ok?'\uD83D\uDFEA':'\uD83D\uDFE7'; }).join('');
+    var txt='TopTickGorilla Daily 10 \u00b7 '+G.date+'\n'+sc+'/10 '+sq+'\nStreak: '+S.streak+'\nhttps://toptickgorilla.com/#quiz';
+    b.textContent='Making your card\u2026';
+    drawCard(sc,G.res,S.streak,rank,G.date).then(function(c){
+      c.toBlob(function(blob){
+        b.textContent=lbl;
+        var file=blob && window.File ? new File([blob],'toptickgorilla-daily10-'+G.date+'.png',{type:'image/png'}) : null;
+        if(file && navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],text:txt}).catch(function(){}); return; }
+        openCard(blob ? URL.createObjectURL(blob) : c.toDataURL('image/png'), txt);
+      },'image/png');
+    }).catch(function(){ b.textContent=lbl; if(navigator.share) navigator.share({text:txt}).catch(function(){}); });
+  }
+  function openCard(url,txt){
+    var m=document.getElementById('qCard'); if(!m){ m=document.createElement('div'); m.id='qCard'; m.className='qz-card-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Your score card');
+      m.innerHTML='<div class="qz-card-box"><button type="button" class="qz-card-x" aria-label="Close">&#10005;</button><img alt="Your Daily 10 score card"><p>Press and hold the card to save it, then post it to your story.</p><div class="qz-card-act"><a class="qz-btn">Save image</a><button type="button" class="qz-btn qz-ghost">Copy text</button></div></div>';
+      document.body.appendChild(m); m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('.qz-card-x')) m.hidden=true; }); }
+    m.querySelector('img').src=url; var a=m.querySelector('a'); a.href=url; a.setAttribute('download','toptickgorilla-daily10-'+G.date+'.png');
+    var cp=m.querySelector('.qz-card-act button'); cp.textContent='Copy text'; cp.onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ cp.textContent='Copied!'; },function(){}); };
+    m.hidden=false;
+  }
+  $('qEndShare').addEventListener('click',shareCard);
   root.querySelectorAll('.qz-tab').forEach(function(b){ b.addEventListener('click',function(){ setMode(b.dataset.mode); }); });
   Object.keys(CATS).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.className='qz-cat'+(k==='all'?' on':''); b.textContent=CATS[k]; b.dataset.cat=k; b.setAttribute('aria-pressed',k==='all'?'true':'false');
     b.addEventListener('click',function(){ cat=k; el.cats.querySelectorAll('.qz-cat').forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false'); }); clearInterval(timer); intro(); });
