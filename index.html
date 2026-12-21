@@ -1544,7 +1544,7 @@
   /* Hero buttons: slanted, Anton, shine sweep */
   .hx-ctas { gap: 18px; padding-left: 6px; }
   .hx-ctas .hx-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Anton', 'Impact', sans-serif; font-weight: 400; font-size: 21px; letter-spacing: .05em; text-transform: uppercase; padding: 18px 36px; min-height: 0; border-radius: 0; transform: skewX(-12deg); transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
-  .hx-ctas .hx-btn > * { transform: skewX(12deg); }
+  .hx-ctas .hx-btn > *:not(canvas) { transform: skewX(12deg); }
   .hx-ctas .hx-btn svg { width: 22px; height: 22px; flex: none; transition: transform .18s ease; }
   .hx-ctas .hx-trade { color: #0A0710; border: 0; background: linear-gradient(100deg, #F97316 0 42%, #FFD9B3 50%, #F97316 58% 100%); background-size: 300% 100%; background-position: 100% 0; box-shadow: 0 0 0 1px rgba(255,226,194,.35) inset, 0 12px 34px -6px rgba(249,115,22,.6); animation: hxShine 4.5s ease-in-out 2s infinite; }
   .hx-ctas .hx-trade:hover { transform: skewX(-12deg) translateY(-3px); box-shadow: 0 0 0 1px rgba(255,226,194,.5) inset, 0 18px 44px -6px rgba(249,115,22,.8); }
@@ -1559,6 +1559,30 @@
     .hx-ctas .hx-btn.ghost { font-size: 19px; padding: 15px 26px; }
   }
   @media (prefers-reduced-motion: reduce) { .hx-solid, .hx-ctas .hx-trade { animation: none; background-position: 0 0; } .hx-bar { animation: none; } }
+
+  /* TRADE NOW: live order-ticket button (running candles, live price, magnet, spotlight, fill burst) */
+  .hx-ctas .hx-trade { overflow: hidden; isolation: isolate; min-width: 360px; padding: 30px 46px 20px; --tx: 0px; --ty: 0px; transform: translate(var(--tx), var(--ty)) skewX(-12deg); transition: transform .28s cubic-bezier(.2,.9,.25,1), box-shadow .2s ease; }
+  .hx-ctas .hx-trade:hover { transform: translate(var(--tx), var(--ty)) translateY(-3px) skewX(-12deg); }
+  .hx-ctas .hx-trade:active { transform: translate(var(--tx), var(--ty)) translateY(1px) scale(.97) skewX(-12deg); }
+  .hx-ctas .hx-trade > .hxt-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; transform: none; pointer-events: none; }
+  .hx-ctas .hx-trade::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(255,246,232,.7), rgba(255,246,232,0) 62%); opacity: 0; transition: opacity .25s ease; }
+  .hx-ctas .hx-trade:hover::before { opacity: 1; }
+  .hxt-tick, .hxt-side { position: absolute; top: 7px; font: 700 10px/1 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: none; color: rgba(10,7,16,.72); display: flex; align-items: center; gap: 6px; white-space: nowrap; pointer-events: none; }
+  .hxt-tick { left: 34px; } .hxt-side { right: 34px; }
+  .hxt-tick i { width: 6px; height: 6px; border-radius: 50%; background: #0A0710; animation: hxtLive 1.2s steps(2, jump-none) infinite; }
+  .hxt-tick b { font-weight: 800; color: #0A0710; transition: color .2s; } .hxt-tick b.up { color: #3B0764; } .hxt-tick b.dn { color: #7C2D12; }
+  @keyframes hxtLive { 50% { opacity: .2; } }
+  .hxt-lbl { position: relative; display: inline-block; }
+  .hx-trade.filled { background: #FDE047; animation: none; box-shadow: 0 0 0 2px #fff inset, 0 0 60px 6px rgba(253,224,71,.65); }
+  .hx-trade.filled .hxt-tick { opacity: 0; }
+  .hx-trade.filled .hxt-lbl { animation: hxtStamp .35s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes hxtStamp { from { transform: skewX(12deg) scale(1.6); opacity: 0; } }
+  .hxt-spark { position: fixed; z-index: 10000; width: 7px; height: 7px; pointer-events: none; transform: translate(-50%, -50%); animation: hxtSpark .75s cubic-bezier(.15,.8,.3,1) forwards; }
+  @keyframes hxtSpark { to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)) scale(0); opacity: 0; } }
+  .hxt-ring { position: fixed; z-index: 10000; width: 20px; height: 20px; border: 3px solid #FDE047; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); animation: hxtRing .6s ease-out forwards; }
+  @keyframes hxtRing { to { width: 320px; height: 320px; border-width: 1px; opacity: 0; } }
+  @media (max-width: 768px) { .hx-ctas .hx-trade { min-width: 0; padding: 30px 26px 20px; } .hxt-tick { left: 30px; } .hxt-side { right: 30px; } }
+  @media (prefers-reduced-motion: reduce) { .hxt-tick i { animation: none; } .hx-ctas .hx-trade { --tx: 0px !important; --ty: 0px !important; } }
 
   /* DAILY ORB */
   #orb-today { background: var(--bg2); padding-top: 24px; }
@@ -2189,7 +2213,7 @@
       </div>
       <p class="hx-desc">Learn your edge. Free trading guides, live market data, daily key levels &amp; the 8AM ORB bot.</p>
       <div class="hx-ctas">
-        <button type="button" class="hx-btn hx-trade" onclick="openDesk()"><span>Trade Now</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
+        <button type="button" class="hx-btn hx-trade" id="hxTrade" aria-label="Trade Now: open the Paper Desk"><canvas class="hxt-cv" aria-hidden="true"></canvas><span class="hxt-tick" aria-hidden="true"><i></i>NQ <b id="hxtPx">--</b></span><span class="hxt-side" aria-hidden="true" id="hxtSide">BUY MKT</span><span class="hxt-lbl" id="hxtLbl">Trade Now</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
         <a href="#journal" class="hx-btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Free Resources</span></a>
       </div>
       <div class="hx-stats">6+ yrs in markets · GC/ES primary · 80x funded accounts · copy trading tech</div>
@@ -5510,6 +5534,59 @@
   document.getElementById('a2hsX').addEventListener('click', function () { close(7); });
   window.addEventListener('appinstalled', function () { close(3650); });
   if (!standalone && !snoozed) setTimeout(show, 2500);
+})();
+</script>
+<script>
+/* TRADE NOW button: running candles + live price + magnet + spotlight + fill burst */
+(function(){
+  var btn=document.getElementById('hxTrade'); if(!btn) return;
+  var cv=btn.querySelector('.hxt-cv'), ctx=cv.getContext('2d'), px=document.getElementById('hxtPx'), side=document.getElementById('hxtSide'), lbl=document.getElementById('hxtLbl'), src=document.getElementById('hxC');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches, fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var W=0,H=0,dpr=1, C=[], last=0, prog=0, hot=false, vis=true, lastPx=null;
+  function size(){ dpr=Math.min(2,window.devicePixelRatio||1); W=btn.offsetWidth; H=btn.offsetHeight; cv.width=W*dpr; cv.height=H*dpr; }
+  function seed(){ C=[]; var p=50; for(var i=0;i<40;i++){ var o=p, c=o+(Math.random()-.47)*6; C.push({o:o,c:c,h:Math.max(o,c)+Math.random()*3,l:Math.min(o,c)-Math.random()*3}); p=c; } }
+  function push(){ var o=C[C.length-1].c, c=o+(Math.random()-.47)*6; C.push({o:o,c:c,h:Math.max(o,c)+Math.random()*3,l:Math.min(o,c)-Math.random()*3}); if(C.length>60) C.shift(); }
+  function draw(t){
+    var dt=Math.min(60,t-(last||t)); last=t; prog+=dt/(hot?220:720); while(prog>=1){ prog-=1; push(); }
+    var cur=C[C.length-1]; cur.c+=(Math.random()-.5)*(hot?1.6:.7); cur.h=Math.max(cur.h,cur.c); cur.l=Math.min(cur.l,cur.c);
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var cw=Math.max(9,H/5), n=Math.ceil(W/cw)+2, vis_=C.slice(-n), hi=-1e9, lo=1e9; vis_.forEach(function(k){ hi=Math.max(hi,k.h); lo=Math.min(lo,k.l); });
+    var pad=H*.14, y=function(v){ return pad+(hi-v)/(hi-lo||1)*(H-2*pad); }, x0=W-(vis_.length-1+prog)*cw;
+    vis_.forEach(function(k,i){ var x=x0+i*cw, up=k.c>=k.o, live=i===vis_.length-1;
+      ctx.fillStyle=ctx.strokeStyle=live?'rgba(255,255,255,.95)':(up?'rgba(255,244,230,.42)':'rgba(10,7,16,.24)');
+      ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(x,y(k.h)); ctx.lineTo(x,y(k.l)); ctx.stroke();
+      var a=y(Math.max(k.o,k.c)), b=y(Math.min(k.o,k.c)); ctx.fillRect(x-cw*.3,a,cw*.6,Math.max(1.5,b-a)); });
+    var ly=y(cur.c); ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(10,7,16,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,ly); ctx.lineTo(W,ly); ctx.stroke(); ctx.setLineDash([]);
+    if(!still && vis && !document.hidden) requestAnimationFrame(draw); else last=0;
+  }
+  function loop(){ if(!still) requestAnimationFrame(draw); else draw(0); }
+  size(); seed(); loop();
+  window.addEventListener('resize', size);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!vis){ vis=true; loop(); } vis=v; }).observe(btn);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && vis) loop(); });
+  // live price chip, mirrored from the hero chart legend
+  setInterval(function(){ var v=src&&src.textContent.trim(); if(!v||v.indexOf('-')===0) return; var f=parseFloat(v.replace(/,/g,''));
+    if(lastPx!==null&&f!==lastPx){ px.className=f>lastPx?'up':'dn'; } lastPx=f; px.textContent=v+(px.className==='dn'?' \u25BC':' \u25B2'); }, 500);
+  // magnet + spotlight (mouse only)
+  if(fine && !still){
+    btn.addEventListener('pointerenter', function(){ hot=true; });
+    btn.addEventListener('pointermove', function(e){ var r=btn.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+      btn.style.setProperty('--mx', mx+'px'); btn.style.setProperty('--my', my+'px');
+      btn.style.setProperty('--tx', ((mx/r.width)-.5)*14+'px'); btn.style.setProperty('--ty', ((my/r.height)-.5)*10+'px'); });
+    btn.addEventListener('pointerleave', function(){ hot=false; btn.style.setProperty('--tx','0px'); btn.style.setProperty('--ty','0px'); });
+  }
+  // click: burst + FILLED stamp, then open the desk
+  function burst(cx,cy){ if(still) return; var cols=['#FDE047','#FFFFFF','#F97316','#C084FC'];
+    for(var i=0;i<22;i++){ var s=document.createElement('i'), a=Math.random()*Math.PI*2, d=60+Math.random()*130; s.className='hxt-spark';
+      s.style.left=cx+'px'; s.style.top=cy+'px'; s.style.background=cols[i%4]; s.style.setProperty('--dx',Math.cos(a)*d+'px'); s.style.setProperty('--dy',Math.sin(a)*d+'px'); s.style.setProperty('--r',(Math.random()*540)+'deg');
+      if(i%3===0){ s.style.width='12px'; s.style.height='3px'; } document.body.appendChild(s); setTimeout(s.remove.bind(s),800); }
+    var r=document.createElement('i'); r.className='hxt-ring'; r.style.left=cx+'px'; r.style.top=cy+'px'; document.body.appendChild(r); setTimeout(r.remove.bind(r),650); }
+  var busy=false;
+  btn.addEventListener('click', function(e){ if(busy) return; busy=true; var r=btn.getBoundingClientRect();
+    burst(e.clientX||r.left+r.width/2, e.clientY||r.top+r.height/2);
+    btn.classList.add('filled'); lbl.textContent='Filled \u2713'; side.textContent=lastPx?'@ '+px.textContent.replace(/ [\u25B2\u25BC]/,''):'FILLED';
+    setTimeout(function(){ if(typeof openDesk==='function') openDesk(); }, still?0:420);
+    setTimeout(function(){ btn.classList.remove('filled'); lbl.textContent='Trade Now'; side.textContent='BUY MKT'; busy=false; }, 1600); });
 })();
 </script>
 </body>
