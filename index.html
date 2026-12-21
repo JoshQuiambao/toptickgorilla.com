@@ -878,13 +878,25 @@
   .qz-grid i { width:22px; height:22px; border-radius:5px; }
   .qz-grid i.ok { background:var(--green); } .qz-grid i.no { background:var(--red); }
   .qz-rank { font-family:'Anton',sans-serif; font-size:30px; color:var(--gold); margin-top:12px; text-transform:uppercase; }
-  .qz-card-modal { position:fixed; inset:0; z-index:1200; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,3,10,.86); backdrop-filter:blur(6px); }
+  .qz-card-modal { position:fixed; inset:0; z-index:100000; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(5,3,10,.86); backdrop-filter:blur(6px); }
   .qz-card-modal[hidden] { display:none; }
   .qz-card-box { position:relative; width:min(360px,100%); text-align:center; }
   .qz-card-box img { display:block; width:100%; height:auto; max-height:68vh; object-fit:contain; border-radius:16px; border:1px solid #2E2340; box-shadow:0 20px 60px rgba(0,0,0,.6); -webkit-touch-callout:default; }
   .qz-card-box p { margin:14px 0 12px; font-size:14px; color:var(--text); }
   .qz-card-act { display:flex; gap:10px; justify-content:center; }
   .qz-card-act .qz-btn { text-decoration:none; }
+  .qz-card-stage { position:relative; }
+  .qz-card-stage canvas { display:block; height:min(62vh,600px); width:auto; max-width:100%; aspect-ratio:9/16; margin:0 auto; border-radius:16px; border:1px solid #2E2340; box-shadow:0 20px 60px rgba(0,0,0,.6); cursor:pointer; background:#0A0710; }
+  .qz-card-rec { position:absolute; top:10px; left:10px; padding:4px 8px; border-radius:6px; background:rgba(10,7,16,.8); color:#F97316; font:700 11px 'JetBrains Mono',monospace; letter-spacing:.06em; }
+  .qz-card-rec::before { content:''; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:#F97316; animation:qzBlink 1s infinite; }
+  @keyframes qzBlink { 50% { opacity:.2; } }
+  .qz-card-msg { min-height:2.6em; }
+  .qz-card-act .qz-btn { margin-top:0; flex:1; padding:0 12px; }
+  .qz-card-act .qz-btn:disabled { opacity:.55; cursor:wait; }
+  .qz-card-copy { margin-top:10px; background:none; border:0; color:var(--muted,#9A8FB0); font:inherit; font-size:13px; text-decoration:underline; cursor:pointer; }
+  .qz-btn.qz-hot { background:linear-gradient(90deg,#8B4FD0,#C084FC,#F97316); color:#0A0710; animation:qzHot 1.6s ease-in-out infinite; }
+  @keyframes qzHot { 50% { box-shadow:0 0 0 6px rgba(192,132,252,.25),0 0 28px rgba(192,132,252,.55); } }
+  @media (prefers-reduced-motion:reduce){ .qz-btn.qz-hot,.qz-card-rec::before { animation:none; } }
   .qz-card-x { position:absolute; top:-14px; right:-10px; width:36px; height:36px; border-radius:50%; border:1px solid #2E2340; background:#0E0A16; color:var(--white); font-size:16px; cursor:pointer; z-index:1; }
   .qz-endtext { max-width:480px; margin:8px auto 0; font-size:15px; line-height:1.6; color:var(--text); }
   .qz-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
@@ -4244,7 +4256,7 @@
     $('qEndRank').textContent=rank;
     $('qEndText').textContent='Day streak: '+S.streak+'. A new Daily 10 drops at midnight ET. Keep going in Endless or Blitz.';
     var g=$('qEndGrid'); g.innerHTML=''; G.res.forEach(function(ok){ var i=document.createElement('i'); i.className=ok?'ok':'no'; g.appendChild(i); }); g.hidden=false;
-    $('qEndShare').hidden=false; $('qEndMain').textContent='Play Endless'; $('qEndMain').onclick=function(){ setMode('endless'); };
+    var sb=$('qEndShare'); sb.hidden=false; sb.textContent=sc>=7?'Post my win to your story':'Share my story card'; sb.classList.toggle('qz-hot',sc>=7); $('qEndMain').textContent='Play Endless'; $('qEndMain').onclick=function(){ setMode('endless'); };
     reward(sc);
     tickCountdown();
   }
@@ -4314,62 +4326,191 @@
         m.className='qz-msg err'; m.innerHTML='That didn\u2019t go through. <a href="'+mail+'">Tap here to email me your claim instead</a>.';
       });
   });
-  // ---- Shareable score card: a 1080x1920 story image drawn on a canvas ----
-  function cardFonts(){ return document.fonts && document.fonts.load ? Promise.all(['400 120px Anton','700 40px "JetBrains Mono"','500 40px "DM Sans"'].map(function(f){ return document.fonts.load(f).catch(function(){}); })) : Promise.resolve(); }
+  // ---- Story card: a 1080x1920 Instagram story, animated (video) or still (PNG) ----
+  var SC={PUR:'#C084FC',PUR2:'#8B4FD0',ORA:'#F97316',YEL:'#FDE047',WHITE:'#F0EAFB',MUT:'#9A8FB0',BG:'#0A0710'};
+  var LADDER=[['PAPER TRADER','0\u20134',SC.ORA],['IN EVALUATION','5\u20137',SC.YEL],['FUNDED TRADER','8\u20139',SC.PUR],['TOP TICK GORILLA','10/10',SC.PUR]];
+  var STORY_T=10.5, T_ROW=0.7, T_GAP=0.38, T_RANK=4.8, T_BLAST=5.6, T_CTA=6.4;
+  function cardFonts(){ return document.fonts && document.fonts.load ? Promise.all(['400 120px Anton','700 40px "JetBrains Mono"','500 40px "DM Sans"','700 40px "DM Sans"'].map(function(f){ return document.fonts.load(f).catch(function(){}); })) : Promise.resolve(); }
   function loadImg(src){ return new Promise(function(ok){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=function(){ ok(null); }; i.src=src; }); }
-  function drawCard(sc,res,streak,rank,date){
-    return Promise.all([cardFonts(),loadImg('icons/badge-256.png')]).then(function(r){
-      var logo=r[1], W=1080, H=1920, c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d');
-      var PUR='#C084FC', ORA='#F97316', WHITE='#F0EAFB', MUT='#9A8FB0';
-      x.fillStyle='#0A0710'; x.fillRect(0,0,W,H);
-      var g=x.createRadialGradient(W*.8,H*.18,0,W*.8,H*.18,900); g.addColorStop(0,'rgba(249,115,22,.30)'); g.addColorStop(1,'rgba(249,115,22,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
-      g=x.createRadialGradient(W*.1,H*.85,0,W*.1,H*.85,900); g.addColorStop(0,'rgba(192,132,252,.26)'); g.addColorStop(1,'rgba(192,132,252,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
-      x.strokeStyle='rgba(240,234,251,.04)'; x.lineWidth=2; for(var gx=0;gx<W;gx+=90){ x.beginPath(); x.moveTo(gx,0); x.lineTo(gx,H); x.stroke(); } for(var gy=0;gy<H;gy+=90){ x.beginPath(); x.moveTo(0,gy); x.lineTo(W,gy); x.stroke(); }
-      function candle(cx,cy,w,h,bull,ang,alpha){ var col=bull?[PUR,'#8B4FD0','#E2C4FF']:[ORA,'#B4500C','#FFB27A'], d=w*.45; x.save(); x.translate(cx,cy); x.rotate(ang); x.globalAlpha=alpha;
-        x.strokeStyle=col[0]; x.lineWidth=Math.max(2,w*.12); x.beginPath(); x.moveTo(d*.4,-h*.85); x.lineTo(d*.4,h*.8); x.stroke();
-        x.fillStyle=col[1]; x.beginPath(); x.moveTo(w/2,-h/2); x.lineTo(w/2+d,-h/2-d*.6); x.lineTo(w/2+d,h/2-d*.6); x.lineTo(w/2,h/2); x.fill();
-        x.fillStyle=col[2]; x.beginPath(); x.moveTo(-w/2,-h/2); x.lineTo(-w/2+d,-h/2-d*.6); x.lineTo(w/2+d,-h/2-d*.6); x.lineTo(w/2,-h/2); x.fill();
-        x.fillStyle=col[0]; x.fillRect(-w/2,-h/2,w,h); x.restore(); }
-      [[930,250,70,300,1,.18,.9],[1010,560,40,160,0,.25,.7],[820,130,28,110,1,.1,.5],[110,1560,80,330,0,-.2,.9],[60,1250,40,150,1,-.25,.6],[250,1760,30,120,1,-.1,.5],[980,1700,54,220,1,.22,.8],[140,330,36,140,0,-.15,.55]].forEach(function(a){ candle(a[0],a[1],a[2],a[3],a[4],a[5],a[6]); });
-      x.globalAlpha=1; x.textAlign='center';
-      if(logo){ x.save(); x.beginPath(); x.arc(W/2,300,110,0,Math.PI*2); x.clip(); x.drawImage(logo,W/2-110,190,220,220); x.restore(); }
-      x.font='400 64px Anton, Impact, sans-serif'; var w1=x.measureText('TOPTICK').width, w2=x.measureText('GORILLA').width;
-      x.textAlign='left'; x.fillStyle=WHITE; x.fillText('TOPTICK',W/2-(w1+w2)/2,500); x.fillStyle=ORA; x.fillText('GORILLA',W/2-(w1+w2)/2+w1,500); x.textAlign='center';
-      x.fillStyle=MUT; x.font='700 34px "JetBrains Mono", monospace'; x.fillText('DAILY 10  \u00b7  '+date,W/2,610);
-      x.font='400 360px Anton, Impact, sans-serif'; var big=String(sc), bw=x.measureText(big).width; x.font='400 160px Anton, Impact, sans-serif'; var sw=x.measureText('/10').width;
-      x.textAlign='left'; x.fillStyle=WHITE; x.font='400 360px Anton, Impact, sans-serif'; x.fillText(big,W/2-(bw+sw+8)/2,990);
-      x.fillStyle=ORA; x.font='400 160px Anton, Impact, sans-serif'; x.fillText('/10',W/2-(bw+sw+8)/2+bw+8,990); x.textAlign='center';
-      // the 10 answers as candles: purple = right, orange = missed
-      var n=res.length, gap=22, cw=58, total=n*cw+(n-1)*gap, x0=W/2-total/2;
-      res.forEach(function(ok,i){ var cx=x0+i*(cw+gap)+cw/2, top=ok?1080:1130, h=ok?150:100; x.fillStyle=ok?PUR:ORA; x.fillRect(cx-2,top-28,4,h+56); x.fillRect(cx-cw/2,top,cw,h); });
-      x.fillStyle=WHITE; x.font='400 92px Anton, Impact, sans-serif'; x.fillText(rank.toUpperCase(),W/2,1420);
-      x.fillStyle=ORA; x.font='700 40px "JetBrains Mono", monospace'; x.fillText('\uD83D\uDD25 '+streak+'-DAY STREAK',W/2,1500);
-      x.fillStyle=WHITE; x.font='500 46px "DM Sans", sans-serif'; x.fillText('Think you can beat it?',W/2,1660);
-      x.fillStyle=PUR; x.font='700 44px "JetBrains Mono", monospace'; x.fillText('toptickgorilla.com',W/2,1730);
-      return c;
+  function cl(t){ return t<0?0:t>1?1:t; }
+  function ease(t){ t=cl(t); return 1-Math.pow(1-t,3); }
+  function back(t){ t=cl(t); var s=1.9; return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2); }
+  function rngS(seed){ return function(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
+  function rankIdx(sc){ return sc===10?3:sc>=8?2:sc>=5?1:0; }
+  function storyData(){
+    var res=G.res.slice(0,10), sc=res.filter(Boolean).length, hard=0, hardHit=0;
+    var rows=res.map(function(ok,i){ var q=G.set&&G.set[i]||{}; if(q.d===3){ hard++; if(ok) hardHit++; } return {cat:CATS[q.cat]||'Markets',d:q.d||2,ok:ok}; });
+    var D={sc:sc,res:res,rows:rows,date:G.date,streak:S.streak||1,ri:rankIdx(sc),win:sc>=7,hard:hard,hardHit:hardHit};
+    var r=rngS(sc*977+(+String(G.date).replace(/\D/g,'')%9973)); D.burst=[];
+    for(var k=0;k<56;k++){ var a=r()*Math.PI*2, v=420+r()*1200; D.burst.push({vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8-420,w:12+r()*22,h:0,bull:r()<.6,spin:(r()-.5)*7,z:.3+r()*1.3,a0:r()*6}); D.burst[k].h=D.burst[k].w*(2.2+r()*1.8); }
+    return D;
+  }
+  function candle3(x,cx,cy,w,h,bull,ang,alpha){
+    var col=bull?[SC.PUR,'#8B4FD0','#E2C4FF']:[SC.ORA,'#B4500C','#FFB27A'], d=w*.45; x.save(); x.translate(cx,cy); x.rotate(ang); x.globalAlpha=alpha;
+    x.strokeStyle=col[0]; x.lineWidth=Math.max(2,w*.12); x.beginPath(); x.moveTo(d*.4,-h*.85); x.lineTo(d*.4,h*.8); x.stroke();
+    x.fillStyle=col[1]; x.beginPath(); x.moveTo(w/2,-h/2); x.lineTo(w/2+d,-h/2-d*.6); x.lineTo(w/2+d,h/2-d*.6); x.lineTo(w/2,h/2); x.fill();
+    x.fillStyle=col[2]; x.beginPath(); x.moveTo(-w/2,-h/2); x.lineTo(-w/2+d,-h/2-d*.6); x.lineTo(w/2+d,-h/2-d*.6); x.lineTo(w/2,-h/2); x.fill();
+    x.fillStyle=col[0]; x.fillRect(-w/2,-h/2,w,h); x.restore();
+  }
+  function rrect(x,X,Y,w,h,r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
+  function fit(x,txt,size,maxW,font){ x.font=font.replace('#',size); var w=x.measureText(txt).width; if(w>maxW){ x.font=font.replace('#',Math.floor(size*maxW/w)); } }
+  function lock(x,cx,cy,s,col,open){ x.save(); x.strokeStyle=col; x.fillStyle=col; x.lineWidth=s*.16; x.beginPath(); x.arc(cx+(open?s*.35:0),cy-s*.35,s*.32,Math.PI,open?Math.PI*1.9:0); if(!open) x.lineTo(cx+s*.32,cy-s*.1); x.stroke(); rrect(x,cx-s*.45,cy-s*.12,s*.9,s*.7,s*.1); x.fill(); x.restore(); }
+  // Draws frame t (seconds) of the story. t>=STORY_T is the finished still.
+  function paintStory(x,D,t,logo){
+    var W=1080, H=1920, fin=t>=STORY_T, ri=D.ri;
+    x.setTransform(1,0,0,1,0,0); x.globalAlpha=1; x.fillStyle=SC.BG; x.fillRect(0,0,W,H);
+    var g=x.createRadialGradient(W*.85,H*.12,0,W*.85,H*.12,900); g.addColorStop(0,'rgba(249,115,22,.26)'); g.addColorStop(1,'rgba(249,115,22,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    g=x.createRadialGradient(W*.1,H*.8,0,W*.1,H*.8,950); g.addColorStop(0,'rgba(192,132,252,.24)'); g.addColorStop(1,'rgba(192,132,252,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(240,234,251,.035)'; x.lineWidth=2; for(var gx=0;gx<W;gx+=90){ x.beginPath(); x.moveTo(gx,0); x.lineTo(gx,H); x.stroke(); } for(var gy=0;gy<H;gy+=90){ x.beginPath(); x.moveTo(0,gy); x.lineTo(W,gy); x.stroke(); }
+    var tt=fin?0:t;
+    [[1010,520,40,160,0,.25,.35],[60,1180,40,150,1,-.25,.35],[1030,1250,34,130,1,.2,.3],[40,560,30,120,0,-.15,.3],[990,1860,54,220,1,.22,.4],[80,1880,60,240,0,-.2,.4]].forEach(function(a,i){ var y=((a[1]-tt*(22+i*6))%H+H)%H; candle3(x,a[0],y,a[2],a[3],a[4],a[5]+Math.sin(tt*.8+i)*.05,a[6]); });
+    x.globalAlpha=1;
+    // camera shake on the rank stamp and the blast
+    var sh=0; if(!fin){ if(t>T_RANK+.12&&t<T_RANK+.4) sh=14*(1-(t-T_RANK-.12)/.28); if(D.win&&t>T_BLAST&&t<T_BLAST+.45) sh=26*(1-(t-T_BLAST)/.45); }
+    x.save(); if(sh) x.translate(Math.sin(t*90)*sh,Math.cos(t*77)*sh);
+    // header
+    var ha=fin?1:ease(t/.5); x.globalAlpha=ha;
+    if(logo){ x.save(); x.beginPath(); x.arc(118,180,54,0,Math.PI*2); x.clip(); x.drawImage(logo,64,126,108,108); x.restore(); }
+    x.textAlign='left'; x.font='400 58px Anton, Impact, sans-serif'; x.fillStyle=SC.WHITE; x.fillText('TOPTICK',196,180); var w1=x.measureText('TOPTICK').width; x.fillStyle=SC.ORA; x.fillText('GORILLA',196+w1,180);
+    x.font='700 24px "JetBrains Mono", monospace'; x.fillStyle=SC.MUT; x.fillText('DAILY 10  \u00b7  MARKETS QUIZ',198,222);
+    x.textAlign='right'; x.font='700 28px "JetBrains Mono", monospace'; x.fillStyle=SC.WHITE; x.fillText(D.date,1016,180);
+    x.font='700 24px "JetBrains Mono", monospace'; x.fillStyle=SC.ORA; x.fillText(D.streak+'-DAY STREAK',1016,222);
+    // prize slot: locked until the reveal
+    var revealed=fin||t>=T_BLAST, pa=fin?1:ease((t-.3)/.5); x.globalAlpha=pa;
+    if(D.win&&revealed){
+      var k=fin?1:back((t-T_BLAST)/.45), sc2=fin?1:(.4+.6*k);
+      x.save(); x.translate(540,352); x.rotate(-.035); x.scale(sc2,sc2);
+      g=x.createLinearGradient(-470,0,470,0); g.addColorStop(0,SC.PUR2); g.addColorStop(.55,SC.PUR); g.addColorStop(1,SC.ORA);
+      x.shadowColor='rgba(192,132,252,.8)'; x.shadowBlur=60; rrect(x,-470,-84,940,168,22); x.fillStyle=g; x.fill(); x.shadowBlur=0;
+      x.lineWidth=4; x.strokeStyle=SC.YEL; x.stroke();
+      lock(x,-400,8,64,SC.BG,true);
+      x.textAlign='left'; x.fillStyle=SC.BG; x.font='700 28px "JetBrains Mono", monospace'; x.fillText('UNLOCKED  \u00b7  I WON A',-330,-22);
+      fit(x,'FREE LIVE TRADING SESSION',62,770,'400 #px Anton, Impact, sans-serif'); x.fillText('FREE LIVE TRADING SESSION',-330,48);
+      x.restore();
+    } else {
+      x.save(); x.translate(540,352); x.setLineDash([14,10]); x.lineWidth=3; x.strokeStyle='rgba(240,234,251,.28)'; rrect(x,-470,-78,940,156,22); x.stroke(); x.setLineDash([]);
+      x.fillStyle='rgba(240,234,251,.04)'; x.fill();
+      var wob=(!fin&&D.win&&t>T_BLAST-.7)?Math.sin(t*70)*6*(t-T_BLAST+.7):0;
+      lock(x,-400+wob,8,60,SC.MUT,false);
+      x.textAlign='left'; x.fillStyle=SC.MUT; x.font='700 26px "JetBrains Mono", monospace'; x.fillText('LOCKED  \u00b7  SCORE 7/10 TO WIN',-330,-20);
+      x.fillStyle=SC.WHITE; fit(x,'A FREE LIVE TRADING SESSION',56,770,'400 #px Anton, Impact, sans-serif'); x.fillText('A FREE LIVE TRADING SESSION',-330,46);
+      if(!D.win&&(fin||t>=T_BLAST)){ var m=fin?1:back((t-T_BLAST)/.4); x.save(); x.translate(330,-62); x.rotate(.12); x.scale(m,m); x.globalAlpha=pa*(fin?1:cl((t-T_BLAST)/.15));
+        rrect(x,-130,-30,260,60,10); x.fillStyle=SC.ORA; x.fill(); x.fillStyle=SC.BG; x.textAlign='center'; x.font='400 38px Anton, Impact, sans-serif'; x.fillText('MISSED BY '+(7-D.sc),0,14); x.restore(); }
+      x.restore();
+    }
+    x.globalAlpha=1;
+    // score, ticking up as answers land
+    var shown=0; D.rows.forEach(function(r,i){ if(r.ok&&(fin||t>=T_ROW+i*T_GAP+.22)) shown++; });
+    x.globalAlpha=fin?1:ease((t-.4)/.5); x.textAlign='left';
+    x.font='400 300px Anton, Impact, sans-serif'; var big=String(shown), bw=x.measureText(big).width; x.font='400 120px Anton, Impact, sans-serif'; var sw=x.measureText('/10').width;
+    var sx=330-(bw+sw+10)/2; x.fillStyle=SC.WHITE; x.font='400 300px Anton, Impact, sans-serif'; x.fillText(big,sx,760); x.fillStyle=SC.ORA; x.font='400 120px Anton, Impact, sans-serif'; x.fillText('/10',sx+bw+10,760);
+    x.fillStyle=SC.MUT; x.font='700 24px "JetBrains Mono", monospace'; x.fillText('SCORE',sx+6,522);
+    // rank stamp
+    if(fin||t>=T_RANK){ var st=fin?1:cl((t-T_RANK)/.22), ss=fin?1:1+1.6*(1-ease(st)), rk=LADDER[ri], words=rk[0].split(' '), l1=words.length>2?words.slice(0,2).join(' '):words[0], l2=words.length>2?words[2]:words.slice(1).join(' ');
+      x.save(); x.translate(800,612); x.rotate(-.13); x.scale(ss,ss); x.globalAlpha=fin?1:Math.min(1,st*1.6);
+      x.lineWidth=7; x.strokeStyle=rk[2]; rrect(x,-180,-110,360,220,18); x.stroke(); x.lineWidth=2; rrect(x,-166,-96,332,192,12); x.stroke();
+      x.fillStyle=rk[2]; x.textAlign='center'; x.font='700 22px "JetBrains Mono", monospace'; x.fillText('RANK',0,-56);
+      fit(x,l1,64,300,'400 #px Anton, Impact, sans-serif'); x.fillText(l1,0,10); fit(x,l2,64,300,'400 #px Anton, Impact, sans-serif'); x.fillText(l2,0,76); x.restore(); }
+    x.globalAlpha=1;
+    // the tape: one row per question
+    x.textAlign='left'; x.globalAlpha=fin?1:ease((t-.5)/.4); x.fillStyle=SC.MUT; x.font='700 22px "JetBrains Mono", monospace'; x.fillText('THE TAPE  \u00b7  10 QUESTIONS',64,836);
+    x.textAlign='right'; x.fillText('HIT / MISS',1016,836); x.globalAlpha=1;
+    D.rows.forEach(function(r,i){ var t0=T_ROW+i*T_GAP, p=fin?1:ease((t-t0)/.35); if(p<=0) return; var y=856+i*48, off=(1-p)*420;
+      x.save(); x.globalAlpha=p; x.translate(off,0);
+      rrect(x,56,y,968,42,10); x.fillStyle=r.ok?'rgba(192,132,252,.09)':'rgba(249,115,22,.07)'; x.fill();
+      x.fillStyle=r.ok?SC.PUR:SC.ORA; x.fillRect(56,y,6,42);
+      x.textAlign='left'; x.fillStyle=SC.MUT; x.font='700 22px "JetBrains Mono", monospace'; x.fillText('Q'+(i<9?'0':'')+(i+1),80,y+29);
+      x.fillStyle=SC.WHITE; x.font='700 27px "DM Sans", sans-serif'; x.fillText(r.cat,150,y+30);
+      x.font='700 20px "JetBrains Mono", monospace'; x.fillStyle=r.d===3?SC.YEL:r.d===1?SC.MUT:SC.WHITE; x.fillText(['','EASY','MEDIUM','HARD'][r.d]||'',600,y+28);
+      for(var pp=0;pp<3;pp++){ x.fillStyle=pp<r.d?(r.d===3?SC.YEL:SC.WHITE):'rgba(240,234,251,.15)'; x.fillRect(720+pp*16,y+15,10,12); }
+      var gp=fin?1:ease((t-t0-.15)/.3), cx=880, top=r.ok?y+8:y+16, h=(r.ok?26:18)*gp; x.fillStyle=r.ok?SC.PUR:SC.ORA; x.fillRect(cx-1.5,y+4,3,34*gp); x.fillRect(cx-10,r.ok?top+(26-h):top,20,h);
+      x.textAlign='right'; x.font='700 24px "JetBrains Mono", monospace'; x.fillStyle=r.ok?SC.PUR:SC.ORA; x.fillText(r.ok?'HIT':'MISS',1006,y+29);
+      x.restore(); });
+    // rank ladder
+    var la=fin?1:ease((t-T_RANK+.2)/.4); x.globalAlpha=la;
+    var L0=120, L1=960, LY=1444, step=(L1-L0)/3; x.textAlign='left'; x.fillStyle=SC.MUT; x.font='700 22px "JetBrains Mono", monospace'; x.fillText('RANK LADDER',64,1380);
+    x.lineWidth=6; x.strokeStyle='rgba(240,234,251,.14)'; x.beginPath(); x.moveTo(L0,LY); x.lineTo(L1,LY); x.stroke();
+    var pos=fin?ri:ri*ease((t-T_RANK)/.7), mx=L0+pos*step; g=x.createLinearGradient(L0,0,L1,0); g.addColorStop(0,SC.ORA); g.addColorStop(.4,SC.YEL); g.addColorStop(1,SC.PUR); x.strokeStyle=g; x.beginPath(); x.moveTo(L0,LY); x.lineTo(mx,LY); x.stroke();
+    LADDER.forEach(function(rk,i){ var rx=L0+i*step, on=i<=pos+.01; x.beginPath(); x.arc(rx,LY,13,0,Math.PI*2); x.fillStyle=on?rk[2]:'#2A2138'; x.fill();
+      x.textAlign=i===0?'left':i===3?'right':'center'; var lx=i===0?L0-20:i===3?L1+20:rx; x.fillStyle=i===ri?SC.WHITE:SC.MUT; x.font='700 19px "JetBrains Mono", monospace'; x.fillText(rk[0],lx,LY+44); x.fillStyle=SC.MUT; x.font='500 18px "JetBrains Mono", monospace'; x.fillText(rk[1],lx,LY+68); });
+    x.save(); x.shadowColor=SC.PUR; x.shadowBlur=30; x.beginPath(); x.arc(mx,LY,22,0,Math.PI*2); x.fillStyle=SC.WHITE; x.fill(); x.restore();
+    x.beginPath(); x.arc(mx,LY,13,0,Math.PI*2); x.fillStyle=SC.PUR; x.fill();
+    x.textAlign='center'; x.fillStyle=SC.WHITE; x.font='700 20px "JetBrains Mono", monospace'; x.fillText('YOU',Math.max(L0+10,Math.min(L1-10,mx)),LY-34);
+    x.globalAlpha=1;
+    // CTA: the hook for whoever is watching the story
+    var ca=fin?1:ease((t-T_CTA)/.5); if(ca>0){ var pulse=fin?0:Math.sin((t-T_CTA)*5)*.5+.5; x.globalAlpha=ca; x.save(); x.translate(0,(1-ca)*60);
+      x.shadowColor='rgba(192,132,252,'+(.35+.45*pulse)+')'; x.shadowBlur=30+30*pulse; rrect(x,56,1556,968,210,24); x.fillStyle='#120C1C'; x.fill(); x.shadowBlur=0; x.lineWidth=3; x.strokeStyle=SC.PUR; x.stroke();
+      x.textAlign='center'; x.fillStyle=SC.WHITE; var hl=D.sc===10?'THINK YOU CAN MATCH A PERFECT 10?':'THINK YOU CAN BEAT '+D.sc+'/10?'; fit(x,hl,64,900,'400 #px Anton, Impact, sans-serif'); x.fillText(hl,540,1632);
+      x.fillStyle=SC.MUT; x.font='500 28px "DM Sans", sans-serif'; x.fillText('New Daily 10 every midnight ET  \u00b7  Score 7+ wins a free live session',540,1680);
+      x.fillStyle=SC.PUR; x.font='700 44px "JetBrains Mono", monospace'; x.fillText('toptickgorilla.com',540,1738); x.restore(); }
+    x.globalAlpha=1;
+    x.restore();
+    // the blast: candles fly out of the prize and toward the screen
+    if(D.win&&fin){ [[70,250,22,70,1,-.5],[1010,262,26,84,0,.6],[40,470,18,60,0,.4],[1040,470,20,66,1,-.3],[150,232,14,46,1,.9],[930,488,14,46,1,-.8]].forEach(function(a){ candle3(x,a[0],a[1],a[2],a[3],a[4],a[5],.95); }); }
+    if(D.win&&!fin){ var age=t-T_BLAST; if(age>0&&age<3.2){
+      if(age<.3){ x.globalAlpha=.55*(1-age/.3); x.fillStyle='#FFFFFF'; x.fillRect(0,0,W,H); }
+      D.burst.forEach(function(b){ var s=1+age*b.z, px=540+b.vx*age, py=352+b.vy*age+900*age*age, al=cl(1.5-age*.55);
+        if(py<-200||py>H+200||px<-200||px>W+200) return; candle3(x,px,py,b.w*s,b.h*s,b.bull,b.a0+b.spin*age,al); }); x.globalAlpha=1; } }
+  }
+  function storyText(D){
+    var sq=D.res.map(function(ok){ return ok?'\uD83D\uDFEA':'\uD83D\uDFE7'; }).join('');
+    return 'TopTickGorilla Daily 10 \u00b7 '+D.date+'\n'+D.sc+'/10 '+sq+'\nRank: '+LADDER[D.ri][0]+' \u00b7 '+D.streak+'-day streak'+(D.win?'\nI just won a free live trading session.':'')+'\nScore 7+ to win a free live session. Beat me: https://toptickgorilla.com/#quiz';
+  }
+  function pickType(){ if(!window.MediaRecorder||!MediaRecorder.isTypeSupported) return '';
+    var ts=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+    for(var i=0;i<ts.length;i++) if(MediaRecorder.isTypeSupported(ts[i])) return ts[i]; return ''; }
+  var story={key:'',png:null,vid:null,ext:'',busy:false,raf:0};
+  function fileOf(blob,ext,type){ try{ return new File([blob],'toptickgorilla-daily10-'+story.D.date+'.'+ext,{type:type}); }catch(e){ return null; } }
+  function sendFile(blob,ext,type,txt){
+    var f=fileOf(blob,ext,type);
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],text:txt}).catch(function(){}); return; }
+    var a=document.createElement('a'), u=URL.createObjectURL(blob); a.href=u; a.download='toptickgorilla-daily10-'+story.D.date+'.'+ext; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },60000);
+  }
+  function storyModal(){
+    var m=$('qCard'); if(m) return m;
+    m=document.createElement('div'); m.id='qCard'; m.className='qz-card-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Your story card'); m.hidden=true;
+    m.innerHTML='<div class="qz-card-box"><button type="button" class="qz-card-x" aria-label="Close">&#10005;</button><div class="qz-card-stage"><canvas width="1080" height="1920" aria-label="Animated preview of your story card"></canvas><span class="qz-card-rec" hidden></span></div>'+
+      '<p class="qz-card-msg"></p><div class="qz-card-act"><button type="button" class="qz-btn" data-k="vid">Share story video</button><button type="button" class="qz-btn qz-ghost" data-k="png">Share image</button></div><button type="button" class="qz-card-copy" data-k="txt">Copy caption</button></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('.qz-card-x')){ closeStory(); return; }
+      var b=e.target.closest('[data-k]'); if(!b||b.disabled) return; var k=b.dataset.k, txt=storyText(story.D);
+      if(k==='vid'&&story.vid){ sendFile(story.vid,story.ext,story.vid.type,txt); if(window.gtag) gtag('event','quiz_story_share',{kind:'video',score:story.D.sc}); }
+      if(k==='png'&&story.png){ sendFile(story.png,'png','image/png',txt); if(window.gtag) gtag('event','quiz_story_share',{kind:'image',score:story.D.sc}); }
+      if(k==='txt'&&navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ b.textContent='Copied!'; setTimeout(function(){ b.textContent='Copy caption'; },1600); },function(){});
     });
+    m.querySelector('canvas').addEventListener('click',function(){ if(!story.busy) playStory(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!m.hidden) closeStory(); });
+    return m;
+  }
+  function closeStory(){ var m=$('qCard'); if(m) m.hidden=true; cancelAnimationFrame(story.raf); }
+  function playStory(record){
+    var m=storyModal(), cv=m.querySelector('canvas'), x=cv.getContext('2d'), rec=null, chunks=[], type=record?pickType():'', badge=m.querySelector('.qz-card-rec'), msg=m.querySelector('.qz-card-msg'), vb=m.querySelector('[data-k=vid]');
+    cancelAnimationFrame(story.raf);
+    if(type&&cv.captureStream){ try{ rec=new MediaRecorder(cv.captureStream(30),{mimeType:type,videoBitsPerSecond:8000000}); }catch(e){ rec=null; } }
+    if(record&&!rec){ vb.hidden=true; msg.textContent='Save the image, post it to your story, then add a link sticker to toptickgorilla.com.'; }
+    if(rec){ story.busy=true; vb.disabled=true; vb.textContent='Recording\u2026'; badge.hidden=false; rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      rec.onstop=function(){ story.busy=false; badge.hidden=true; if(!chunks.length){ vb.hidden=true; return; } story.vid=new Blob(chunks,{type:type.split(';')[0]}); story.ext=/mp4/.test(type)?'mp4':'webm';
+        vb.disabled=false; vb.textContent='Share story video'; msg.textContent='Your story is ready. Post it, then add a link sticker to toptickgorilla.com. Tap the card to replay.'; };
+      rec.start(250); msg.textContent='Rendering your story video\u2026 keep this open for a few seconds.'; }
+    var t0=performance.now();
+    (function f(){ var t=(performance.now()-t0)/1000; paintStory(x,story.D,Math.min(t,STORY_T+.01),story.logo);
+      if(rec) badge.textContent='REC '+Math.min(100,Math.round(t/STORY_T*100))+'%';
+      if(t<=STORY_T) story.raf=requestAnimationFrame(f); else if(rec) setTimeout(function(){ if(rec.state!=='inactive') rec.stop(); },150); })();
   }
   function shareCard(){
-    var sc=G.res.filter(Boolean).length, rank=$('qEndRank').textContent, b=$('qEndShare'), lbl=b.textContent;
-    var sq=G.res.map(function(ok){ return ok?'\uD83D\uDFEA':'\uD83D\uDFE7'; }).join('');
-    var txt='TopTickGorilla Daily 10 \u00b7 '+G.date+'\n'+sc+'/10 '+sq+'\nStreak: '+S.streak+'\nhttps://toptickgorilla.com/#quiz';
-    b.textContent='Making your card\u2026';
-    drawCard(sc,G.res,S.streak,rank,G.date).then(function(c){
-      c.toBlob(function(blob){
-        b.textContent=lbl;
-        var file=blob && window.File ? new File([blob],'toptickgorilla-daily10-'+G.date+'.png',{type:'image/png'}) : null;
-        if(file && navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],text:txt}).catch(function(){}); return; }
-        openCard(blob ? URL.createObjectURL(blob) : c.toDataURL('image/png'), txt);
-      },'image/png');
-    }).catch(function(){ b.textContent=lbl; if(navigator.share) navigator.share({text:txt}).catch(function(){}); });
-  }
-  function openCard(url,txt){
-    var m=document.getElementById('qCard'); if(!m){ m=document.createElement('div'); m.id='qCard'; m.className='qz-card-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Your score card');
-      m.innerHTML='<div class="qz-card-box"><button type="button" class="qz-card-x" aria-label="Close">&#10005;</button><img alt="Your Daily 10 score card"><p>Press and hold the card to save it, then post it to your story.</p><div class="qz-card-act"><a class="qz-btn">Save image</a><button type="button" class="qz-btn qz-ghost">Copy text</button></div></div>';
-      document.body.appendChild(m); m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('.qz-card-x')) m.hidden=true; }); }
-    m.querySelector('img').src=url; var a=m.querySelector('a'); a.href=url; a.setAttribute('download','toptickgorilla-daily10-'+G.date+'.png');
-    var cp=m.querySelector('.qz-card-act button'); cp.textContent='Copy text'; cp.onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ cp.textContent='Copied!'; },function(){}); };
-    m.hidden=false;
+    var D=storyData(), key=D.date+':'+D.res.join(','), m=storyModal(), b=$('qEndShare');
+    m.hidden=false; m.querySelector('.qz-card-x').focus({preventScroll:true});
+    if(story.key===key&&(story.vid||story.busy)){ if(!story.busy) playStory(false); return; }
+    story.key=key; story.D=D; story.vid=null; story.png=null;
+    var vb=m.querySelector('[data-k=vid]'), pb=m.querySelector('[data-k=png]'); vb.hidden=false; pb.disabled=true;
+    m.querySelector('.qz-card-msg').textContent='Loading\u2026';
+    Promise.all([cardFonts(),loadImg('icons/badge-256.png')]).then(function(r){
+      story.logo=r[1];
+      var c=document.createElement('canvas'); c.width=1080; c.height=1920; paintStory(c.getContext('2d'),D,99,story.logo);
+      c.toBlob(function(blob){ story.png=blob; pb.disabled=!blob; },'image/png');
+      playStory(true);
+    });
+    if(window.gtag) gtag('event','quiz_story_open',{score:D.sc});
   }
   $('qEndShare').addEventListener('click',shareCard);
   root.querySelectorAll('.qz-tab').forEach(function(b){ b.addEventListener('click',function(){ setMode(b.dataset.mode); }); });
