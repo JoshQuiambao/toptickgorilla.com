@@ -1,0 +1,16 @@
+name = "ttg-paper-desk"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[vars]
+DELAY_MIN = "15"
+ORIGINS = "https://toptickgorilla.com,https://www.toptickgorilla.com"
+
+[[durable_objects.bindings]]
+name = "DESK"
+class_name = "Desk"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Desk"]

@@ -1,0 +1,247 @@
+// TopTickGorilla Paper Desk: delayed ES and Gold prices from Databento, paper accounts,
+// server-side fills (stops and targets are decided here, never by the browser) and a leaderboard.
+// One Durable Object ("desk") holds the feed buffer and the SQLite tables.
+
+const DATASET = 'GLBX.MDP3';
+export const SYMS = {
+  ES: { root: 'ES', tick: 0.25, pv: 50, maxDist: 200 },
+  GC: { root: 'GC', tick: 0.1, pv: 100, maxDist: 150 },
+};
+// 1-second bars are kept for 40 minutes; 1-minute history is refreshed every 5 minutes up to 30 minutes back,
+// so the two always overlap and the chart has no gap.
+const START = 50000, FEE = 5, MAXQ = 10, S1_WINDOW = 30 * 60e3, S1_KEEP = 40 * 60e3, M1_LOOKBACK = 4 * 3600e3;
+
+// ---------- time (US/Eastern) ----------
+const etFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export function et(ms) { const p = {}; for (const x of etFmt.formatToParts(new Date(ms))) p[x.type] = x.value; return { wd: WD.indexOf(p.weekday), h: +p.hour % 24, m: +p.minute, date: `${p.year}-${p.month}-${p.day}` }; }
+// CME Globex: Sunday 6 PM to Friday 5 PM ET, with a daily break from 5 to 6 PM.
+export function marketOpen(ms) { const e = et(ms); if (e.wd === 6) return false; if (e.wd === 5 && e.h >= 17) return false; if (e.wd === 0 && e.h < 18) return false; return e.h !== 17; }
+// The session that opens at 6 PM belongs to the next calendar day.
+export function tradeDay(ms) { return et(ms + 6 * 3600e3).date; }
+export function tradeWeek(ms) { const d = tradeDay(ms), dt = new Date(d + 'T12:00:00Z'), wd = (dt.getUTCDay() + 6) % 7; dt.setUTCDate(dt.getUTCDate() - wd); return dt.toISOString().slice(0, 10); }
+
+const snap = (x, tick) => Math.round(Math.round(x / tick) * tick * 1e6) / 1e6;
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const err = (msg, status = 400) => json({ error: msg }, status);
+async function sha256(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+const BAD = /(fuck|shit|cunt|nigg|fag|bitch|whore|slut|rape|nazi|hitler|retard|kike|spic|chink)/i;
+
+// ---------- Databento (historical HTTP API, CSV) ----------
+function pxNum(s) { const v = Number(s); return v > 1e7 ? v / 1e9 : v; }
+function tsMs(s) { return /T/.test(s) ? Date.parse(s) : Number(BigInt(s) / 1000000n); }
+export function parseCsv(txt) {
+  const lines = txt.split('\n'); if (lines.length < 2) return [];
+  const h = lines[0].trim().split(','), I = k => h.indexOf(k), it = I('ts_event'), io = I('open'), ih = I('high'), il = I('low'), ic = I('close'), iv = I('volume');
+  const out = [];
+  for (let i = 1; i < lines.length; i++) { const l = lines[i]; if (!l) continue; const c = l.split(',');
+    out.push({ t: tsMs(c[it]), o: pxNum(c[io]), h: pxNum(c[ih]), l: pxNum(c[il]), c: pxNum(c[ic]), v: +c[iv] || 0 }); }
+  out.sort((a, b) => a.t - b.t); return out;
+}
+
+export class Desk {
+  constructor(state, env) {
+    this.state = state; this.env = env; this.sql = state.storage.sql;
+    this.delay = (env.DELAY_MIN !== undefined && isFinite(+env.DELAY_MIN) ? +env.DELAY_MIN : 15) * 60e3;
+    this.feed = {}; for (const k in SYMS) this.feed[k] = { s1: [], s1End: 0, poll: 0, m1: [], m1At: 0, pending: null };
+    this.avail = { end: 0, at: 0 }; this.lastOrder = new Map();
+    this.forceOpen = env.DEV === '1' && env.FORCE_OPEN === '1'; // local testing only
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS players(id TEXT PRIMARY KEY, token TEXT UNIQUE, name TEXT UNIQUE COLLATE NOCASE, created INTEGER, balance REAL, trades INTEGER DEFAULT 0, wins INTEGER DEFAULT 0, resets INTEGER DEFAULT 0)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS positions(id INTEGER PRIMARY KEY AUTOINCREMENT, player TEXT, sym TEXT, side INTEGER, qty INTEGER, entry REAL, sl REAL, tp REAL, opened INTEGER, checked INTEGER, status TEXT, exit REAL, closed INTEGER, reason TEXT, pnl REAL, day TEXT, week TEXT)`);
+    this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_open ON positions(status, sym)`);
+    this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_player ON positions(player, id)`);
+    this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_day ON positions(day)`);
+    this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_week ON positions(week)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS regs(ip TEXT, day TEXT, n INTEGER, PRIMARY KEY(ip, day))`);
+  }
+
+  async db(path, params, post) {
+    const base = this.env.DB_BASE || 'https://hist.databento.com';
+    const init = { headers: { Authorization: 'Basic ' + btoa(this.env.DATABENTO_API_KEY + ':') }, signal: AbortSignal.timeout(path.startsWith('metadata') ? 4000 : 9000) };
+    let url = `${base}/v0/${path}`;
+    if (post) { init.method = 'POST'; init.headers['Content-Type'] = 'application/x-www-form-urlencoded'; init.body = new URLSearchParams(params).toString(); }
+    else url += '?' + new URLSearchParams(params);
+    const r = await fetch(url, init);
+    if (!r.ok) throw new Error(`${path} ${r.status} ${(await r.text()).slice(0, 200)}`);
+    return r;
+  }
+  async bars(sym, schema, start, end) {
+    if (end - start < 1000) return [];
+    const r = await this.db('timeseries.get_range', { dataset: DATASET, symbols: SYMS[sym].root + '.v.0', stype_in: 'continuous', schema, start: new Date(start).toISOString(), end: new Date(end).toISOString(), encoding: 'csv', pretty_px: 'true', pretty_ts: 'false', map_symbols: 'false' }, true);
+    return parseCsv(await r.text());
+  }
+  // The data clock: real time minus the delay, never past what Databento has published.
+  async dataEnd() {
+    const want = Date.now() - this.delay;
+    // re-check every minute, or every 10 seconds while Databento's published end is what holds us back
+    if (Date.now() - this.avail.at > (this.avail.end && this.avail.end < want ? 10e3 : 60e3)) {
+      this.avail.at = Date.now();
+      try { const j = await (await this.db('metadata.get_dataset_range', { dataset: DATASET })).json(); const e = Date.parse(j.end || (j.schema && j.schema['ohlcv-1s'] && j.schema['ohlcv-1s'].end)); if (e) this.avail = { end: e, at: Date.now() }; }
+      catch (e) { this.avail.at = Date.now(); }
+    }
+    return this.avail.end ? Math.min(want, this.avail.end) : want;
+  }
+
+  isOpen(ms) { return this.forceOpen || marketOpen(ms); }
+  fresh(sym, now) { const s = this.feed[sym].s1; return s.length && now - s[s.length - 1].t < 5 * 60e3; }
+  last(sym) { const s = this.feed[sym].s1; return s.length ? s[s.length - 1].c : null; }
+
+  ensure(sym) {
+    const f = this.feed[sym];
+    if (f.pending && Date.now() - f.pendingAt < 15000) return f.pending;
+    const gap = this.isOpen(Date.now() - this.delay) ? 2000 : 60e3;
+    if (Date.now() - f.poll < gap && f.s1End) return Promise.resolve();
+    f.pendingAt = Date.now();
+    f.pending = (async () => {
+      try {
+        const end = await this.dataEnd();
+        let start = f.s1End;
+        if (!start) {
+          start = end - S1_WINDOW;
+          // positions left open while the desk slept: walk them forward on 1-minute bars first
+          const r = this.sql.exec(`SELECT MIN(checked) m FROM positions WHERE status='open' AND sym=?`, sym).one();
+          if (r && r.m && r.m < start) this.resolve(sym, await this.bars(sym, 'ohlcv-1m', Math.max(r.m + 1, end - 3 * 86400e3), start), true);
+        }
+        const nb = await this.bars(sym, 'ohlcv-1s', start, end);
+        const lastT = f.s1.length ? f.s1[f.s1.length - 1].t : 0;
+        for (const b of nb) if (b.t > lastT) f.s1.push(b);
+        const cut = end - S1_KEEP; let k = 0; while (k < f.s1.length && f.s1[k].t < cut) k++; if (k) f.s1.splice(0, k);
+        f.s1End = end; f.poll = Date.now();
+        this.resolve(sym, nb, false);
+        if (Date.now() - f.m1At > (this.isOpen(end) ? 5 * 60e3 : 30 * 60e3)) {
+          const look = this.isOpen(end) ? M1_LOOKBACK : 3 * 86400e3;
+          const m = await this.bars(sym, 'ohlcv-1m', end - look, end - S1_WINDOW + 60e3);
+          f.m1 = m.slice(-240); f.m1At = Date.now();
+        }
+      } catch (e) { f.poll = Date.now(); f.error = String(e.message || e); console.log('feed', sym, f.error); }
+      finally { f.pending = null; }
+    })();
+    return f.pending;
+  }
+
+  // Walk open positions through new bars. If one bar touches both stop and target, the stop wins.
+  resolve(sym, bars, coarse) {
+    if (!bars.length) return;
+    const open = this.sql.exec(`SELECT * FROM positions WHERE status='open' AND sym=?`, sym).toArray();
+    for (const p of open) {
+      let done = false;
+      for (const b of bars) {
+        if (b.t <= p.checked) continue;
+        const hitS = p.side > 0 ? b.l <= p.sl : b.h >= p.sl, hitT = p.side > 0 ? b.h >= p.tp : b.l <= p.tp;
+        if (hitS) { const gapPx = p.side > 0 ? Math.min(p.sl, b.o) : Math.max(p.sl, b.o); this.close(p, gapPx, b.t, 'sl'); done = true; break; }
+        if (hitT) { this.close(p, p.tp, b.t, 'tp'); done = true; break; }
+      }
+      if (!done) this.sql.exec(`UPDATE positions SET checked=? WHERE id=?`, bars[bars.length - 1].t, p.id);
+    }
+  }
+  close(p, px, t, reason) {
+    const S = SYMS[p.sym], pnl = Math.round(((px - p.entry) * p.side * p.qty * S.pv - FEE * p.qty) * 100) / 100;
+    this.sql.exec(`UPDATE positions SET status='closed', exit=?, closed=?, reason=?, pnl=?, day=?, week=?, checked=? WHERE id=? AND status='open'`, px, t, reason, pnl, tradeDay(t), tradeWeek(t), t, p.id);
+    this.sql.exec(`UPDATE players SET balance=balance+?, trades=trades+1, wins=wins+? WHERE id=?`, pnl, pnl > 0 ? 1 : 0, p.player);
+    return pnl;
+  }
+
+  async player(req) {
+    const a = req.headers.get('authorization') || ''; const tok = a.startsWith('Bearer ') ? a.slice(7) : '';
+    if (!/^[a-f0-9]{64}$/.test(tok)) return null;
+    return this.sql.exec(`SELECT * FROM players WHERE token=?`, await sha256(tok)).toArray()[0] || null;
+  }
+  pos(row) { return { id: row.id, sym: row.sym, side: row.side, qty: row.qty, entry: row.entry, sl: row.sl, tp: row.tp, opened: row.opened, status: row.status, exit: row.exit, closed: row.closed, reason: row.reason, pnl: row.pnl }; }
+  me(pl) {
+    if (!pl) return null;
+    const open = this.sql.exec(`SELECT * FROM positions WHERE player=? AND status='open'`, pl.id).toArray().map(r => this.pos(r));
+    const recent = this.sql.exec(`SELECT * FROM positions WHERE player=? AND status='closed' ORDER BY id DESC LIMIT 15`, pl.id).toArray().map(r => this.pos(r));
+    return { name: pl.name, balance: Math.round(pl.balance * 100) / 100, start: START, trades: pl.trades, wins: pl.wins, open, recent };
+  }
+
+  async fetch(req) {
+    const url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/';
+    let body = {}; if (req.method === 'POST') { try { body = await req.json(); } catch (e) { return err('Bad request'); } }
+    try {
+      if (path === '/feed') {
+        const sym = url.searchParams.get('sym'); if (!SYMS[sym]) return err('Unknown symbol');
+        if (!this.env.DATABENTO_API_KEY) return err('Feed not configured', 503);
+        await this.ensure(sym);
+        const pl = await this.player(req); if (pl) for (const k in SYMS) if (k !== sym && this.sql.exec(`SELECT 1 FROM positions WHERE player=? AND status='open' AND sym=?`, pl.id, k).toArray().length) await this.ensure(k);
+        const f = this.feed[sym], since = +url.searchParams.get('since') || 0, now = f.s1End || (Date.now() - this.delay);
+        const pack = b => [b.t, b.o, b.h, b.l, b.c, b.v];
+        const out = { sym, now, delay: this.delay / 60e3, open: this.isOpen(now) && this.fresh(sym, now), last: this.last(sym), s1: f.s1.filter(b => b.t > since).map(pack) };
+        if (!since) out.m1 = f.m1.map(pack);
+        if (f.error && !f.s1.length) out.warn = 'feed';
+        out.me = this.me(pl ? this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one() : null);
+        return json(out);
+      }
+      if (path === '/leaderboard') {
+        const per = url.searchParams.get('period') === 'week' ? 'week' : 'day', now = Date.now() - this.delay, key = per === 'day' ? tradeDay(now) : tradeWeek(now);
+        const rows = this.sql.exec(`SELECT p.name name, ROUND(SUM(x.pnl),2) pnl, COUNT(*) n, SUM(CASE WHEN x.pnl>0 THEN 1 ELSE 0 END) w, x.player pid FROM positions x JOIN players p ON p.id=x.player WHERE x.status='closed' AND x.${per}=? GROUP BY x.player ORDER BY pnl DESC`, key).toArray();
+        const pl = await this.player(req); const mine = pl ? rows.findIndex(r => r.pid === pl.id) : -1;
+        return json({ period: per, key, total: rows.length, top: rows.slice(0, 25).map((r, i) => ({ rank: i + 1, name: r.name, pnl: r.pnl, n: r.n, w: r.w, me: !!pl && r.pid === pl.id })), mine: mine >= 0 ? { rank: mine + 1, pnl: rows[mine].pnl, n: rows[mine].n } : null });
+      }
+      if (path === '/register' && req.method === 'POST') {
+        const name = String(body.name || '').trim();
+        if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) return err('Use 3 to 16 letters, numbers or _.');
+        if (BAD.test(name)) return err('Pick a different name.');
+        if (this.sql.exec(`SELECT 1 FROM players WHERE name=?`, name).toArray().length) return err('That name is taken.');
+        const ip = req.headers.get('cf-connecting-ip') || 'x', day = tradeDay(Date.now());
+        const r = this.sql.exec(`SELECT n FROM regs WHERE ip=? AND day=?`, ip, day).toArray()[0];
+        if (r && r.n >= 5) return err('Too many new accounts from here today.', 429);
+        this.sql.exec(`INSERT INTO regs(ip,day,n) VALUES(?,?,1) ON CONFLICT(ip,day) DO UPDATE SET n=n+1`, ip, day);
+        const tok = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join('');
+        const id = crypto.randomUUID();
+        this.sql.exec(`INSERT INTO players(id,token,name,created,balance) VALUES(?,?,?,?,?)`, id, await sha256(tok), name, Date.now(), START);
+        return json({ token: tok, name });
+      }
+      // everything below needs a player
+      const pl = await this.player(req); if (!pl) return err('Sign in first', 401);
+      if (path === '/me') return json({ me: this.me(pl) });
+      if (req.method !== 'POST') return err('Not found', 404);
+      const lo = this.lastOrder.get(pl.id) || 0; if (Date.now() - lo < 800) return err('Slow down a little.', 429); this.lastOrder.set(pl.id, Date.now());
+      if (path === '/order') {
+        const sym = body.sym, S = SYMS[sym]; if (!S) return err('Unknown symbol');
+        const side = body.side === 'buy' ? 1 : body.side === 'sell' ? -1 : 0, qty = body.qty | 0, stop = +body.stop, target = +body.target;
+        if (!side) return err('Pick buy or sell.');
+        if (qty < 1 || qty > MAXQ) return err(`Size is 1 to ${MAXQ} contracts.`);
+        if (!(stop >= S.tick && stop <= S.maxDist && target >= S.tick && target <= S.maxDist)) return err('Stop and target must be between 1 tick and ' + S.maxDist + ' points away.');
+        await this.ensure(sym); const now = this.feed[sym].s1End;
+        if (!this.isOpen(now)) return err('The market is closed.');
+        if (!this.fresh(sym, now)) return err('No live prices right now. Try again in a minute.', 503);
+        if (this.sql.exec(`SELECT 1 FROM positions WHERE player=? AND sym=? AND status='open'`, pl.id, sym).toArray().length) return err('You already have a position in this market. Close it or let it play out.');
+        const px = this.last(sym), sl = snap(px - side * stop, S.tick), tp = snap(px + side * target, S.tick), t = this.feed[sym].s1[this.feed[sym].s1.length - 1].t;
+        this.sql.exec(`INSERT INTO positions(player,sym,side,qty,entry,sl,tp,opened,checked,status) VALUES(?,?,?,?,?,?,?,?,?,'open')`, pl.id, sym, side, qty, px, sl, tp, t, t);
+        const row = this.sql.exec(`SELECT * FROM positions WHERE id=last_insert_rowid()`).one();
+        return json({ pos: this.pos(row), me: this.me(this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one()) });
+      }
+      if (path === '/modify' || path === '/close') {
+        let row = this.sql.exec(`SELECT * FROM positions WHERE id=? AND player=?`, body.id | 0, pl.id).toArray()[0]; if (!row) return err('Position not found', 404);
+        await this.ensure(row.sym); row = this.sql.exec(`SELECT * FROM positions WHERE id=?`, row.id).one();
+        const S = SYMS[row.sym], px = this.last(row.sym), now = this.feed[row.sym].s1End;
+        const fresh = () => this.me(this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one());
+        if (row.status !== 'open') return json({ pos: this.pos(row), me: fresh(), note: 'Already closed' });
+        if (path === '/close') { if (!this.isOpen(now) || !this.fresh(row.sym, now)) return err('The market is closed. Your stop and target stay working.'); const t = this.feed[row.sym].s1[this.feed[row.sym].s1.length - 1].t; this.close(row, px, t, 'manual'); return json({ pos: this.pos(this.sql.exec(`SELECT * FROM positions WHERE id=?`, row.id).one()), me: fresh() }); }
+        const sl = snap(+body.sl, S.tick), tp = snap(+body.tp, S.tick);
+        if (!isFinite(sl) || !isFinite(tp)) return err('Bad prices');
+        if (row.side > 0 ? !(sl < px && tp > px) : !(sl > px && tp < px)) return err('Stop and target must stay on their side of the price.');
+        if (Math.abs(sl - px) > S.maxDist || Math.abs(tp - px) > S.maxDist) return err('Too far from the price.');
+        this.sql.exec(`UPDATE positions SET sl=?, tp=? WHERE id=?`, sl, tp, row.id);
+        return json({ pos: this.pos(this.sql.exec(`SELECT * FROM positions WHERE id=?`, row.id).one()), me: fresh() });
+      }
+      if (path === '/reset') {
+        if (this.sql.exec(`SELECT 1 FROM positions WHERE player=? AND status='open'`, pl.id).toArray().length) return err('Close your open positions first.');
+        this.sql.exec(`UPDATE players SET balance=?, trades=0, wins=0, resets=resets+1 WHERE id=?`, START, pl.id);
+        return json({ me: this.me(this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one()) });
+      }
+      return err('Not found', 404);
+    } catch (e) { console.log('desk', e.stack || e); return err('Server error', 500); }
+  }
+}
+
+export default {
+  async fetch(req, env) {
+    const origin = req.headers.get('origin') || '', allowed = (env.ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+    const ok = allowed.includes(origin) || (env.DEV === '1' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin));
+    const cors = ok ? { 'access-control-allow-origin': origin, 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-max-age': '86400', vary: 'origin' } : {};
+    if (req.method === 'OPTIONS') return new Response(null, { status: ok ? 204 : 403, headers: cors });
+    const res = await env.DESK.get(env.DESK.idFromName('desk')).fetch(req);
+    const out = new Response(res.body, res); for (const k in cors) out.headers.set(k, cors[k]); return out;
+  },
+};
