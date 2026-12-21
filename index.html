@@ -1501,6 +1501,9 @@
   .a2hs-x { flex: none; background: none; border: 0; color: #8A8296; font-size: 16px; line-height: 1; padding: 2px 6px; cursor: pointer; }
   .a2hs-txt svg.dots { width: 4px; height: 13px; }
   .a2hs-go[hidden] { display: none; }
+  .a2hs.a2hs-wrap { width: auto; left: 12px; border-radius: 16px; padding: 10px 8px 10px 10px; align-items: center; }
+  .a2hs.a2hs-wrap .a2hs-txt { flex: 1; min-width: 0; line-height: 1.4; }
+  .a2hs.a2hs-wrap .a2hs-go { white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .a2hs { transition: none; } }
 </style>
 <script>
@@ -3611,7 +3614,20 @@
   var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
   var DOTS = '<svg class="dots" viewBox="0 0 4 16" fill="currentColor" aria-label="menu"><circle cx="2" cy="2" r="1.8"/><circle cx="2" cy="8" r="1.8"/><circle cx="2" cy="14" r="1.8"/></svg>';
   var deferred = null, timer = null;
+  // In-app browsers (Instagram, TikTok, Facebook...) can't add to the Home Screen: send people to Safari/Chrome first
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|TikTok|Bytedance|Snapchat|Twitter|LinkedInApp|Pinterest|Line\//i.test(ua);
+  var appName = /Instagram/i.test(ua) ? 'Instagram' : /musical_ly|TikTok|Bytedance/i.test(ua) ? 'TikTok' : /FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua) ? 'Facebook' : /Snapchat/i.test(ua) ? 'Snapchat' : 'this app';
+  function openOut() {
+    var here = location.host + location.pathname + location.search + location.hash;
+    if (ios) location.href = 'x-safari-https://' + here;
+    else location.href = 'intent://' + here + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+  }
   function setText() {
+    if (inApp && (ios || android)) {
+      box.classList.add('a2hs-wrap'); go.hidden = false; go.textContent = 'Open';
+      txt.innerHTML = '<b>Get the TopTick app:</b> open in ' + (ios ? 'Safari' : 'Chrome') + ' first (' + (ios ? '\u2022\u2022\u2022' : DOTS) + ' &rarr; Open in browser)';
+      return;
+    }
     if (deferred) { txt.innerHTML = 'Save <b>TopTick</b> as an app'; go.hidden = false; return; }
     go.hidden = true;
     if (ios) txt.innerHTML = 'Tap ' + SHARE + ' then <b>Add to Home Screen</b>';
@@ -3632,6 +3648,7 @@
   }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (!box.hidden) setText(); });
   go.addEventListener('click', function () {
+    if (inApp && (ios || android)) { openOut(); return; }
     if (!deferred) return; deferred.prompt();
     deferred.userChoice.then(function (r) { close(r.outcome === 'accepted' ? 3650 : 7); deferred = null; });
   });
