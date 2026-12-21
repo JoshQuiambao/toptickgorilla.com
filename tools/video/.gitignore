@@ -1,0 +1,4 @@
+/voice/
+/out/
+*.parts/
+__pycache__/
