@@ -13,6 +13,8 @@ const START = 50000, FEE = 5, MAXQ = 10, S1_WINDOW = 30 * 60e3, S1_KEEP = 40 * 6
 const WIPE = 1; // leaderboard wipe version
 // longer history for the 15m-1W timeframes; hourly and daily bars are only fetched when someone asks for them
 const HIST = { m1: { schema: 'ohlcv-1m', span: 3 * DAY, every: 60e3 }, h1: { schema: 'ohlcv-1h', span: 30 * DAY, every: 10 * 60e3 }, d1: { schema: 'ohlcv-1d', span: 730 * DAY, every: 60 * 60e3 } };
+// older history, a chunk at a time, when someone scrolls the chart back (CME data on Databento starts in June 2010)
+const BACK = { m1: 2 * DAY, h1: 60 * DAY, d1: 1100 * DAY }, DATA_START = Date.UTC(2010, 5, 7);
 // 1000-tick bars are built from Databento trades, only while someone is watching that timeframe
 const TICKS = 1000, TICK_KEEP = 150, TICK_BACK = 8 * 3600e3;
 
@@ -51,7 +53,7 @@ export class Desk {
     this.state = state; this.env = env; this.sql = state.storage.sql;
     this.delay = (env.DELAY_MIN !== undefined && isFinite(+env.DELAY_MIN) ? +env.DELAY_MIN : 15) * 60e3;
     this.feed = {}; for (const k in SYMS) this.feed[k] = { s1: [], s1End: 0, poll: 0, m1: [], m1At: 0, h1: [], h1At: 0, d1: [], d1At: 0, pending: null, tk: null, tkWant: 0 };
-    this.avail = { end: 0, at: 0 }; this.lastOrder = new Map();
+    this.avail = { end: 0, at: 0 }; this.lastOrder = new Map(); this.back = new Map();
     this.forceOpen = env.DEV === '1' && env.FORCE_OPEN === '1'; // local testing only
     this.sql.exec(`CREATE TABLE IF NOT EXISTS players(id TEXT PRIMARY KEY, token TEXT UNIQUE, name TEXT UNIQUE COLLATE NOCASE, created INTEGER, balance REAL, trades INTEGER DEFAULT 0, wins INTEGER DEFAULT 0, resets INTEGER DEFAULT 0)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS positions(id INTEGER PRIMARY KEY AUTOINCREMENT, player TEXT, sym TEXT, side INTEGER, qty INTEGER, entry REAL, sl REAL, tp REAL, opened INTEGER, checked INTEGER, status TEXT, exit REAL, closed INTEGER, reason TEXT, pnl REAL, day TEXT, week TEXT)`);
@@ -59,6 +61,8 @@ export class Desk {
     this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_player ON positions(player, id)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_day ON positions(day)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS pos_week ON positions(week)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT, player TEXT, sym TEXT, side INTEGER, qty INTEGER, type TEXT, price REAL, stop REAL, target REAL, created INTEGER, checked INTEGER, status TEXT, pos INTEGER)`);
+    this.sql.exec(`CREATE INDEX IF NOT EXISTS ord_work ON orders(status, sym)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS regs(ip TEXT, day TEXT, n INTEGER, PRIMARY KEY(ip, day))`);
     // One-time wipes: bump WIPE to clear the leaderboard (finished trades) and put every account back to the start.
     this.sql.exec(`CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v INTEGER)`);
@@ -114,15 +118,15 @@ export class Desk {
         if (!start) {
           start = end - S1_WINDOW;
           // positions left open while the desk slept: walk them forward on 1-minute bars first
-          const r = this.sql.exec(`SELECT MIN(checked) m FROM positions WHERE status='open' AND sym=?`, sym).one();
-          if (r && r.m && r.m < start) this.resolve(sym, await this.bars(sym, 'ohlcv-1m', Math.max(r.m + 1, end - 3 * 86400e3), start), true);
+          const r = this.sql.exec(`SELECT MIN(m) m FROM (SELECT MIN(checked) m FROM positions WHERE status='open' AND sym=? UNION ALL SELECT MIN(checked) m FROM orders WHERE status='working' AND sym=?)`, sym, sym).one();
+          if (r && r.m && r.m < start) { const ob = await this.bars(sym, 'ohlcv-1m', Math.max(r.m + 1, end - 3 * 86400e3), start); this.fillOrders(sym, ob); this.resolve(sym, ob, true); }
         }
         const nb = await this.bars(sym, 'ohlcv-1s', start, end);
         const lastT = f.s1.length ? f.s1[f.s1.length - 1].t : 0;
         for (const b of nb) if (b.t > lastT) f.s1.push(b);
         const cut = end - S1_KEEP; let k = 0; while (k < f.s1.length && f.s1[k].t < cut) k++; if (k) f.s1.splice(0, k);
         f.s1End = end; f.poll = Date.now();
-        this.resolve(sym, nb, false);
+        this.fillOrders(sym, nb); this.resolve(sym, nb, false);
         // 1-minute history reaches at least 30 minutes back from now, so it always overlaps the 40 minutes of 1-second bars
         if (Date.now() - f.m1At > HIST.m1.every) await this.hist(sym, 'm1', end - S1_WINDOW + 60e3);
         if (Date.now() - f.tkWant < 120e3) await this.ticks(sym, end); else f.tk = null;
@@ -165,6 +169,28 @@ export class Desk {
     if (T.bars.length > TICK_KEEP) T.bars = T.bars.slice(-TICK_KEEP);
   }
 
+  // Working limit and stop orders: a limit fills at its price (or better, if the bar opens past it); a stop fills at its price,
+  // or at the open if price gaps through. The new position's stop and target are set from the fill.
+  fillOrders(sym, bars) {
+    if (!bars.length) return;
+    const S = SYMS[sym], work = this.sql.exec(`SELECT * FROM orders WHERE status='working' AND sym=?`, sym).toArray();
+    for (const o of work) {
+      let done = false;
+      for (const b of bars) {
+        if (b.t <= o.checked) continue;
+        const buy = o.side > 0, lim = o.type === 'limit';
+        const hit = lim ? (buy ? b.l <= o.price : b.h >= o.price) : (buy ? b.h >= o.price : b.l <= o.price);
+        if (!hit) continue;
+        const px = lim ? (buy ? Math.min(o.price, b.o) : Math.max(o.price, b.o)) : (buy ? Math.max(o.price, b.o) : Math.min(o.price, b.o));
+        if (this.sql.exec(`SELECT 1 FROM positions WHERE player=? AND sym=? AND status='open'`, o.player, sym).toArray().length) { this.sql.exec(`UPDATE orders SET status='cancelled', checked=? WHERE id=?`, b.t, o.id); done = true; break; }
+        const sl = snap(px - o.side * o.stop, S.tick), tp = snap(px + o.side * o.target, S.tick);
+        this.sql.exec(`INSERT INTO positions(player,sym,side,qty,entry,sl,tp,opened,checked,status) VALUES(?,?,?,?,?,?,?,?,?,'open')`, o.player, sym, o.side, o.qty, px, sl, tp, b.t, b.t);
+        const pid = this.sql.exec(`SELECT last_insert_rowid() id`).one().id;
+        this.sql.exec(`UPDATE orders SET status='filled', checked=?, pos=? WHERE id=?`, b.t, pid, o.id); done = true; break;
+      }
+      if (!done) this.sql.exec(`UPDATE orders SET checked=? WHERE id=?`, bars[bars.length - 1].t, o.id);
+    }
+  }
   // Walk open positions through new bars. If one bar touches both stop and target, the stop wins.
   resolve(sym, bars, coarse) {
     if (!bars.length) return;
@@ -197,7 +223,8 @@ export class Desk {
     if (!pl) return null;
     const open = this.sql.exec(`SELECT * FROM positions WHERE player=? AND status='open'`, pl.id).toArray().map(r => this.pos(r));
     const recent = this.sql.exec(`SELECT * FROM positions WHERE player=? AND status='closed' ORDER BY id DESC LIMIT 15`, pl.id).toArray().map(r => this.pos(r));
-    return { name: pl.name, balance: Math.round(pl.balance * 100) / 100, start: START, trades: pl.trades, wins: pl.wins, open, recent };
+    const orders = this.sql.exec(`SELECT * FROM orders WHERE player=? AND status='working' ORDER BY id`, pl.id).toArray().map(o => ({ id: o.id, sym: o.sym, side: o.side, qty: o.qty, type: o.type, price: o.price, stop: o.stop, target: o.target, created: o.created }));
+    return { name: pl.name, balance: Math.round(pl.balance * 100) / 100, start: START, trades: pl.trades, wins: pl.wins, open, recent, orders };
   }
 
   async fetch(req) {
@@ -208,7 +235,7 @@ export class Desk {
         const sym = url.searchParams.get('sym'); if (!SYMS[sym]) return err('Unknown symbol');
         if (!this.env.DATABENTO_API_KEY) return err('Feed not configured', 503);
         await this.ensure(sym);
-        const pl = await this.player(req); if (pl) for (const k in SYMS) if (k !== sym && this.sql.exec(`SELECT 1 FROM positions WHERE player=? AND status='open' AND sym=?`, pl.id, k).toArray().length) await this.ensure(k);
+        const pl = await this.player(req); if (pl) for (const k in SYMS) if (k !== sym && this.sql.exec(`SELECT 1 FROM positions WHERE player=? AND status='open' AND sym=? UNION ALL SELECT 1 FROM orders WHERE player=? AND status='working' AND sym=?`, pl.id, k, pl.id, k).toArray().length) await this.ensure(k);
         const f = this.feed[sym], since = +url.searchParams.get('since') || 0, now = f.s1End || (Date.now() - this.delay);
         const pack = b => [b.t, b.o, b.h, b.l, b.c, b.v];
         const out = { sym, now, delay: this.delay / 60e3, open: this.isOpen(now) && this.fresh(sym, now), last: this.last(sym), s1: f.s1.filter(b => b.t > since).map(pack) };
@@ -221,6 +248,16 @@ export class Desk {
       if (path === '/history') {
         const sym = url.searchParams.get('sym'), src = url.searchParams.get('src'); if (!SYMS[sym] || !HIST[src]) return err('Bad request');
         if (!this.env.DATABENTO_API_KEY) return err('Feed not configured', 503);
+        const before = +url.searchParams.get('before') || 0;
+        if (before) {
+          // one older chunk, cached so many people scrolling back costs one Databento call
+          const to = Math.min(before, Date.now()), from = Math.max(DATA_START, to - BACK[src]);
+          if (to <= DATA_START) return json({ sym, src, bars: [], done: true });
+          const key = sym + ':' + src + ':' + Math.floor(to / (src === 'm1' ? 3600e3 : DAY));
+          let bars = this.back.get(key);
+          if (!bars) { bars = (await this.bars(sym, HIST[src].schema, from, to)).map(b => [b.t, b.o, b.h, b.l, b.c, b.v]); this.back.set(key, bars); if (this.back.size > 300) this.back.delete(this.back.keys().next().value); }
+          return json({ sym, src, bars, from, done: from <= DATA_START });
+        }
         const f = this.feed[sym];
         if (src === 'm1') await this.ensure(sym); else if (!f[src].length || Date.now() - f[src + 'At'] > HIST[src].every) await this.hist(sym, src);
         return json({ sym, src, bars: f[src].map(b => [b.t, b.o, b.h, b.l, b.c, b.v]) });
@@ -252,7 +289,7 @@ export class Desk {
       const lo = this.lastOrder.get(pl.id) || 0; if (Date.now() - lo < 800) return err('Slow down a little.', 429); this.lastOrder.set(pl.id, Date.now());
       if (path === '/order') {
         const sym = body.sym, S = SYMS[sym]; if (!S) return err('Unknown symbol');
-        const side = body.side === 'buy' ? 1 : body.side === 'sell' ? -1 : 0, qty = body.qty | 0, stop = +body.stop, target = +body.target;
+        const side = body.side === 'buy' ? 1 : body.side === 'sell' ? -1 : 0, qty = body.qty | 0, stop = +body.stop, target = +body.target, type = body.type === 'limit' || body.type === 'stop' ? body.type : 'market';
         if (!side) return err('Pick buy or sell.');
         if (qty < 1 || qty > MAXQ) return err(`Size is 1 to ${MAXQ} contracts.`);
         if (!(stop >= S.tick && stop <= S.maxDist && target >= S.tick && target <= S.maxDist)) return err('Stop and target must be between 1 tick and ' + S.maxDist + ' points away.');
@@ -260,10 +297,30 @@ export class Desk {
         if (!this.isOpen(now)) return err('The market is closed.');
         if (!this.fresh(sym, now)) return err('No live prices right now. Try again in a minute.', 503);
         if (this.sql.exec(`SELECT 1 FROM positions WHERE player=? AND sym=? AND status='open'`, pl.id, sym).toArray().length) return err('You already have a position in this market. Close it or let it play out.');
+        if (this.sql.exec(`SELECT 1 FROM orders WHERE player=? AND sym=? AND status='working'`, pl.id, sym).toArray().length) return err('You have a working order in this market. Cancel it first.');
+        if (type !== 'market') {
+          const last = this.last(sym), price = snap(+body.price, S.tick);
+          if (!isFinite(price) || price <= 0) return err('Enter a price.');
+          if (Math.abs(price - last) > S.maxDist) return err('That price is too far from the market.');
+          const above = price > last;
+          if (type === 'limit' && (side > 0 ? price >= last : price <= last)) return err(side > 0 ? 'A buy limit goes below the price. Use a buy stop or a market order above it.' : 'A sell limit goes above the price. Use a sell stop or a market order below it.');
+          if (type === 'stop' && (side > 0 ? !above : above)) return err(side > 0 ? 'A buy stop goes above the price.' : 'A sell stop goes below the price.');
+          const t = this.feed[sym].s1[this.feed[sym].s1.length - 1].t;
+          this.sql.exec(`INSERT INTO orders(player,sym,side,qty,type,price,stop,target,created,checked,status) VALUES(?,?,?,?,?,?,?,?,?,?,'working')`, pl.id, sym, side, qty, type, price, stop, target, t, t);
+          const o = this.sql.exec(`SELECT * FROM orders WHERE id=last_insert_rowid()`).one();
+          return json({ order: { id: o.id, sym, side, qty, type, price, stop, target, created: t }, me: this.me(this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one()) });
+        }
         const px = this.last(sym), sl = snap(px - side * stop, S.tick), tp = snap(px + side * target, S.tick), t = this.feed[sym].s1[this.feed[sym].s1.length - 1].t;
         this.sql.exec(`INSERT INTO positions(player,sym,side,qty,entry,sl,tp,opened,checked,status) VALUES(?,?,?,?,?,?,?,?,?,'open')`, pl.id, sym, side, qty, px, sl, tp, t, t);
         const row = this.sql.exec(`SELECT * FROM positions WHERE id=last_insert_rowid()`).one();
         return json({ pos: this.pos(row), me: this.me(this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one()) });
+      }
+      if (path === '/cancel') {
+        const o = this.sql.exec(`SELECT * FROM orders WHERE id=? AND player=?`, body.id | 0, pl.id).toArray()[0]; if (!o) return err('Order not found', 404);
+        await this.ensure(o.sym);
+        const cur = this.sql.exec(`SELECT status FROM orders WHERE id=?`, o.id).one().status;
+        if (cur === 'working') this.sql.exec(`UPDATE orders SET status='cancelled' WHERE id=?`, o.id);
+        return json({ status: cur === 'working' ? 'cancelled' : cur, me: this.me(this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one()) });
       }
       if (path === '/modify' || path === '/close') {
         let row = this.sql.exec(`SELECT * FROM positions WHERE id=? AND player=?`, body.id | 0, pl.id).toArray()[0]; if (!row) return err('Position not found', 404);
@@ -281,6 +338,7 @@ export class Desk {
       }
       if (path === '/reset') {
         if (this.sql.exec(`SELECT 1 FROM positions WHERE player=? AND status='open'`, pl.id).toArray().length) return err('Close your open positions first.');
+        this.sql.exec(`UPDATE orders SET status='cancelled' WHERE player=? AND status='working'`, pl.id);
         this.sql.exec(`UPDATE players SET balance=?, trades=0, wins=0, resets=resets+1 WHERE id=?`, START, pl.id);
         return json({ me: this.me(this.sql.exec(`SELECT * FROM players WHERE id=?`, pl.id).one()) });
       }

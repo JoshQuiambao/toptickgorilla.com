@@ -1671,7 +1671,7 @@
   .a2hs.a2hs-wrap .a2hs-go { white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .a2hs { transition: none; } }
   /* ===== Trade row in the dashboard: Paper Desk + P&L calculator ===== */
-  .dash-trade { border-bottom:1px solid var(--border); }
+  .dash-trade { border-top:1px solid var(--border); }
   .dash-trade > .dash-desk { border-bottom:none; }
   .dash-desk .pd-app { padding:12px; box-shadow:none; }
   .dash-desk .pd-fine { margin-top:12px; font-size:11px; }
@@ -1889,6 +1889,39 @@
   .pd-pl .s.l { color:#C084FC; } .pd-pl .s.s { color:#F97316; }
   .pd-pl button { min-height:28px; padding:0 10px; border-radius:6px; border:1px solid var(--b2); background:transparent; color:var(--white); font:700 11px 'JetBrains Mono',monospace; cursor:pointer; }
   .pd-term .pd-fine { margin:12px 0 0; }
+  .pd-otype { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; padding:3px; margin-bottom:10px; border-radius:8px; background:var(--bg0); border:1px solid var(--b); }
+  .pd-otype button { min-height:32px; border:0; border-radius:6px; background:transparent; color:var(--muted); font:700 12px 'DM Sans',sans-serif; cursor:pointer; }
+  .pd-otype button.on { background:var(--bg2); color:var(--white); box-shadow:inset 0 0 0 1px #5A4F70; }
+  .pd-pxrow { display:grid; grid-template-columns:56px 36px 1fr 36px 44px; align-items:center; gap:6px; margin-bottom:8px; }
+  .pd-pxrow[hidden] { display:none; }
+  .pd-pxrow > span { font:700 11px 'JetBrains Mono',monospace; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+  .pd-pxrow button { height:36px; border-radius:8px; border:1px solid var(--b2); background:var(--bg2); color:var(--white); font-size:16px; cursor:pointer; }
+  .pd-pxrow .pd-pxlast { font:700 10px 'JetBrains Mono',monospace; color:#FDE047; }
+  .pd-pxrow input { min-width:0; height:36px; border-radius:8px; border:1px solid #5A4F70; background:var(--bg0); color:var(--white); text-align:center; font:700 15px 'JetBrains Mono',monospace; }
+  .pd-pxrow input:focus { outline:none; border-color:#C084FC; }
+  .pd-work { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 10px; border-radius:8px; border:1px dashed #5A4F70; font:700 12px 'JetBrains Mono',monospace; color:var(--white); }
+  .pd-work[hidden] { display:none; }
+  .pd-work button, .pd-tags button { border:0; cursor:pointer; }
+  .pd-work button { min-height:30px; padding:0 10px; border-radius:6px; background:var(--white); color:#0A0710; font:700 12px 'DM Sans',sans-serif; }
+  .pd-tags { position:absolute; inset:0; z-index:3; pointer-events:none; }
+  .pd-tags button { position:absolute; left:8px; transform:translateY(-50%); pointer-events:auto; min-height:22px; padding:0 7px; border-radius:5px; font:700 11px 'JetBrains Mono',monospace; color:#0A0710; white-space:nowrap; }
+  .pd-tags button.al { background:#FDE047; } .pd-tags button.ob { background:#C084FC; } .pd-tags button.os { background:#F97316; }
+  .pd-tags button::after { content:' \00d7'; font-size:13px; }
+  .pd-zoom { position:absolute; z-index:3; left:8px; bottom:30px; display:flex; gap:4px; }
+  .pd-zoom button { min-width:28px; height:26px; padding:0 8px; border-radius:6px; border:1px solid var(--b2); background:rgba(14,10,22,.9); color:var(--white); font:700 13px 'JetBrains Mono',monospace; cursor:pointer; }
+  .pd-zoom .pd-golive { border-color:#C084FC; color:#C084FC; font-size:11px; } .pd-zoom .pd-golive[hidden] { display:none; }
+  .pd-ctx { position:absolute; z-index:7; min-width:220px; padding:5px; border-radius:10px; background:#120D1C; border:1px solid #3A2D50; box-shadow:0 18px 50px rgba(0,0,0,.55); }
+  .pd-ctx[hidden] { display:none; }
+  .pd-ctx button { display:flex; width:100%; align-items:center; justify-content:space-between; gap:14px; min-height:34px; padding:0 10px; border:0; border-radius:6px; background:transparent; color:var(--white); font:600 13px 'DM Sans',sans-serif; text-align:left; cursor:pointer; }
+  .pd-ctx button:hover, .pd-ctx button:focus { background:rgba(240,234,251,.07); outline:none; }
+  .pd-ctx button:disabled { opacity:.4; cursor:not-allowed; }
+  .pd-ctx button b { font:700 11px 'JetBrains Mono',monospace; color:var(--muted); }
+  .pd-ctx button.b { color:#C084FC; } .pd-ctx button.s { color:#F97316; } .pd-ctx button.a { color:#FDE047; }
+  .pd-ctx hr { border:0; border-top:1px solid #2A2138; margin:4px 2px; }
+  .pd-ctx .hd { padding:6px 10px 4px; font:700 10px 'JetBrains Mono',monospace; letter-spacing:.08em; color:var(--muted); }
+  #pdOrdN:not(:empty) { display:inline-block; min-width:18px; padding:1px 5px; margin-left:4px; border-radius:9px; background:#FDE047; color:#0A0710; font:700 10px 'JetBrains Mono',monospace; }
+  .pd-ol li { grid-template-columns:1fr 1.2fr 1fr 1fr auto; }
+  .pd-term .pd-chartwrap canvas#pdChart { touch-action:pan-y; }
   .pd-app { container-type:inline-size; }
   @container (max-width: 980px) {
     .pd-term .pd-main { grid-template-columns:minmax(0,1fr) 300px; }
@@ -3561,140 +3594,6 @@
         </div>
       </div>
 
-      <!-- TRADE ROW: Paper Desk terminal (the P&L calculator is its Calc tab) -->
-      <div class="dash-trade">
-        <div class="dash-section dash-desk" id="dashDesk">
-          <div class="dash-section-title">// Paper Desk &middot; ES &amp; Gold</div>
-  <div class="pd-app pd-term" id="pdApp">
-    <div class="pd-soon" id="pdSoon" hidden><b>The desk is warming up.</b><span id="pdSoonTxt">Live prices are being connected. Check back soon.</span></div>
-    <div class="pd-acctbar">
-      <div class="pd-who"><span class="pd-av" id="pdAv" aria-hidden="true">G</span><div class="pd-who-t"><span class="pd-name" id="pdName">Guest trader</span><span class="pd-rank" id="pdRank">PAPER TRADER</span></div></div>
-      <div class="pd-stat"><small>Balance</small><b class="pd-bal" id="pdBal">$50,000.00</b></div>
-      <div class="pd-stat"><small>Realized P&amp;L</small><b id="pdNet">$0.00</b></div>
-      <div class="pd-stat"><small>Open P&amp;L</small><b id="pdUplTop">$0.00</b></div>
-      <div class="pd-stat"><small>Trades</small><b id="pdTrades">0</b></div>
-      <div class="pd-stat"><small>Win rate</small><b id="pdWin">&ndash;</b></div>
-      <span class="pd-status" id="pdStatus"><i></i><span>Connecting&hellip;</span></span>
-    </div>
-    <div class="pd-main">
-      <div class="pd-chartcol">
-        <div class="pd-toolbar">
-          <div class="pd-tabs" role="group" aria-label="Market">
-            <button type="button" class="pd-tab on" data-sym="ES" aria-pressed="true">ES <small>S&amp;P 500</small></button>
-            <button type="button" class="pd-tab" data-sym="GC" aria-pressed="false">GOLD <small>GC</small></button>
-          </div>
-          <span class="pd-sep" aria-hidden="true"></span>
-          <div class="pd-tfs" id="pdTfs" role="group" aria-label="Timeframe"><button type="button" data-tf="0" aria-label="1000 tick" aria-pressed="false">1000T</button><button type="button" data-tf="1" aria-label="1 minute" class="on" aria-pressed="true">1m</button><button type="button" data-tf="3" aria-label="3 minutes" aria-pressed="false">3m</button><button type="button" data-tf="5" aria-label="5 minutes" aria-pressed="false">5m</button><button type="button" data-tf="15" aria-label="15 minutes" aria-pressed="false">15m</button><button type="button" data-tf="60" aria-label="1 hour" aria-pressed="false">1H</button><button type="button" data-tf="240" aria-label="4 hours" aria-pressed="false">4H</button><button type="button" data-tf="1440" aria-label="1 day" aria-pressed="false">1D</button><button type="button" data-tf="10080" aria-label="1 week" aria-pressed="false">1W</button></div>
-        </div>
-        <div class="pd-chartwrap" id="pdWrap">
-          <canvas id="pdChart" aria-label="Price chart with your position, stop and target"></canvas>
-          <canvas id="pdFx" class="pd-fx" aria-hidden="true"></canvas>
-          <div class="pd-ohlc" id="pdOhlc"><span class="pd-ohlc-n"><b id="pdSymName">E-mini S&amp;P 500</b> <span id="pdTfName">1m</span> &middot; CME <i class="pd-dot" aria-hidden="true"></i></span><span class="pd-ohlc-v" id="pdBar"></span><span class="pd-q"><span class="pd-px" id="pdPx">&ndash;</span><span class="pd-chg" id="pdChg"></span></span></div>
-          <button type="button" class="pd-handle sl" id="pdHSl" hidden aria-label="Stop loss: drag to move"></button>
-          <button type="button" class="pd-handle tp" id="pdHTp" hidden aria-label="Take profit: drag to move"></button>
-          <div class="pd-closed" id="pdClosed" hidden><b id="pdClosedT">Market closed</b><span id="pdClosedS"></span></div>
-          <div class="pd-stamp" id="pdStamp" aria-live="assertive"></div>
-          <div class="pd-note" id="pdNote" hidden></div>
-        </div>
-      </div>
-      <aside class="pd-side">
-        <div class="pd-ptabs" role="tablist" aria-label="Panel">
-          <button type="button" role="tab" class="on" data-pane="order" aria-selected="true">Order</button>
-          <button type="button" role="tab" data-pane="dom" aria-selected="false">DOM</button>
-          <button type="button" role="tab" data-pane="calc" aria-selected="false">Calc</button>
-        </div>
-        <div class="pd-pane" data-pane="order">
-          <div class="pd-prog"><div class="pd-xp"><i id="pdXp"></i></div><div class="pd-xp-t" id="pdXpT">Take your first trade to start your evaluation.</div></div>
-          <div class="pd-ticket" id="pdTicket">
-            <div class="pd-step"><span>Stop</span><button type="button" data-k="stop" data-d="-1" aria-label="Tighter stop">&minus;</button><b id="pdStop">8</b><button type="button" data-k="stop" data-d="1" aria-label="Wider stop">+</button><em>pts</em></div>
-            <div class="pd-step"><span>Target</span><button type="button" data-k="target" data-d="-1" aria-label="Closer target">&minus;</button><b id="pdTgt">16</b><button type="button" data-k="target" data-d="1" aria-label="Farther target">+</button><em>pts</em></div>
-            <div class="pd-rr" id="pdRR">Risk $400 &middot; Reward $800 &middot; 1:2</div>
-          </div>
-          <div class="pd-pos" id="pdPos" hidden>
-            <div class="pd-pos-h"><span id="pdPosSide">LONG</span><span id="pdPosTxt"></span></div>
-            <div class="pd-upl" id="pdUpl">$0.00</div>
-            <div class="pd-r" id="pdR">0.0R</div>
-            <div class="pd-lv"><span class="sl">Stop</span><button type="button" data-lv="sl" data-d="-1" aria-label="Move stop down">&minus;</button><b id="pdSl"></b><button type="button" data-lv="sl" data-d="1" aria-label="Move stop up">+</button></div>
-            <div class="pd-lv"><span class="tp">Target</span><button type="button" data-lv="tp" data-d="-1" aria-label="Move target down">&minus;</button><b id="pdTp"></b><button type="button" data-lv="tp" data-d="1" aria-label="Move target up">+</button></div>
-            <p class="pd-tip">Drag the SL and TP tags on the chart, click a price in the DOM, or nudge them here.</p>
-          </div>
-        </div>
-        <div class="pd-pane pd-dompane" data-pane="dom" hidden>
-          <div class="pd-dom-h"><span>Vol</span><span>Price</span><span id="pdDomPl">P&amp;L</span></div>
-          <ol class="pd-dom" id="pdDom" aria-label="Price ladder"></ol>
-        </div>
-        <div class="pd-pane pd-calcpane" data-pane="calc" hidden>
-            <form class="calc-grid" onsubmit="event.preventDefault(); calcPnL();">
-              <label style="grid-column:1 / -1;">
-                <div class="level-label">Instrument</div>
-                <select id="calc-instrument" class="calc-input">
-                  <option value="ES">ES — E-mini S&amp;P</option>
-                  <option value="MES">MES — Micro S&amp;P</option>
-                  <option value="NQ">NQ — E-mini Nasdaq</option>
-                  <option value="MNQ">MNQ — Micro Nasdaq</option>
-                  <option value="GC">GC — Gold</option>
-                  <option value="MGC">MGC — Micro Gold</option>
-                </select>
-              </label>
-              <label><div class="level-label">Contracts</div><input id="calc-contracts-in" class="calc-input" type="number" inputmode="decimal" placeholder="2" min="1" step="1"></label>
-              <label><div class="level-label">Entry Price</div><input id="calc-entry" class="calc-input" type="number" inputmode="decimal" placeholder="6374.75" step="any"></label>
-              <label><div class="level-label">Stop Loss</div><input id="calc-stop" class="calc-input" type="number" inputmode="decimal" placeholder="6350.25" step="any"></label>
-              <label><div class="level-label">Take Profit</div><input id="calc-tp" class="calc-input" type="number" inputmode="decimal" placeholder="6450.00" step="any"></label>
-              <button type="submit" class="calc-btn" style="grid-column:1 / -1;">Calculate</button>
-            </form>
-            <div class="calc-error" id="calc-error" role="alert"></div>
-            <button type="button" class="calc-send" id="calcSend">Load into Paper Desk ticket &rarr;</button>
-            <div class="calc-result" id="calc-result">
-              <div class="calc-row" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
-                <div class="calc-cell"><div class="level-label">If TP Hits</div><div class="calc-big" id="calc-win" style="color:var(--green);">--</div></div>
-                <div class="calc-cell"><div class="level-label">If SL Hits</div><div class="calc-big" id="calc-loss" style="color:var(--red);">--</div></div>
-              </div>
-              <div class="calc-row" style="grid-template-columns:1fr 1fr 1fr;">
-                <div class="calc-cell"><div class="level-label">R:R</div><div class="calc-small" id="calc-rr" style="color:var(--gold);">--</div></div>
-                <div class="calc-cell"><div class="level-label">Point Value</div><div class="calc-small" id="calc-pointval">--</div></div>
-                <div class="calc-cell"><div class="level-label">Tick Value</div><div class="calc-small" id="calc-tickval">--</div></div>
-              </div>
-            </div>
-        </div>
-        <div class="pd-act">
-          <div class="pd-lots" role="group" aria-label="Size"><span>Lots</span><button type="button" data-q="1" class="on">1</button><button type="button" data-q="2">2</button><button type="button" data-q="3">3</button><button type="button" data-q="5">5</button><button type="button" data-q="10">10</button>
-            <span class="pd-qstep"><button type="button" data-k="qty" data-d="-1" aria-label="Smaller size">&minus;</button><b id="pdQty">1</b><button type="button" data-k="qty" data-d="1" aria-label="Bigger size">+</button></span></div>
-          <div class="pd-go" id="pdGo"><button type="button" class="pd-buy" id="pdBuy">Buy <small>market</small></button><button type="button" class="pd-sell" id="pdSell">Sell <small>market</small></button></div>
-          <div class="pd-go2" id="pdGo2" hidden><button type="button" class="pd-flat" id="pdFlat">Close position</button><button type="button" class="pd-rev" id="pdRev">Reverse</button></div>
-          <button type="button" class="pd-flatall" id="pdFlatAll" hidden>Flatten all</button>
-          <div class="pd-other" id="pdOther" hidden></div>
-          <div class="pd-msg" id="pdMsg" role="status"></div>
-        </div>
-      </aside>
-    </div>
-    <div class="pd-bottom">
-      <div class="pd-bh">
-        <div class="pd-btabs2" role="tablist" aria-label="Lists">
-          <button type="button" role="tab" class="on" data-b="lb" aria-selected="true">Leaderboard</button>
-          <button type="button" role="tab" data-b="pos" aria-selected="false">Positions <span id="pdPosN"></span></button>
-          <button type="button" role="tab" data-b="tr" aria-selected="false">Trades</button>
-        </div>
-        <div class="pd-btabs" role="group" aria-label="Period" data-for="lb"><button type="button" class="on" data-p="day">Today</button><button type="button" data-p="week">This week</button></div>
-        <button type="button" class="pd-reset" id="pdReset" hidden data-for="tr">Reset account</button>
-      </div>
-      <div class="pd-bpane" data-b="lb"><ol class="pd-lb" id="pdLb"><li class="pd-empty">No trades yet today. Be the first on the board.</li></ol><div class="pd-mine" id="pdMine"></div></div>
-      <div class="pd-bpane" data-b="pos" hidden><ol class="pd-pl" id="pdPosList"><li class="pd-empty">No open positions.</li></ol></div>
-      <div class="pd-bpane" data-b="tr" hidden><ol class="pd-tr" id="pdTr"><li class="pd-empty">Your fills, stops and targets show up here.</li></ol></div>
-    </div>
-  </div>
-  <div class="pd-name-modal" id="pdNameM" hidden role="dialog" aria-modal="true" aria-labelledby="pdNameH">
-    <form class="pd-name-box" id="pdNameF" novalidate>
-      <h3 id="pdNameH">Pick your trader name</h3>
-      <p>It goes on the leaderboard. Your account lives in this browser, no email or password.</p>
-      <input type="text" name="n" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. tape_reader" aria-label="Trader name">
-      <div class="pd-name-err" id="pdNameE" role="alert"></div>
-      <div class="pd-name-act"><button type="button" class="pd-ghost" id="pdNameX">Cancel</button><button type="submit" class="pd-buy">Start trading</button></div>
-    </form>
-  </div>
-  <p class="pd-fine">Paper trading only: no real money, orders or advice. Prices are CME Globex data via Databento, delayed (the label on the chart shows by how much), continuous front month. Market orders fill at the last price; stops fill at your stop, or at the open of the bar if price gaps past it; targets fill at your target. If one 1-second bar touches both, the stop counts. $5 per contract round trip in fees. The desk is open when CME Globex is: Sunday 6 PM to Friday 5 PM ET, closed 5&ndash;6 PM daily. Futures trading involves substantial risk of loss and isn&rsquo;t right for everyone.</p>
-        </div>
-      </div>
-
       <div class="dash-cols">
         <div class="dash-col">
           <!-- KEY LEVELS (auto: see .github/workflows/key-levels.yml) -->
@@ -3815,6 +3714,148 @@
               <div class="dash-empty">Loading headlines...</div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- TRADE ROW: Paper Desk terminal (the P&L calculator is its Calc tab) -->
+      <div class="dash-trade">
+        <div class="dash-section dash-desk" id="dashDesk">
+          <div class="dash-section-title">// Paper Desk &middot; ES &amp; Gold</div>
+  <div class="pd-app pd-term" id="pdApp">
+    <div class="pd-soon" id="pdSoon" hidden><b>The desk is warming up.</b><span id="pdSoonTxt">Live prices are being connected. Check back soon.</span></div>
+    <div class="pd-acctbar">
+      <div class="pd-who"><span class="pd-av" id="pdAv" aria-hidden="true">G</span><div class="pd-who-t"><span class="pd-name" id="pdName">Guest trader</span><span class="pd-rank" id="pdRank">PAPER TRADER</span></div></div>
+      <div class="pd-stat"><small>Balance</small><b class="pd-bal" id="pdBal">$50,000.00</b></div>
+      <div class="pd-stat"><small>Realized P&amp;L</small><b id="pdNet">$0.00</b></div>
+      <div class="pd-stat"><small>Open P&amp;L</small><b id="pdUplTop">$0.00</b></div>
+      <div class="pd-stat"><small>Trades</small><b id="pdTrades">0</b></div>
+      <div class="pd-stat"><small>Win rate</small><b id="pdWin">&ndash;</b></div>
+      <span class="pd-status" id="pdStatus"><i></i><span>Connecting&hellip;</span></span>
+    </div>
+    <div class="pd-main">
+      <div class="pd-chartcol">
+        <div class="pd-toolbar">
+          <div class="pd-tabs" role="group" aria-label="Market">
+            <button type="button" class="pd-tab on" data-sym="ES" aria-pressed="true">ES <small>S&amp;P 500</small></button>
+            <button type="button" class="pd-tab" data-sym="GC" aria-pressed="false">GOLD <small>GC</small></button>
+          </div>
+          <span class="pd-sep" aria-hidden="true"></span>
+          <div class="pd-tfs" id="pdTfs" role="group" aria-label="Timeframe"><button type="button" data-tf="0" aria-label="1000 tick" aria-pressed="false">1000T</button><button type="button" data-tf="1" aria-label="1 minute" class="on" aria-pressed="true">1m</button><button type="button" data-tf="3" aria-label="3 minutes" aria-pressed="false">3m</button><button type="button" data-tf="5" aria-label="5 minutes" aria-pressed="false">5m</button><button type="button" data-tf="15" aria-label="15 minutes" aria-pressed="false">15m</button><button type="button" data-tf="60" aria-label="1 hour" aria-pressed="false">1H</button><button type="button" data-tf="240" aria-label="4 hours" aria-pressed="false">4H</button><button type="button" data-tf="1440" aria-label="1 day" aria-pressed="false">1D</button><button type="button" data-tf="10080" aria-label="1 week" aria-pressed="false">1W</button></div>
+        </div>
+        <div class="pd-chartwrap" id="pdWrap">
+          <canvas id="pdChart" aria-label="Price chart with your position, stop and target"></canvas>
+          <canvas id="pdFx" class="pd-fx" aria-hidden="true"></canvas>
+          <div class="pd-ohlc" id="pdOhlc"><span class="pd-ohlc-n"><b id="pdSymName">E-mini S&amp;P 500</b> <span id="pdTfName">1m</span> &middot; CME <i class="pd-dot" aria-hidden="true"></i></span><span class="pd-ohlc-v" id="pdBar"></span><span class="pd-q"><span class="pd-px" id="pdPx">&ndash;</span><span class="pd-chg" id="pdChg"></span></span></div>
+          <button type="button" class="pd-handle sl" id="pdHSl" hidden aria-label="Stop loss: drag to move"></button>
+          <button type="button" class="pd-handle tp" id="pdHTp" hidden aria-label="Take profit: drag to move"></button>
+          <div class="pd-closed" id="pdClosed" hidden><b id="pdClosedT">Market closed</b><span id="pdClosedS"></span></div>
+          <div class="pd-stamp" id="pdStamp" aria-live="assertive"></div>
+          <div class="pd-note" id="pdNote" hidden></div>
+          <div class="pd-tags" id="pdTags"></div>
+          <div class="pd-zoom"><button type="button" id="pdZo" aria-label="Zoom out">&minus;</button><button type="button" id="pdZi" aria-label="Zoom in">+</button><button type="button" id="pdLive" class="pd-golive" hidden>Live &rarr;</button></div>
+          <div class="pd-ctx" id="pdCtx" role="menu" hidden></div>
+        </div>
+      </div>
+      <aside class="pd-side">
+        <div class="pd-ptabs" role="tablist" aria-label="Panel">
+          <button type="button" role="tab" class="on" data-pane="order" aria-selected="true">Order</button>
+          <button type="button" role="tab" data-pane="dom" aria-selected="false">DOM</button>
+          <button type="button" role="tab" data-pane="calc" aria-selected="false">Calc</button>
+        </div>
+        <div class="pd-pane" data-pane="order">
+          <div class="pd-prog"><div class="pd-xp"><i id="pdXp"></i></div><div class="pd-xp-t" id="pdXpT">Take your first trade to start your evaluation.</div></div>
+          <div class="pd-ticket" id="pdTicket">
+            <div class="pd-otype" role="group" aria-label="Order type"><button type="button" data-ot="market" class="on" aria-pressed="true">Market</button><button type="button" data-ot="limit" aria-pressed="false">Limit</button><button type="button" data-ot="stop" aria-pressed="false">Stop</button></div>
+            <div class="pd-pxrow" id="pdPxRow" hidden><span>Price</span><button type="button" data-pd="-1" aria-label="Price down one tick">&minus;</button><input id="pdOPx" type="text" inputmode="decimal" autocomplete="off" aria-label="Order price"><button type="button" data-pd="1" aria-label="Price up one tick">+</button><button type="button" class="pd-pxlast" id="pdPxLast">Last</button></div>
+            <div class="pd-step"><span>Stop</span><button type="button" data-k="stop" data-d="-1" aria-label="Tighter stop">&minus;</button><b id="pdStop">8</b><button type="button" data-k="stop" data-d="1" aria-label="Wider stop">+</button><em>pts</em></div>
+            <div class="pd-step"><span>Target</span><button type="button" data-k="target" data-d="-1" aria-label="Closer target">&minus;</button><b id="pdTgt">16</b><button type="button" data-k="target" data-d="1" aria-label="Farther target">+</button><em>pts</em></div>
+            <div class="pd-rr" id="pdRR">Risk $400 &middot; Reward $800 &middot; 1:2</div>
+          </div>
+          <div class="pd-pos" id="pdPos" hidden>
+            <div class="pd-pos-h"><span id="pdPosSide">LONG</span><span id="pdPosTxt"></span></div>
+            <div class="pd-upl" id="pdUpl">$0.00</div>
+            <div class="pd-r" id="pdR">0.0R</div>
+            <div class="pd-lv"><span class="sl">Stop</span><button type="button" data-lv="sl" data-d="-1" aria-label="Move stop down">&minus;</button><b id="pdSl"></b><button type="button" data-lv="sl" data-d="1" aria-label="Move stop up">+</button></div>
+            <div class="pd-lv"><span class="tp">Target</span><button type="button" data-lv="tp" data-d="-1" aria-label="Move target down">&minus;</button><b id="pdTp"></b><button type="button" data-lv="tp" data-d="1" aria-label="Move target up">+</button></div>
+            <p class="pd-tip">Drag the SL and TP tags on the chart, click a price in the DOM, right-click the chart, or nudge them here.</p>
+          </div>
+        </div>
+        <div class="pd-pane pd-dompane" data-pane="dom" hidden>
+          <div class="pd-dom-h"><span>Vol</span><span>Price</span><span id="pdDomPl">P&amp;L</span></div>
+          <ol class="pd-dom" id="pdDom" aria-label="Price ladder"></ol>
+        </div>
+        <div class="pd-pane pd-calcpane" data-pane="calc" hidden>
+            <form class="calc-grid" onsubmit="event.preventDefault(); calcPnL();">
+              <label style="grid-column:1 / -1;">
+                <div class="level-label">Instrument</div>
+                <select id="calc-instrument" class="calc-input">
+                  <option value="ES">ES — E-mini S&amp;P</option>
+                  <option value="MES">MES — Micro S&amp;P</option>
+                  <option value="NQ">NQ — E-mini Nasdaq</option>
+                  <option value="MNQ">MNQ — Micro Nasdaq</option>
+                  <option value="GC">GC — Gold</option>
+                  <option value="MGC">MGC — Micro Gold</option>
+                </select>
+              </label>
+              <label><div class="level-label">Contracts</div><input id="calc-contracts-in" class="calc-input" type="number" inputmode="decimal" placeholder="2" min="1" step="1"></label>
+              <label><div class="level-label">Entry Price</div><input id="calc-entry" class="calc-input" type="number" inputmode="decimal" placeholder="6374.75" step="any"></label>
+              <label><div class="level-label">Stop Loss</div><input id="calc-stop" class="calc-input" type="number" inputmode="decimal" placeholder="6350.25" step="any"></label>
+              <label><div class="level-label">Take Profit</div><input id="calc-tp" class="calc-input" type="number" inputmode="decimal" placeholder="6450.00" step="any"></label>
+              <button type="submit" class="calc-btn" style="grid-column:1 / -1;">Calculate</button>
+            </form>
+            <div class="calc-error" id="calc-error" role="alert"></div>
+            <button type="button" class="calc-send" id="calcSend">Load into Paper Desk ticket &rarr;</button>
+            <div class="calc-result" id="calc-result">
+              <div class="calc-row" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
+                <div class="calc-cell"><div class="level-label">If TP Hits</div><div class="calc-big" id="calc-win" style="color:var(--green);">--</div></div>
+                <div class="calc-cell"><div class="level-label">If SL Hits</div><div class="calc-big" id="calc-loss" style="color:var(--red);">--</div></div>
+              </div>
+              <div class="calc-row" style="grid-template-columns:1fr 1fr 1fr;">
+                <div class="calc-cell"><div class="level-label">R:R</div><div class="calc-small" id="calc-rr" style="color:var(--gold);">--</div></div>
+                <div class="calc-cell"><div class="level-label">Point Value</div><div class="calc-small" id="calc-pointval">--</div></div>
+                <div class="calc-cell"><div class="level-label">Tick Value</div><div class="calc-small" id="calc-tickval">--</div></div>
+              </div>
+            </div>
+        </div>
+        <div class="pd-act">
+          <div class="pd-lots" role="group" aria-label="Size"><span>Lots</span><button type="button" data-q="1" class="on">1</button><button type="button" data-q="2">2</button><button type="button" data-q="3">3</button><button type="button" data-q="5">5</button><button type="button" data-q="10">10</button>
+            <span class="pd-qstep"><button type="button" data-k="qty" data-d="-1" aria-label="Smaller size">&minus;</button><b id="pdQty">1</b><button type="button" data-k="qty" data-d="1" aria-label="Bigger size">+</button></span></div>
+          <div class="pd-go" id="pdGo"><button type="button" class="pd-buy" id="pdBuy">Buy <small>market</small></button><button type="button" class="pd-sell" id="pdSell">Sell <small>market</small></button></div>
+          <div class="pd-work" id="pdWork" hidden><span id="pdWorkT"></span><button type="button" id="pdWorkX">Cancel</button></div>
+          <div class="pd-go2" id="pdGo2" hidden><button type="button" class="pd-flat" id="pdFlat">Close position</button><button type="button" class="pd-rev" id="pdRev">Reverse</button></div>
+          <button type="button" class="pd-flatall" id="pdFlatAll" hidden>Flatten all</button>
+          <div class="pd-other" id="pdOther" hidden></div>
+          <div class="pd-msg" id="pdMsg" role="status"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="pd-bottom">
+      <div class="pd-bh">
+        <div class="pd-btabs2" role="tablist" aria-label="Lists">
+          <button type="button" role="tab" class="on" data-b="lb" aria-selected="true">Leaderboard</button>
+          <button type="button" role="tab" data-b="pos" aria-selected="false">Positions <span id="pdPosN"></span></button>
+          <button type="button" role="tab" data-b="ord" aria-selected="false">Orders &amp; alerts <span id="pdOrdN"></span></button>
+          <button type="button" role="tab" data-b="tr" aria-selected="false">Trades</button>
+        </div>
+        <div class="pd-btabs" role="group" aria-label="Period" data-for="lb"><button type="button" class="on" data-p="day">Today</button><button type="button" data-p="week">This week</button></div>
+        <button type="button" class="pd-reset" id="pdReset" hidden data-for="tr">Reset account</button>
+      </div>
+      <div class="pd-bpane" data-b="lb"><ol class="pd-lb" id="pdLb"><li class="pd-empty">No trades yet today. Be the first on the board.</li></ol><div class="pd-mine" id="pdMine"></div></div>
+      <div class="pd-bpane" data-b="pos" hidden><ol class="pd-pl" id="pdPosList"><li class="pd-empty">No open positions.</li></ol></div>
+      <div class="pd-bpane" data-b="ord" hidden><ol class="pd-pl pd-ol" id="pdOrdList"><li class="pd-empty">No working orders or alerts. Right-click the chart (or press and hold on a phone) to place one.</li></ol></div>
+      <div class="pd-bpane" data-b="tr" hidden><ol class="pd-tr" id="pdTr"><li class="pd-empty">Your fills, stops and targets show up here.</li></ol></div>
+    </div>
+  </div>
+  <div class="pd-name-modal" id="pdNameM" hidden role="dialog" aria-modal="true" aria-labelledby="pdNameH">
+    <form class="pd-name-box" id="pdNameF" novalidate>
+      <h3 id="pdNameH">Pick your trader name</h3>
+      <p>It goes on the leaderboard. Your account lives in this browser, no email or password.</p>
+      <input type="text" name="n" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. tape_reader" aria-label="Trader name">
+      <div class="pd-name-err" id="pdNameE" role="alert"></div>
+      <div class="pd-name-act"><button type="button" class="pd-ghost" id="pdNameX">Cancel</button><button type="submit" class="pd-buy">Start trading</button></div>
+    </form>
+  </div>
+  <p class="pd-fine">Paper trading only: no real money, orders or advice. Prices are CME Globex data via Databento, delayed (the label on the chart shows by how much), continuous front month. Market orders fill at the last price; stops fill at your stop, or at the open of the bar if price gaps past it; targets fill at your target. If one 1-second bar touches both, the stop counts. $5 per contract round trip in fees. The desk is open when CME Globex is: Sunday 6 PM to Friday 5 PM ET, closed 5&ndash;6 PM daily. Futures trading involves substantial risk of loss and isn&rsquo;t right for everyone.</p>
         </div>
       </div>
     </div>
@@ -4928,7 +4969,8 @@
   var API=null, sym='ES', tf=1, hist={}, histVer=0, baseC=null, tfNeed={3:['m1'],5:['m1'],15:['m1'],60:['m1','h1'],240:['m1','h1'],1440:['m1','h1','d1'],10080:['m1','h1','d1']}, vis=false, timer=0, lbTimer=0, period='day', busy=false, pendingSide=null, hover=0, pvUntil=0;
   var acct=null; try{ acct=JSON.parse(localStorage.getItem(AKEY)||'null'); }catch(e){}
   var me=null, knownOpen={}, queue=[], drag=null, parts=[], LAG=3000;
-  var T={qty:1,stop:{ES:8,GC:5},target:{ES:16,GC:10}};
+  var T={qty:1,stop:{ES:8,GC:5},target:{ES:16,GC:10}}, OT='market', oPx={ES:null,GC:null}, knownOrd={};
+  var alerts={ES:[],GC:[]}; try{ var _a=JSON.parse(localStorage.getItem('ttgDeskAlerts')||'null'); if(_a&&_a.ES&&_a.GC) alerts=_a; }catch(e){}
   var feed={}; Object.keys(SY).forEach(function(k){ feed[k]={m1:[],s1:[],now:0,perf:0,open:false,last:null,loaded:false}; });
   var money=function(v,sign){ var s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return (v<0?'\u2212$':(sign&&v>0?'+$':'$'))+s; };
   var fmtPx=function(v,k){ return v==null?'\u2013':v.toFixed(SY[k||sym].dec); };
@@ -4976,6 +5018,9 @@
     var prev=me; me=m;
     if(m){ var ids={}; m.open.forEach(function(p){ ids[p.id]=p; });
       Object.keys(knownOpen).forEach(function(id){ if(!ids[id]){ var c=null; m.recent.forEach(function(r){ if(String(r.id)===id) c=r; }); if(c) queue.push(c); } });
+      var ords={}; (m.orders||[]).forEach(function(o){ ords[o.id]=o; });
+      Object.keys(knownOrd).forEach(function(id){ if(!ords[id]){ var o=knownOrd[id], np=null; m.open.forEach(function(p){ if(p.sym===o.sym&&!(prev&&prev.open.some(function(q){ return q.id===p.id; }))) np=p; }); if(np){ if(np.sym===sym) fillFx(np); msg('Your '+o.type+' order filled: '+(np.side>0?'long ':'short ')+np.qty+' '+SY[np.sym].name+' @ '+fmtPx(np.entry,np.sym)); } } });
+      knownOrd=ords;
       knownOpen=ids; }
     var bal=m?m.balance:START, net=bal-START; $('pdName').textContent=m?m.name:'Guest trader'; $('pdAv').textContent=(m?m.name:'G').charAt(0).toUpperCase();
     if(!queue.length) countTo($('pdBal'),bal);
@@ -4987,7 +5032,7 @@
     $('pdXp').style.width=pct+'%';
     $('pdXpT').textContent=ri===0?'Take your first trade to start your evaluation.':ri===3?'Top Tick Gorilla. Defend the title.':money(Math.max(0,nx[1]-net))+' more net profit to '+nx[0].toLowerCase().replace(/\b\w/g,function(c){ return c.toUpperCase(); })+'.';
     $('pdReset').hidden=!m||(!m.trades&&bal===START);
-    trades(); posCard(); ticketState(); posList();
+    trades(); posCard(); ticketState(); posList(); ordList();
   }
   function trades(){
     var ol=$('pdTr'); ol.innerHTML='';
@@ -5002,13 +5047,18 @@
   function myPos(k){ if(!me) return null; for(var i=0;i<me.open.length;i++) if(me.open[i].sym===(k||sym)) return me.open[i]; return null; }
   function ticketState(){
     var p=myPos(), f=feed[sym], S=SY[sym];
-    $('pdTicket').hidden=!!p; $('pdPos').hidden=!p; $('pdGo').hidden=!!p; $('pdGo2').hidden=!p; $('pdFlatAll').hidden=!(me&&me.open.length>1);
+    var wo=myOrd(); $('pdWork').hidden=!wo; if(wo) $('pdWorkT').textContent=ordTxt(wo);
+    $('pdTicket').hidden=!!p; $('pdPos').hidden=!p; $('pdGo').hidden=!!p||!!wo; $('pdGo2').hidden=!p; $('pdFlatAll').hidden=!(me&&(me.open.length+(me.orders||[]).length)>1);
     $('pdQty').textContent=T.qty; app.querySelectorAll('.pd-lots > button').forEach(function(b){ b.classList.toggle('on',+b.dataset.q===T.qty); });
     $('pdRev').disabled=$('pdFlat').disabled=busy||!f.open;
     $('pdStop').textContent=T.stop[sym]; $('pdTgt').textContent=T.target[sym];
     var risk=T.stop[sym]*S.pv*T.qty, rew=T.target[sym]*S.pv*T.qty;
     $('pdRR').textContent='Risk '+money(risk)+' \u00b7 Reward '+money(rew)+' \u00b7 1:'+(Math.round(T.target[sym]/T.stop[sym]*10)/10);
     $('pdBuy').disabled=$('pdSell').disabled=busy||!f.open;
+    app.querySelectorAll('.pd-otype button').forEach(function(b){ var on=b.dataset.ot===OT; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+    $('pdPxRow').hidden=OT==='market'; var ip=$('pdOPx'); if(OT!=='market'&&document.activeElement!==ip) ip.value=oPx[sym]!=null?fmtPx(oPx[sym]):'';
+    var lp=lastPx(), op=oPx[sym], lab=function(side){ if(OT==='market') return 'market'; if(op==null) return OT; var t=OT==='limit'?(side>0?op<lp:op>lp):(side>0?op>lp:op<lp); return (t?'':'⚠ ')+OT+' @ '+fmtPx(op); };
+    $('pdBuy').querySelector('small').textContent=lab(1); $('pdSell').querySelector('small').textContent=lab(-1);
     var o=me?me.open.filter(function(x){ return x.sym!==sym; })[0]:null, oe=$('pdOther');
     oe.hidden=!o; if(o){ oe.textContent='Also open: '+(o.side>0?'LONG ':'SHORT ')+o.qty+' '+SY[o.sym].name+' \u2192 view'; oe.onclick=function(){ setSym(o.sym); }; }
   }
@@ -5016,23 +5066,55 @@
     if(k==='qty') T.qty=Math.max(1,Math.min(10,T.qty+d));
     else { var v=Math.round((T[k][sym]+d*S.sStep)*100)/100; T[k][sym]=Math.max(S.sStep,Math.min(S.max,v)); }
     ticketState(); pvUntil=performance.now()+2500; }); });
-  function order(side){
-    if(!acct){ pendingSide=side; return askName(); }
+  function order(side,ot,price){ ot=ot||'market';
+    if(!acct){ pendingSide=[side,ot,price]; return askName(); }
     busy=true; ticketState(); msg('');
-    call('/order',{body:{sym:sym,side:side,qty:T.qty,stop:T.stop[sym],target:T.target[sym]}}).then(function(j){
+    call('/order',{body:{sym:sym,side:side,qty:T.qty,stop:T.stop[sym],target:T.target[sym],type:ot,price:price}}).then(function(j){
+      if(j.order){ knownOrd[j.order.id]=j.order; setMe(j.me); msg('Working: '+ordTxt(j.order)+'. It fills when price gets there.'); return; }
       knownOpen[j.pos.id]=j.pos; setMe(j.me); fillFx(j.pos); if(window.gtag) gtag('event','desk_order',{sym:sym,side:side,qty:T.qty});
     }).catch(function(e){ msg(e.message); if(e.status===401) askName(); }).then(function(){ busy=false; ticketState(); });
   }
-  $('pdBuy').addEventListener('click',function(){ order('buy'); });
-  $('pdSell').addEventListener('click',function(){ order('sell'); });
+  function ticketOrder(side){ if(OT==='market') return order(side); var v=oPx[sym]; if(v==null){ msg('Enter a price for your '+OT+' order.'); $('pdOPx').focus(); return; } order(side,OT,v); }
+  $('pdBuy').addEventListener('click',function(){ ticketOrder('buy'); });
+  $('pdSell').addEventListener('click',function(){ ticketOrder('sell'); });
+  app.querySelectorAll('.pd-otype button').forEach(function(b){ b.addEventListener('click',function(){ OT=b.dataset.ot; if(OT!=='market'&&oPx[sym]==null){ var lp=lastPx(); if(lp!=null) oPx[sym]=snap(lp); } ticketState(); }); });
+  $('pdOPx').addEventListener('input',function(){ var v=parseFloat(this.value); oPx[sym]=isFinite(v)&&v>0?snap(v):null; ticketState(); });
+  $('pdOPx').addEventListener('blur',function(){ ticketState(); });
+  app.querySelectorAll('.pd-pxrow [data-pd]').forEach(function(b){ b.addEventListener('click',function(){ var v=oPx[sym]!=null?oPx[sym]:lastPx(); if(v==null) return; oPx[sym]=snap(v+ +b.dataset.pd*SY[sym].tick); ticketState(); }); });
+  $('pdPxLast').addEventListener('click',function(){ var v=lastPx(); if(v!=null){ oPx[sym]=snap(v); ticketState(); } });
+  // working orders
+  function myOrd(k){ if(!me||!me.orders) return null; for(var i=0;i<me.orders.length;i++) if(me.orders[i].sym===(k||sym)) return me.orders[i]; return null; }
+  function ordTxt(o){ return (o.side>0?'BUY ':'SELL ')+(o.type==='limit'?'LMT ':'STP ')+o.qty+' '+SY[o.sym].name+' @ '+fmtPx(o.price,o.sym); }
+  function cancelOrd(o){ return call('/cancel',{body:{id:o.id}}).then(function(j){ delete knownOrd[o.id]; setMe(j.me); msg(j.status==='cancelled'?'Order cancelled.':'That order already '+j.status+'.'); }).catch(function(e){ msg(e.message); }); }
+  $('pdWorkX').addEventListener('click',function(){ var o=myOrd(); if(o) cancelOrd(o); });
+  // alerts live in this browser
+  function saveAlerts(){ try{ localStorage.setItem('ttgDeskAlerts',JSON.stringify(alerts)); }catch(e){} ordList(); }
+  function addAlert(v){ var lp=lastPx(); if(lp==null) return; alerts[sym].push({id:Date.now()+''+Math.floor(Math.random()*1e3),price:v,above:v>lp}); saveAlerts(); msg('Alert set at '+fmtPx(v)+'. Keep this tab open to hear it.');
+    try{ if(window.Notification&&Notification.permission==='default') Notification.requestPermission(); }catch(e){} }
+  function delAlert(k,id){ alerts[k]=alerts[k].filter(function(a){ return a.id!==id; }); saveAlerts(); }
+  function beep(){ try{ var A=window.AudioContext||window.webkitAudioContext; if(!A) return; var c=beep.c||(beep.c=new A()), t=c.currentTime; [0,.18].forEach(function(d){ var o=c.createOscillator(), g=c.createGain(); o.frequency.value=880; g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(.2,t+d+.02); g.gain.exponentialRampToValueAtTime(.0001,t+d+.15); o.connect(g); g.connect(c.destination); o.start(t+d); o.stop(t+d+.16); }); }catch(e){} }
+  function checkAlerts(){ Object.keys(alerts).forEach(function(k){ if(!alerts[k].length||!feed[k].loaded) return; var lp=lastPx(k); if(lp==null) return; var hit=alerts[k].filter(function(a){ return a.above?lp>=a.price:lp<=a.price; }); if(!hit.length) return;
+    alerts[k]=alerts[k].filter(function(a){ return hit.indexOf(a)<0; }); saveAlerts(); hit.forEach(function(a){ var t=SY[k].name+' hit '+fmtPx(a.price,k); if(k===sym) stamp('ALERT',t,YEL); msg('Alert: '+t); beep();
+      try{ if(window.Notification&&Notification.permission==='granted'&&document.hidden) new Notification('TopTickGorilla alert',{body:t}); }catch(e){} }); }); }
+  function ordList(){ var ol=$('pdOrdList'), os=me&&me.orders?me.orders:[], al=[]; Object.keys(alerts).forEach(function(k){ alerts[k].forEach(function(a){ al.push([k,a]); }); });
+    var n=os.length+al.length; $('pdOrdN').textContent=n?String(n):''; ol.innerHTML='';
+    if(!n){ ol.innerHTML='<li class="pd-empty">No working orders or alerts. Right-click the chart (or press and hold on a phone) to place one.</li>'; return; }
+    ol.innerHTML='<li class="hd"><span>Market</span><span>Order</span><span>Price</span><span class="hide-s">Stop / target</span><span></span></li>';
+    os.forEach(function(o){ var li=document.createElement('li'); li.innerHTML='<span class="m"></span><span class="s"></span><span class="e"></span><span class="hide-s d"></span><span><button type="button">Cancel</button></span>';
+      li.querySelector('.m').textContent=SY[o.sym].name; var sd=li.querySelector('.s'); sd.textContent=(o.side>0?'Buy ':'Sell ')+o.type+' '+o.qty; sd.className='s '+(o.side>0?'l':'s');
+      li.querySelector('.e').textContent=fmtPx(o.price,o.sym); li.querySelector('.d').textContent=o.stop+' / '+o.target+' pts'; li.querySelector('button').addEventListener('click',function(){ this.disabled=true; cancelOrd(o); }); ol.appendChild(li); });
+    al.forEach(function(x){ var li=document.createElement('li'); li.innerHTML='<span class="m"></span><span class="s">Alert</span><span class="e"></span><span class="hide-s d"></span><span><button type="button">Remove</button></span>';
+      li.querySelector('.m').textContent=SY[x[0]].name; li.querySelector('.s').style.color=YEL; li.querySelector('.e').textContent=fmtPx(x[1].price,x[0]); li.querySelector('.d').textContent=x[1].above?'when price rises to it':'when price falls to it';
+      li.querySelector('button').addEventListener('click',function(){ delAlert(x[0],x[1].id); }); ol.appendChild(li); }); }
   ['pdBuy','pdSell'].forEach(function(id,i){ var b=$(id); ['mouseenter','focus'].forEach(function(ev){ b.addEventListener(ev,function(){ hover=i?-1:1; }); }); ['mouseleave','blur'].forEach(function(ev){ b.addEventListener(ev,function(){ hover=0; }); }); });
   app.querySelectorAll('.pd-lots > button').forEach(function(b){ b.addEventListener('click',function(){ T.qty=+b.dataset.q; ticketState(); pvUntil=performance.now()+2500; }); });
   function closePos(p){ return call('/close',{body:{id:p.id}}).then(function(j){ setMe(j.me); return j; }); }
   $('pdRev').addEventListener('click',function(){ var p=myPos(); if(!p||busy) return; busy=true; ticketState(); var side=p.side>0?'sell':'buy', q=p.qty;
     closePos(p).then(function(){ return new Promise(function(r){ setTimeout(r,900); }); }).then(function(){ busy=false; var keep=T.qty; T.qty=q; order(side); T.qty=keep; })
       .catch(function(e){ busy=false; ticketState(); msg(e.message); }); });
-  $('pdFlatAll').addEventListener('click',function(){ if(!me||!me.open.length) return; var list=me.open.slice(), b=$('pdFlatAll'); b.disabled=true;
-    list.reduce(function(pr,p,i){ return pr.then(function(){ return i?new Promise(function(r){ setTimeout(r,900); }):0; }).then(function(){ return closePos(p); }); },Promise.resolve()).catch(function(e){ msg(e.message); }).then(function(){ b.disabled=false; }); });
+  function flattenAll(){ if(!me) return; var jobs=me.open.map(function(p){ return function(){ return closePos(p); }; }).concat((me.orders||[]).map(function(o){ return function(){ return cancelOrd(o); }; })); if(!jobs.length) return; var b=$('pdFlatAll'); b.disabled=true;
+    jobs.reduce(function(pr,fn,i){ return pr.then(function(){ return i?new Promise(function(r){ setTimeout(r,900); }):0; }).then(fn); },Promise.resolve()).catch(function(e){ msg(e.message); }).then(function(){ b.disabled=false; msg('Flat. All positions closed and orders cancelled.'); }); }
+  $('pdFlatAll').addEventListener('click',flattenAll);
   // right panel tabs (Order / DOM / Calc) and bottom tabs (Leaderboard / Positions / Trades)
   var pane='order';
   function setPane(k){ pane=k; app.querySelectorAll('.pd-ptabs button').forEach(function(b){ var on=b.dataset.pane===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
@@ -5090,7 +5172,7 @@
     if(!/^[A-Za-z0-9_]{3,16}$/.test(n)){ $('pdNameE').textContent='Use 3 to 16 letters, numbers or _.'; return; }
     b.disabled=true; call('/register',{body:{name:n}}).then(function(j){ acct={token:j.token,name:j.name}; try{ localStorage.setItem(AKEY,JSON.stringify(acct)); }catch(x){}
       $('pdNameM').hidden=true; setMe({name:j.name,balance:START,start:START,trades:0,wins:0,open:[],recent:[]}); if(window.gtag) gtag('event','desk_signup');
-      if(pendingSide){ var s=pendingSide; pendingSide=null; order(s); } board(); })
+      if(pendingSide){ var s=pendingSide; pendingSide=null; order(s[0],s[1],s[2]); } board(); })
       .catch(function(x){ $('pdNameE').textContent=x.message; }).then(function(){ b.disabled=false; }); });
   // ---------- leaderboard ----------
   function board(){ if(!API) return; clearTimeout(lbTimer);
@@ -5104,10 +5186,10 @@
   app.querySelectorAll('.pd-btabs button').forEach(function(b){ b.addEventListener('click',function(){ period=b.dataset.p; app.querySelectorAll('.pd-btabs button').forEach(function(x){ x.classList.toggle('on',x===b); }); board(); }); });
   // ---------- symbol & timeframe ----------
   var SNAME={ES:'E-mini S&P 500',GC:'Gold'}, TFN={0:'1000T',1:'1m',3:'3m',5:'5m',15:'15m',60:'1H',240:'4H',1440:'1D',10080:'1W'};
-  function setSym(k){ sym=k; $('pdSymName').textContent=SNAME[k]; app.querySelectorAll('.pd-tab').forEach(function(b){ var on=b.dataset.sym===k; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+  function setSym(k){ sym=k; view.endT=null; $('pdSymName').textContent=SNAME[k]; app.querySelectorAll('.pd-tab').forEach(function(b){ var on=b.dataset.sym===k; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
     ticketState(); posCard(); status(); loadHist(k); poll(); }
   app.querySelectorAll('.pd-tab').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.sym!==sym) setSym(b.dataset.sym); }); });
-  function setTf(v){ tf=v; $('pdTfName').textContent=TFN[v]||''; try{ localStorage.setItem('ttgDeskTf',String(v)); }catch(e){} app.querySelectorAll('.pd-tfs button').forEach(function(x){ var on=+x.dataset.tf===v; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false'); if(on&&x.scrollIntoView&&vis) x.parentNode.scrollLeft=Math.max(0,x.offsetLeft-x.parentNode.clientWidth/2+x.offsetWidth/2); });
+  function setTf(v){ tf=v; view.endT=null; $('pdTfName').textContent=TFN[v]||''; try{ localStorage.setItem('ttgDeskTf',String(v)); }catch(e){} app.querySelectorAll('.pd-tfs button').forEach(function(x){ var on=+x.dataset.tf===v; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false'); if(on&&x.scrollIntoView&&vis) x.parentNode.scrollLeft=Math.max(0,x.offsetLeft-x.parentNode.clientWidth/2+x.offsetWidth/2); });
     loadHist(sym); if(v===0&&API){ feed[sym].tk=null; poll(); } }
   app.querySelectorAll('.pd-tfs button').forEach(function(b){ b.addEventListener('click',function(){ setTf(+b.dataset.tf); }); });
   (function(){ var v=null; try{ v=localStorage.getItem('ttgDeskTf'); }catch(e){} if(v!==null&&app.querySelector('.pd-tfs button[data-tf="'+v+'"]')) setTf(+v); })();
@@ -5116,7 +5198,7 @@
     need.forEach(function(src){ var h=H[src]; if(h&&(h.busy||Date.now()-h.at<(src==='m1'?5:30)*60e3)) return; H[src]=h=h||{}; h.busy=true;
       call('/history?sym='+k+'&src='+src).then(function(j){ h.bars=j.bars; h.at=Date.now(); histVer++; }).catch(function(){ h.at=Date.now(); }).then(function(){ h.busy=false; }); }); }
   // ---------- chart ----------
-  var W=0,H=0,DPR=1, AX=64, BX=22, geo=null, cross=null;
+  var W=0,H=0,DPR=1, AX=64, BX=22, geo=null, cross=null, view={endT:null}, zoom=0, pan=null;
   function size(){ var r=wrap.getBoundingClientRect(); DPR=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; [cv,fx].forEach(function(c){ c.width=Math.round(W*DPR); c.height=Math.round(H*DPR); }); }
   if(window.ResizeObserver) new ResizeObserver(size).observe(wrap); else window.addEventListener('resize',size);
   // ---- candles for any timeframe. 4H, 1D and 1W follow the CME session, which opens at 6 PM ET ----
@@ -5129,12 +5211,22 @@
     return ss-((new Date(ss+216e5).getUTCDay()+6)%7)*864e5-o; }
   function lowerB(a,t){ var lo=0, hi=a.length; while(lo<hi){ var mid=(lo+hi)>>1; if(a[mid][0]<t) lo=mid+1; else hi=mid; } return lo; }
   function agg(map,keys,a,lo,hi,m){ for(var i=lowerB(a,lo);i<a.length;i++){ var b=a[i]; if(b[0]>=hi) break; var t=bucket(b[0],m), c=map[t]; if(!c){ map[t]=c={t:t,o:b[1],h:b[2],l:b[3],c:b[4]}; keys.push(t); } else { if(b[2]>c.h) c.h=b[2]; if(b[3]<c.l) c.l=b[3]; c.c=b[4]; } } }
-  function m1All(k){ var f=feed[k], H=hist[k]||{}, h=H.m1&&H.m1.bars, key=(f.m1ver||0)+':'+histVer; if(f.m1c&&f.m1c.key===key) return f.m1c.a;
+  // older bars loaded while scrolling back, kept apart from the auto-refreshing history
+  var older={}, oldDone={}, oldBusy=false, hbC={};
+  function hb(k,src){ var H=hist[k]||{}, h=H[src]&&H[src].bars||[], o=older[k]&&older[k][src]||[], key=histVer+':'+h.length+':'+o.length+':'+(h[0]&&h[0][0]); var c=hbC[k+src]; if(c&&c.key===key) return c.a;
+    var a=h; if(o.length){ var f0=h.length?h[0][0]:Infinity; a=o.filter(function(b){ return b[0]<f0; }).concat(h); } hbC[k+src]={key:key,a:a.length?a:null}; return a.length?a:null; }
+  function srcFor(m){ return m>=1440?'d1':m>=60?'h1':m>=1?'m1':null; }
+  function loadOlder(){ var k=sym, src=srcFor(tf); if(!API||!src||oldBusy||(oldDone[k]&&oldDone[k][src])) return;
+    var a=src==='m1'?m1All(k):hb(k,src); if(!a||!a.length){ if(src!=='m1') loadHist(k); return; } var before=a[0][0], tries=0; oldBusy=true;
+    (function go(b4){ call('/history?sym='+k+'&src='+src+'&before='+b4).then(function(j){ var O=older[k]||(older[k]={}), cur=O[src]||[], first=cur.length?cur[0][0]:before, nb=j.bars.filter(function(b){ return b[0]<first; });
+      if(nb.length){ O[src]=nb.concat(cur); histVer++; } if(j.done){ (oldDone[k]||(oldDone[k]={}))[src]=true; } else if(!nb.length&&++tries<4&&j.from) return go(j.from); oldBusy=false; })
+      .catch(function(){ setTimeout(function(){ oldBusy=false; },5000); }); })(before); }
+  function m1All(k){ var f=feed[k], h=hb(k,'m1'), key=(f.m1ver||0)+':'+histVer; if(f.m1c&&f.m1c.key===key) return f.m1c.a;
     var a=f.m1; if(h&&h.length){ var fm=f.m1.length?f.m1[0][0]:Infinity; a=h.filter(function(b){ return b[0]<fm; }).concat(f.m1); } f.m1c={key:key,a:a}; return a; }
   function candles(k,D){
     var f=feed[k], m=tf;
     if(m===0){ var T=f.tk, out=[]; if(!T) return out; T.bars.forEach(function(b){ out.push({t:b[0],o:b[1],h:b[2],l:b[3],c:b[4]}); }); if(T.cur) out.push({t:T.cur[0],o:T.cur[1],h:T.cur[2],l:T.cur[3],c:T.cur[4]}); return out; }
-    var H=hist[k]||{}, s1=f.s1, m1=m1All(k), h1=m>=60&&H.h1&&H.h1.bars||null, d1=m>=1440&&h1&&H.d1&&H.d1.bars||null;
+    var s1=f.s1, m1=m1All(k), h1=m>=60&&hb(k,'h1')||null, d1=m>=1440&&h1&&hb(k,'d1')||null;
     var Bs1=s1.length?Math.ceil(s1[0][0]/60e3)*60e3:Infinity, Bm1=m1.length?(h1?Math.ceil(m1[0][0]/3600e3)*3600e3:m1[0][0]):Bs1, Bh1=-Infinity;
     if(h1&&h1.length){ Bh1=h1[0][0]; if(d1){ var bs=bucket(Bh1,1440); Bh1=bs<Bh1?bs+864e5:bs; } }
     var srcs=[]; if(d1) srcs.push([d1,-Infinity,Bh1]); if(h1) srcs.push([h1,d1?Bh1:-Infinity,Bm1]); srcs.push([m1,h1?Bm1:-Infinity,Bs1]);
@@ -5148,17 +5240,23 @@
   function draw(){
     if(!W) size(); var x=ctx, f=feed[sym], S=SY[sym]; x.setTransform(DPR,0,0,DPR,0,0); x.clearRect(0,0,W,H);
     if(!f.loaded){ x.fillStyle=MUT; x.font='600 13px "JetBrains Mono", monospace'; x.textAlign='center'; x.fillText('Loading prices\u2026',W/2,H/2); geo=null; return; }
-    var D=f.open?dclock():f.now, cs=candles(sym,D), slot=W<500?8:10, n=Math.max(10,Math.floor((W-AX-8)/slot)), vs=cs.slice(-n), p=myPos(), px=lastPx();
-    var note='', Hk=hist[sym]||{}; if(tf===0&&(!f.tk||f.tk.bars.length<3)) note='Building 1000-tick bars from live trades…'; else if((tfNeed[tf]||[]).some(function(s){ return !(Hk[s]&&Hk[s].bars); })) note='Loading history…';
+    var D=f.open?dclock():f.now, cs=candles(sym,D), slot=Math.max(3,Math.min(30,(W<500?8:10)+zoom)), n=Math.max(10,Math.floor((W-AX-8)/slot)), end=cs.length;
+    if(view.endT!=null){ var lo2=0, hi2=cs.length; while(lo2<hi2){ var md=(lo2+hi2)>>1; if(cs[md].t<=view.endT) lo2=md+1; else hi2=md; } end=Math.max(Math.min(n,cs.length),lo2); if(end>=cs.length){ end=cs.length; view.endT=null; } }
+    var vs=cs.slice(Math.max(0,end-n),end), p=myPos(), px=lastPx(); $('pdLive').hidden=view.endT==null;
+    if(end-n<=2&&tf!==0) loadOlder();
+    var note='', Hk=hist[sym]||{}; if(tf===0&&(!f.tk||f.tk.bars.length<3)) note='Building 1000-tick bars from live trades…'; else if(oldBusy&&end-n<=2) note='Loading older bars…'; else if(end-n<=0&&oldDone[sym]&&oldDone[sym][srcFor(tf)]) note='Start of the data (June 2010).'; else if((tfNeed[tf]||[]).some(function(s){ return !(Hk[s]&&Hk[s].bars); })) note='Loading history…';
     var ne=$('pdNote'); ne.hidden=!note; if(note&&ne.textContent!==note) ne.textContent=note;
     if(!vs.length){ geo=null; handles(null); return; }
     var hi=-Infinity, lo=Infinity; vs.forEach(function(c){ if(c.h>hi) hi=c.h; if(c.l<lo) lo=c.l; });
     var lines=[]; if(p){ var sl=drag&&drag.k==='sl'?drag.v:p.sl, tp=drag&&drag.k==='tp'?drag.v:p.tp; lines=[[p.entry,WHITE,'entry'],[sl,ORA,'sl'],[tp,PUR,'tp']]; }
     else if(px!=null&&f.open&&(hover||performance.now()<pvUntil)){ var sd=hover||1; lines=[[snap(px-sd*T.stop[sym]),ORA,'psl'],[snap(px+sd*T.target[sym]),PUR,'ptp']]; }
-    lines.forEach(function(l){ if(l[0]>hi) hi=l[0]; if(l[0]<lo) lo=l[0]; });
+    var wo=myOrd(); if(!p&&wo){ lines=[[wo.price,wo.side>0?PUR:ORA,'wo']]; }
+    else if(!p&&OT!=='market'&&oPx[sym]!=null&&f.open){ var sd2=hover||0; lines=[[oPx[sym],WHITE,'pen']]; if(sd2) lines.push([snap(oPx[sym]-sd2*T.stop[sym]),ORA,'psl'],[snap(oPx[sym]+sd2*T.target[sym]),PUR,'ptp']); }
+    if(view.endT==null) lines.forEach(function(l){ if(l[0]>hi) hi=l[0]; if(l[0]<lo) lo=l[0]; });
+    (alerts[sym]||[]).forEach(function(a){ if(view.endT==null&&Math.abs(a.price-(px||a.price))<(hi-lo)*1.5){ if(a.price>hi) hi=a.price; if(a.price<lo) lo=a.price; } });
     var pad=(hi-lo)*.08||S.tick*8; hi+=pad; lo-=pad;
     var oh=$('pdOhlc'), top=(oh?oh.offsetHeight+16:12), bot=H-BX, Y=function(v){ return top+(hi-v)/(hi-lo)*(bot-top); }, X0=W-AX-6-vs.length*slot;
-    geo={Y:Y,inv:function(y){ return hi-(y-top)/(bot-top)*(hi-lo); },hi:hi,lo:lo,vs:vs,X0:X0,slot:slot};
+    geo={Y:Y,inv:function(y){ return hi-(y-top)/(bot-top)*(hi-lo); },hi:hi,lo:lo,vs:vs,X0:X0,slot:slot,cs:cs,end:end,n:n,top:top,bot:bot};
     sessions(x,vs,X0,slot,top,bot);
     // grid + price axis
     var step=niceStep((hi-lo)/6,S.tick); x.font='600 11px "JetBrains Mono", monospace'; x.textAlign='left';
@@ -5174,11 +5272,16 @@
     if(p){ for(var i=0;i<vs.length;i++){ if(vs[i].t<=p.opened&&(i===vs.length-1||vs[i+1].t>p.opened)){ var ex=X0+i*slot+slot/2, ey=Y(p.entry); x.fillStyle=p.side>0?PUR:ORA; x.beginPath(); if(p.side>0){ x.moveTo(ex,ey+6); x.lineTo(ex-7,ey+18); x.lineTo(ex+7,ey+18); } else { x.moveTo(ex,ey-6); x.lineTo(ex-7,ey-18); x.lineTo(ex+7,ey-18); } x.fill(); break; } } }
     // position zone + lines
     if(p){ var yE=Y(p.entry), yS=Y(lines[1][0]), yT=Y(lines[2][0]); x.fillStyle='rgba(249,115,22,.07)'; x.fillRect(0,Math.min(yE,yS),W-AX,Math.abs(yS-yE)); x.fillStyle='rgba(192,132,252,.07)'; x.fillRect(0,Math.min(yE,yT),W-AX,Math.abs(yT-yE)); }
-    lines.forEach(function(l){ var y=Math.round(Y(l[0]))+.5; x.strokeStyle=l[1]; x.globalAlpha=l[2].charAt(0)==='p'?.55:1; x.setLineDash(l[2]==='entry'||l[2].charAt(0)==='p'?[6,5]:[]); x.lineWidth=l[2]==='entry'?1:1.5; x.beginPath(); x.moveTo(0,y); x.lineTo(W-AX,y); x.stroke(); x.setLineDash([]); x.globalAlpha=1; x.lineWidth=1;
+    lines.forEach(function(l){ var y=Math.round(Y(l[0]))+.5; x.strokeStyle=l[1]; x.globalAlpha=l[2].charAt(0)==='p'?.55:1; x.setLineDash(l[2]==='entry'||l[2]==='wo'||l[2].charAt(0)==='p'?[6,5]:[]); x.lineWidth=l[2]==='entry'?1:1.5; x.beginPath(); x.moveTo(0,y); x.lineTo(W-AX,y); x.stroke(); x.setLineDash([]); x.globalAlpha=1; x.lineWidth=1;
       if(l[2]==='entry'){ tag(x,y,l[0],WHITE,'#0A0710'); x.fillStyle=WHITE; x.textAlign='left'; x.font='700 11px "JetBrains Mono", monospace'; x.fillText((p.side>0?'LONG ':'SHORT ')+p.qty+' @ '+fmtPx(p.entry),8,y-6); }
+      else if(l[2]==='wo'){ }
+      else if(l[2]==='pen'){ x.fillStyle=WHITE; x.textAlign='left'; x.font='700 11px "JetBrains Mono", monospace'; x.fillText(OT.toUpperCase()+' '+T.qty+' @ '+fmtPx(l[0])+' · pick Buy or Sell',8,y-6); }
       else if(l[2].charAt(0)==='p'){ x.fillStyle=l[1]; x.textAlign='left'; x.font='700 11px "JetBrains Mono", monospace'; x.fillText((l[2]==='psl'?'STOP ':'TARGET ')+fmtPx(l[0])+' \u00b7 '+(l[2]==='psl'?'\u2212$'+(T.stop[sym]*S.pv*T.qty).toLocaleString():'+$'+(T.target[sym]*S.pv*T.qty).toLocaleString()),8,y-6); } });
     // last price
     if(px!=null){ var y=Math.round(Y(px))+.5, prev=vs.length>1?vs[vs.length-2].c:px, col=px>=vs[vs.length-1].o?PUR:ORA; x.strokeStyle=col; x.globalAlpha=.5; x.setLineDash([2,3]); x.beginPath(); x.moveTo(0,y); x.lineTo(W-AX,y); x.stroke(); x.setLineDash([]); x.globalAlpha=1; tag(x,y,px,col,'#0A0710'); }
+    // alert lines
+    (alerts[sym]||[]).forEach(function(a){ var y=Math.round(Y(a.price))+.5; if(y<0||y>H-BX) return; x.strokeStyle=YEL; x.globalAlpha=.8; x.setLineDash([2,4]); x.beginPath(); x.moveTo(0,y); x.lineTo(W-AX,y); x.stroke(); x.setLineDash([]); x.globalAlpha=1; });
+    tags(wo);
     // crosshair + the bar under it
     var hc=null; if(cross&&cross.x<W-AX){ var hi2=Math.floor((cross.x-X0)/slot); if(hi2>=0&&hi2<vs.length) hc=vs[hi2];
       x.strokeStyle='rgba(240,234,251,.35)'; x.setLineDash([4,4]); x.beginPath(); x.moveTo(Math.round(cross.x)+.5,0); x.lineTo(Math.round(cross.x)+.5,H-BX); x.moveTo(0,Math.round(cross.y)+.5); x.lineTo(W-AX,Math.round(cross.y)+.5); x.stroke(); x.setLineDash([]);
@@ -5193,13 +5296,55 @@
   function sessOf(t){ var e=et(t), m=e.h*60+e.m; if(m>=1080||m<180) return 0; if(m<570) return 1; if(m<960) return 2; return -1; }
   function sessions(x,vs,X0,slot,top,bot){ if(tf<1||tf>15||!vs.length) return; var run=-2, st=0;
     function flush(i){ if(run<0) return; var x1=X0+st*slot, x2=X0+i*slot; x.fillStyle='rgba('+SESS[run][1]+',.05)'; x.fillRect(x1,0,x2-x1,H-BX); x.fillStyle='rgba('+SESS[run][1]+',.55)'; x.fillRect(x1,0,x2-x1,2);
-      if(x2-x1>60){ x.font='700 10px "JetBrains Mono", monospace'; x.textAlign='left'; x.fillStyle='rgba('+SESS[run][1]+',.8)'; x.fillText(SESS[run][0].toUpperCase(),x1+6,H-BX-8); } }
+      if(x2-x1>60){ x.font='700 10px "JetBrains Mono", monospace'; x.textAlign='left'; x.fillStyle='rgba('+SESS[run][1]+',.8)'; x.fillText(SESS[run][0].toUpperCase(),x1+6,top+4); } }
     for(var i=0;i<vs.length;i++){ var s2=sessOf(vs[i].t); if(s2!==run){ flush(i); run=s2; st=i; } } flush(vs.length); }
   var ohlcKey='';
   function ohlc(c){ var el=$('pdBar'); if(!c){ if(ohlcKey){ el.textContent=''; ohlcKey=''; } return; } var S=SY[sym], d=c.c-c.o, k=[sym,c.t,c.o,c.h,c.l,c.c].join(); if(k===ohlcKey) return; ohlcKey=k; var cl=d>=0?'u':'d';
     el.innerHTML='<em>O</em><span class="'+cl+'">'+c.o.toFixed(S.dec)+'</span> <em>H</em><span class="'+cl+'">'+c.h.toFixed(S.dec)+'</span> <em>L</em><span class="'+cl+'">'+c.l.toFixed(S.dec)+'</span> <em>C</em><span class="'+cl+'">'+c.c.toFixed(S.dec)+'</span> <span class="'+cl+'">'+(d>=0?'+':'')+d.toFixed(S.dec)+' ('+(d>=0?'+':'')+(d/c.o*100).toFixed(2)+'%)</span>'; }
-  cv.addEventListener('pointermove',function(e){ if(drag) return; var r=wrap.getBoundingClientRect(); cross={x:e.clientX-r.left,y:e.clientY-r.top}; });
+  function tags(wo){ var box=$('pdTags'), want=[]; if(geo){ if(wo&&!myPos()) want.push(['o'+wo.id,wo.price,(wo.side>0?'ob':'os'),ordTxt(wo).replace(' '+SY[wo.sym].name,''),function(){ cancelOrd(wo); }]);
+      (alerts[sym]||[]).forEach(function(a){ want.push(['a'+a.id,a.price,'al','ALERT '+fmtPx(a.price),function(){ delAlert(sym,a.id); }]); }); }
+    var seen={}; want.forEach(function(w){ seen[w[0]]=1; var b=box.querySelector('[data-k="'+w[0]+'"]'); if(!b){ b=document.createElement('button'); b.type='button'; b.dataset.k=w[0]; b.addEventListener('click',function(){ b._fn(); }); box.appendChild(b); }
+      b._fn=w[4]; b.className=w[2]; if(b.textContent!==w[3]) b.textContent=w[3]; b.setAttribute('aria-label',w[3]+': remove'); var y=geo.Y(w[1]); b.style.top=Math.max(geo.top,Math.min(geo.bot,y))+'px'; });
+    Array.prototype.slice.call(box.children).forEach(function(b){ if(!seen[b.dataset.k]) b.remove(); }); }
+  // pan by dragging (or scrolling sideways); the mouse wheel and the +/- buttons zoom
+  function setEnd(e2){ var g=geo; if(!g) return; e2=Math.round(e2); if(e2>=g.cs.length){ view.endT=null; return; } e2=Math.max(Math.min(g.n,g.cs.length),e2); view.endT=g.cs[e2-1].t; }
+  cv.addEventListener('pointerdown',function(e){ if(e.button!==0||e.metaKey||e.ctrlKey||!geo) return; pan={x0:e.clientX,y0:e.clientY,end:geo.end,id:e.pointerId,moved:false}; lp.start(e); });
+  cv.addEventListener('pointermove',function(e){ if(drag) return; var r=wrap.getBoundingClientRect(); cross={x:e.clientX-r.left,y:e.clientY-r.top};
+    if(pan&&pan.id===e.pointerId&&geo){ var dx=e.clientX-pan.x0; if(!pan.moved&&Math.abs(dx)>4){ pan.moved=true; lp.cancel(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} } if(pan.moved){ setEnd(pan.end-dx/geo.slot); cross=null; } }
+    else if(Math.abs(e.clientY-(pan?pan.y0:e.clientY))>8) lp.cancel(); });
+  function endPan(){ pan=null; lp.cancel(); }
+  cv.addEventListener('pointerup',function(e){ var was=pan&&pan.moved; endPan(); if(!was&&e.metaKey) openCtx(e); });
+  cv.addEventListener('pointercancel',endPan);
   cv.addEventListener('pointerleave',function(){ cross=null; });
+  cv.addEventListener('dblclick',function(){ view.endT=null; });
+  cv.addEventListener('wheel',function(e){ if(!geo) return; e.preventDefault(); if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){ var d=e.shiftKey?e.deltaY:e.deltaX; setEnd(geo.end+d/geo.slot); } else { zoom=Math.max(-7,Math.min(20,zoom+(e.deltaY<0?1:-1))); } },{passive:false});
+  $('pdZi').addEventListener('click',function(){ zoom=Math.min(20,zoom+2); });
+  $('pdZo').addEventListener('click',function(){ zoom=Math.max(-7,zoom-2); });
+  $('pdLive').addEventListener('click',function(){ view.endT=null; });
+  // right-click, Cmd/Ctrl-click or press-and-hold on the chart: trade, flatten or set an alert at that price
+  var lp={t:0,start:function(e){ if(e.pointerType==='mouse') return; clearTimeout(lp.t); var ev={clientX:e.clientX,clientY:e.clientY}; lp.t=setTimeout(function(){ pan=null; openCtx(ev); },550); },cancel:function(){ clearTimeout(lp.t); }};
+  cv.addEventListener('contextmenu',function(e){ e.preventDefault(); openCtx(e); });
+  function openCtx(e){ var g=geo, f=feed[sym], m=$('pdCtx'); if(!g) return; var r=wrap.getBoundingClientRect(), y=e.clientY-r.top, xx=e.clientX-r.left; if(y<g.top-6||y>g.bot+6) return;
+    var v=snap(g.inv(y)), L=lastPx(), p=myPos(), wo=myOrd(), q=T.qty, S=SY[sym], items=[], open=f.open&&L!=null;
+    var add=function(cls,txt,sub,fn,dis){ items.push({cls:cls,txt:txt,sub:sub,fn:fn,dis:dis}); };
+    items.push({hd:SY[sym].name+' @ '+fmtPx(v)});
+    if(!p&&!wo&&L!=null){ var below=v<L;
+      if(v!==snap(L)){ add('b',below?'Buy limit':'Buy stop',q+' @ '+fmtPx(v),function(){ order('buy',below?'limit':'stop',v); },!open);
+        add('s',below?'Sell stop':'Sell limit',q+' @ '+fmtPx(v),function(){ order('sell',below?'stop':'limit',v); },!open); items.push({hr:1}); }
+      add('b','Buy market',q+' lot'+(q>1?'s':''),function(){ order('buy'); },!open); add('s','Sell market',q+' lot'+(q>1?'s':''),function(){ order('sell'); },!open); }
+    if(p&&L!=null){ var win=(v-L)*p.side>0; add(win?'b':'s',win?'Move target here':'Move stop here',fmtPx(v),function(){ var sl=p.sl, tp=p.tp; if(win) tp=v; else sl=v; p.sl=sl; p.tp=tp; posCard(); modify(p,sl,tp); },!open||v===snap(L));
+      add('','Close position',(p.side>0?'long ':'short ')+p.qty,function(){ $('pdFlat').click(); },!open); add('','Reverse','',function(){ $('pdRev').click(); },!open); }
+    if(wo) add('','Cancel order',ordTxt(wo).split(' @ ')[0].replace(' '+S.name,''),function(){ cancelOrd(wo); });
+    if(me&&(me.open.length||(me.orders||[]).length)) add('','Flatten all','close + cancel',flattenAll);
+    items.push({hr:1}); add('a','Add alert',fmtPx(v),function(){ addAlert(v); });
+    if(alerts[sym].length) add('','Remove alerts',String(alerts[sym].length),function(){ alerts[sym]=[]; saveAlerts(); });
+    m.innerHTML=''; items.forEach(function(it){ if(it.hr){ m.appendChild(document.createElement('hr')); return; } if(it.hd){ var d=document.createElement('div'); d.className='hd'; d.textContent=it.hd; m.appendChild(d); return; }
+      var b=document.createElement('button'); b.type='button'; b.setAttribute('role','menuitem'); b.className=it.cls; b.disabled=!!it.dis; b.innerHTML='<span></span><b></b>'; b.firstChild.textContent=it.txt; b.lastChild.textContent=it.sub||'';
+      b.addEventListener('click',function(){ closeCtx(); it.fn(); }); m.appendChild(b); });
+    m.hidden=false; var mw=m.offsetWidth, mh=m.offsetHeight; m.style.left=Math.max(4,Math.min(xx,W-mw-4))+'px'; m.style.top=Math.max(4,Math.min(y,H-mh-4))+'px'; var fb=m.querySelector('button:not(:disabled)'); if(fb) fb.focus({preventScroll:true}); }
+  function closeCtx(){ $('pdCtx').hidden=true; }
+  document.addEventListener('pointerdown',function(e){ if(!$('pdCtx').hidden&&!$('pdCtx').contains(e.target)) closeCtx(); },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCtx(); });
   function tag(x,y,v,bg,fg){ x.fillStyle=bg; x.fillRect(W-AX,y-10,AX,20); x.fillStyle=fg; x.textAlign='left'; x.font='700 11px "JetBrains Mono", monospace'; x.fillText(fmtPx(v),W-AX+6,y+4); }
   function niceStep(r,tick){ var m=[1,2,2.5,5,10], p=Math.pow(10,Math.floor(Math.log10(r))); for(var i=0;i<m.length;i++){ if(m[i]*p>=r) return Math.max(tick,m[i]*p); } return 10*p; }
   function handles(p,lines){
@@ -5245,7 +5390,7 @@
     for(var i=0;i<queue.length;i++){ var c=queue[i]; if(c.sym!==sym||c.reason==='manual'||dclock(c.sym)>=c.closed||!feed[c.sym].open){ queue.splice(i,1); i--; if(c.sym!==sym){ msg((c.reason==='tp'?'Target hit on ':c.reason==='sl'?'Stopped out on ':'Closed ')+SY[c.sym].name+': '+money(c.pnl,true)); countTo($('pdBal'),me?me.balance:START); board(); } else exitFx(c); } }
     var px=lastPx(), el=$('pdPx'); if(px!==lastPxShown){ el.classList.remove('up','dn'); if(lastPxShown!=null&&px!=null) el.classList.add(px>lastPxShown?'up':'dn'); el.textContent=fmtPx(px); lastPxShown=px;
       var f=feed[sym], ref=f.m1.length?f.m1[0][1]:null; $('pdChg').textContent=ref&&px!=null?((px-ref>=0?'+':'')+(px-ref).toFixed(SY[sym].dec)+' since '+hhmm(f.m1[0][0])+' ET'):''; }
-    dom(); var tu=0, tn=false; if(me) me.open.forEach(function(q){ var qp=lastPx(q.sym); if(qp!=null&&feed[q.sym].loaded){ var uu=upl(q,qp); tu+=uu; tn=true; var row=$('pdPosList').querySelector('li[data-id="'+q.id+'"] .u'); if(row){ row.textContent=money(uu,true); row.className='u '+(uu>0?'up-t':uu<0?'dn-t':''); } } });
+    checkAlerts(); dom(); var tu=0, tn=false; if(me) me.open.forEach(function(q){ var qp=lastPx(q.sym); if(qp!=null&&feed[q.sym].loaded){ var uu=upl(q,qp); tu+=uu; tn=true; var row=$('pdPosList').querySelector('li[data-id="'+q.id+'"] .u'); if(row){ row.textContent=money(uu,true); row.className='u '+(uu>0?'up-t':uu<0?'dn-t':''); } } });
     var ut=$('pdUplTop'); ut.textContent=tn?money(tu,true):'$0.00'; ut.className=tn&&tu>0?'up-t':tn&&tu<0?'dn-t':'';
     var p=myPos(); if(p&&px!=null){ var u=upl(p,px), r=(px-p.entry)*p.side/Math.abs(p.entry-p.sl||1), ue=$('pdUpl'); ue.textContent=money(u,true); ue.className='pd-upl '+(u>0?'up':u<0?'dn':''); $('pdR').textContent=(r>=0?'+':'')+r.toFixed(1)+'R \u00b7 open P&L incl. fees'; }
     if(t-(frame.st||0)>15000){ frame.st=t; status(); }
