@@ -1580,10 +1580,72 @@
   @media (prefers-reduced-motion: reduce) { .hx-t { animation: none; } }
   .hx-out { color: transparent; -webkit-text-stroke: 2px #F0EAFB; }
   .hx-solid { color: #F97316; }
-  .hx-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9C93B3; }
+  .hx-lgw { position: relative; z-index: 3; margin-top: 22px; max-width: 760px; }
+  .hx-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin: 0; padding: 8px 10px 8px 0; background: none; border: 0; border-bottom: 1px dashed transparent; text-align: left; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9C93B3; transition: border-color .25s; -webkit-tap-highlight-color: transparent; }
+  .hx-legend:hover, .hx-legend:focus-visible, .hx-lgw.open .hx-legend { border-bottom-color: rgba(249,115,22,.55); outline: none; }
+  .hx-lq { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 4px; border: 1px solid rgba(249,115,22,.5); background: rgba(249,115,22,.08); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #F97316; transform: skewX(-7deg); transition: background .25s, color .25s; }
+  .hx-lq em { display: grid; place-items: center; width: 17px; height: 17px; background: #F97316; color: #0A0710; font-style: normal; font-size: 11px; animation: hxQ 2.4s ease-in-out 3s infinite; }
+  .hx-lq svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .35s cubic-bezier(.2,.9,.25,1); }
+  .hx-legend:hover .hx-lq { background: #F97316; color: #0A0710; }
+  .hx-legend:hover .hx-lq em { background: #0A0710; color: #F97316; }
+  .hx-lgw.open .hx-lq svg { transform: rotate(180deg); }
+  .hx-lgw.open .hx-lq em { animation: none; }
+  @keyframes hxQ { 0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,.6); } 85% { box-shadow: 0 0 0 7px rgba(249,115,22,0); } }
+  .hx-lp { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.9,.25,1); }
+  .hx-lgw.open .hx-lp { grid-template-rows: 1fr; }
+  .hx-lp-in { overflow: hidden; min-height: 0; }
+  .hx-lp-card { position: relative; margin-top: 12px; padding: 20px 22px 18px; border: 1px solid #2E2340; border-left: 3px solid #F97316; background: linear-gradient(115deg, rgba(249,115,22,.09), rgba(18,13,28,.94) 38%, rgba(192,132,252,.08)); backdrop-filter: blur(6px); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 0; transform: translateY(-10px); transition: opacity .35s, transform .5s cubic-bezier(.2,.9,.25,1); }
+  .hx-lp-card::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #F97316, #C084FC, transparent); opacity: 0; }
+  .hx-lgw.open .hx-lp-card { opacity: 1; transform: none; }
+  .hx-lgw.open .hx-lp-card::after { animation: hxScan 1.1s cubic-bezier(.4,0,.2,1) .1s both; }
+  @keyframes hxScan { 0% { top: 0; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+  .hx-lp-tag { font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: #F97316; }
+  .hx-lp-grid { display: grid; grid-template-columns: 1fr 190px; gap: 20px; margin-top: 12px; align-items: center; }
+  .hx-lp-row { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(46,35,64,.8); opacity: 0; transform: translateX(-12px); transition: opacity .4s, transform .45s cubic-bezier(.2,.9,.25,1); transition-delay: 0s; }
+  .hx-lgw.open .hx-lp-row, .hx-lgw.open .hx-lp-fig { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i) * .08s); }
+  .hx-lp-row .k { align-self: start; padding: 4px 0; text-align: center; font: 400 17px 'Anton', sans-serif; letter-spacing: .04em; color: #0A0710; background: #F97316; transform: skewX(-7deg); }
+  .hx-lp-row:nth-child(even) .k { background: #C084FC; }
+  .hx-lp-row p { margin: 0; font-size: 14px; line-height: 1.6; color: #C4BCD6; }
+  .hx-lp-row p b { color: #F0EAFB; }
+  .hx-lp-row p b.o { color: #F0EAFB; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .hx-lp-row .up { color: #F97316; font-weight: 700; } .hx-lp-row .dn { color: #C084FC; font-weight: 700; }
+  .hx-lp-fig { margin: 0; opacity: 0; transform: scale(.92); transition: opacity .45s, transform .5s cubic-bezier(.2,.9,.25,1); }
+  .hx-lp-fig svg { width: 100%; height: auto; overflow: visible; }
+  .hx-lp-fig .wk { stroke: var(--cc, #F97316); stroke-width: 2.5; stroke-dasharray: 180; stroke-dashoffset: 180; }
+  .hx-lp-fig .bd { fill: var(--cc, #F97316); transform-origin: 70px 110px; transform: scaleY(0); }
+  .hx-lp-fig .lb line { stroke: #6B6280; stroke-width: 1; stroke-dasharray: 3 3; }
+  .hx-lp-fig .lb text { font: 700 12px 'JetBrains Mono', monospace; fill: #9C93B3; } .hx-lp-fig .lb tspan { fill: #F0EAFB; }
+  .hx-lp-fig .lb { opacity: 0; }
+  .hx-lgw.open .hx-lp-fig .wk { animation: hxWick .7s ease-out .3s forwards; }
+  .hx-lgw.open .hx-lp-fig .bd { animation: hxBody .55s cubic-bezier(.2,.9,.25,1) .55s forwards; }
+  .hx-lgw.open .hx-lp-fig .lb { animation: hxLb .4s ease-out forwards; }
+  .hx-lgw.open .hx-lp-fig .lb:nth-of-type(1) { animation-delay: .8s; } .hx-lgw.open .hx-lp-fig .lb:nth-of-type(2) { animation-delay: .9s; } .hx-lgw.open .hx-lp-fig .lb:nth-of-type(3) { animation-delay: 1s; } .hx-lgw.open .hx-lp-fig .lb:nth-of-type(4) { animation-delay: 1.1s; }
+  @keyframes hxWick { to { stroke-dashoffset: 0; } }
+  @keyframes hxBody { to { transform: scaleY(1); } }
+  @keyframes hxLb { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+  .hx-lp-fig figcaption { margin-top: 6px; text-align: center; font: 700 10px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #6B6280; }
+  .hx-lp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(46,35,64,.8); }
+  .hx-lp-tip { flex: 1 1 260px; font-size: 12px; line-height: 1.5; color: #9C93B3; }
+  .hx-lp-cta { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .hx-lp-cta a { font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #F97316; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .hx-lp-cta a + a { color: #C084FC; }
+  .hx-lp-cta a:hover { border-bottom-color: currentColor; }
+  @media (max-width: 640px) { .hx-lp-grid { grid-template-columns: 1fr; } .hx-lp-fig { max-width: 150px; margin: 0 auto; order: -1; } .hx-lp-card { padding: 16px 14px; } .hx-lp-row { grid-template-columns: 50px 1fr; } .hx-lp-row .k { font-size: 15px; } }
   .hx-legend b { color: #F0EAFB; font-weight: 700; }
   .hx-legend i { font-style: normal; color: #F0EAFB; }
-  .hx-desc { margin-top: 22px; max-width: 640px; font-size: 18px; line-height: 1.6; color: #C4BCD6; }
+  .hx-desc { margin-top: 26px; max-width: 680px; }
+  .hx-lead { margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(30px, 4.6vw, 46px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: #F0EAFB; transform: skewX(-7deg); transform-origin: left bottom; }
+  .hx-lead .w { display: inline-block; animation: hxWord .7s cubic-bezier(.2,.9,.25,1) calc(1.15s + var(--i) * .14s) both; }
+  .hx-lead .hl { background: linear-gradient(100deg, #F97316 0%, #FDBA74 45%, #C084FC 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @keyframes hxWord { from { opacity: 0; transform: translateY(70%) skewY(6deg); filter: blur(8px); } }
+  .hx-feats { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .hx-feats li { animation: hxChip .55s cubic-bezier(.2,.9,.25,1) calc(1.6s + var(--i) * .11s) both; }
+  .hx-feats a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px 8px 11px; border: 1px solid #2E2340; border-left: 2px solid #F97316; background: rgba(18,13,28,.72); font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #C4BCD6; text-decoration: none; transform: skewX(-7deg); transition: color .2s, border-color .2s, background .2s; }
+  .hx-feats a::before { content: ''; width: 6px; height: 6px; background: #F97316; transform: rotate(45deg); flex: none; }
+  .hx-feats li:nth-child(even) a { border-left-color: #C084FC; }
+  .hx-feats li:nth-child(even) a::before { background: #C084FC; }
+  .hx-feats a:hover { color: #F0EAFB; border-color: #F97316; background: rgba(249,115,22,.1); }
+  @keyframes hxChip { from { opacity: 0; transform: translateX(-14px); } }
   .hx-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
   .hx-btn { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; padding: 16px 26px; border-radius: 6px; background: #F97316; color: #0A0710; border: 1px solid #F97316; cursor: pointer; text-decoration: none; transition: transform .15s ease, background .15s ease; }
   .hx-btn:hover { transform: translateY(-2px); background: #FB8A3C; }
@@ -1611,7 +1673,7 @@
     .hx-title { font-size: clamp(64px, 22vw, 160px); }
     .hx-out { -webkit-text-stroke-width: 1.5px; }
     .hx-legend { font-size: 12px; gap: 4px 14px; }
-    .hx-desc { font-size: 16px; }
+    .hx-feats a { font-size: 11px; padding: 7px 11px 7px 9px; }
     .hx-btn { flex: 1 1 100%; text-align: center; }
     .hx-btn.hx-trade { font-size: 22px; letter-spacing: .02em; padding: 22px 26px; min-height: 72px; border-radius: 10px; box-shadow: 0 10px 30px rgba(249,115,22,.35); }
   }
@@ -1640,7 +1702,7 @@
     .hx-ctas .hx-btn { flex: 1 1 100%; font-size: 24px; padding: 20px 26px; }
     .hx-ctas .hx-btn.ghost { font-size: 19px; padding: 15px 26px; }
   }
-  @media (prefers-reduced-motion: reduce) { .hx-solid, .hx-ctas .hx-trade { animation: none; background-position: 0 0; } .hx-bar { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .hx-solid, .hx-ctas .hx-trade { animation: none; background-position: 0 0; } .hx-bar, .hx-lead .w, .hx-feats li, .hx-lq em { animation: none; } .hx-lp, .hx-lp-card, .hx-lp-row, .hx-lp-fig { transition: none; } .hx-lgw.open .hx-lp-fig .wk, .hx-lgw.open .hx-lp-fig .bd, .hx-lgw.open .hx-lp-fig .lb { animation-duration: .01s; animation-delay: 0s; } }
 
   /* TRADE NOW: live order-ticket button (running candles, live price, magnet, spotlight, fill burst) */
   .hx-ctas .hx-trade { overflow: hidden; isolation: isolate; min-width: 360px; padding: 30px 46px 20px; --tx: 0px; --ty: 0px; transform: translate(var(--tx), var(--ty)) skewX(-12deg); transition: transform .28s cubic-bezier(.2,.9,.25,1), box-shadow .2s ease; }
@@ -2315,11 +2377,52 @@
         <h1 class="hx-title" aria-label="TopTickGorilla"><span class="hx-out"><span class="hx-t">T</span>OP<span class="hx-t t2">T</span>ICK</span><span class="hx-solid">GORILLA</span></h1>
         <div class="hx-bar" aria-hidden="true"></div>
       </div>
-      <div class="hx-legend" aria-hidden="true">
-        <b>NQ · 1m</b><span id="hxTime">--:-- ET</span>
-        <span>O <i id="hxO">--</i></span><span>H <i id="hxH">--</i></span><span>L <i id="hxL">--</i></span><span>C <i id="hxC">--</i></span>
+      <div class="hx-lgw" id="hxLgw">
+        <button type="button" class="hx-legend" id="hxLeg" aria-expanded="false" aria-controls="hxLp">
+          <b>NQ · 1m</b><span id="hxTime">--:-- ET</span>
+          <span>O <i id="hxO">--</i></span><span>H <i id="hxH">--</i></span><span>L <i id="hxL">--</i></span><span>C <i id="hxC">--</i></span>
+          <span class="hx-lq"><em>?</em>What's this<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span>
+        </button>
+        <div class="hx-lp" id="hxLp" role="region" aria-label="How to read the price line">
+          <div class="hx-lp-in">
+            <div class="hx-lp-card">
+              <div class="hx-lp-tag">// How to read this line</div>
+              <div class="hx-lp-grid">
+                <div class="hx-lp-rows">
+                  <div class="hx-lp-row" style="--i:0"><span class="k">NQ</span><p><b>The market.</b> NQ is the E-mini Nasdaq-100 futures contract: one ticker that moves with the 100 biggest Nasdaq companies like Apple, Nvidia and Microsoft. Each 1-point move is worth $20 per contract. The Micro version, MNQ, is $2 a point.</p></div>
+                  <div class="hx-lp-row" style="--i:1"><span class="k">1m</span><p><b>The timeframe.</b> Each candle on the chart is one minute of trading. A 5m chart would pack five minutes into each candle.</p></div>
+                  <div class="hx-lp-row" style="--i:2"><span class="k">ET</span><p><b>The time.</b> When that candle printed, in New York time. Futures trade nearly 24 hours, Sunday evening to Friday afternoon.</p></div>
+                  <div class="hx-lp-row" style="--i:3"><span class="k">OHLC</span><p><b>The four prices of a candle.</b> <b class="o">Open</b> is the first trade of the minute, <b class="o">High</b> the highest, <b class="o">Low</b> the lowest and <b class="o">Close</b> the last. Close above open means buyers won the minute (<span class="up">orange</span>); close below means sellers won (<span class="dn">purple</span>).</p></div>
+                </div>
+                <figure class="hx-lp-fig" style="--i:2" aria-hidden="true">
+                  <svg viewBox="0 0 200 220" id="hxLpSvg">
+                    <line class="wk" x1="70" x2="70" y1="20" y2="200"/>
+                    <rect class="bd" x="50" y="62" width="40" height="96"/>
+                    <g class="lb"><line x1="74" x2="112" y1="20" y2="20"/><text x="116" y="24">H <tspan id="hxLpH">--</tspan></text></g>
+                    <g class="lb"><line x1="94" x2="112" y1="62" y2="62"/><text x="116" y="66" id="hxLpTopT">C <tspan id="hxLpTop">--</tspan></text></g>
+                    <g class="lb"><line x1="94" x2="112" y1="158" y2="158"/><text x="116" y="162" id="hxLpBotT">O <tspan id="hxLpBot">--</tspan></text></g>
+                    <g class="lb"><line x1="74" x2="112" y1="200" y2="200"/><text x="116" y="204">L <tspan id="hxLpL">--</tspan></text></g>
+                  </svg>
+                  <figcaption id="hxLpCap">The latest candle, live from the line above.</figcaption>
+                </figure>
+              </div>
+              <div class="hx-lp-foot">
+                <span class="hx-lp-tip">On a computer, hover any candle on the chart to read it. Prices on this site are delayed and for learning only.</span>
+                <span class="hx-lp-cta"><a href="#trade" onclick="openDesk(); return false;">Practice on the Paper Desk &rarr;</a><a href="#journal">Read the Field Guide &rarr;</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="hx-desc">Learn your edge. Free trading guides, live market data, daily key levels &amp; the 8AM ORB bot.</p>
+      <div class="hx-desc">
+        <p class="hx-lead" aria-label="Learn your edge."><span class="w" style="--i:0">Learn</span> <span class="w" style="--i:1">your</span> <span class="w hl" style="--i:2">edge.</span></p>
+        <ul class="hx-feats" aria-label="What's free on TopTickGorilla">
+          <li style="--i:0"><a href="#journal">Free trading guides</a></li>
+          <li style="--i:1"><a href="#" onclick="openDash(); return false;">Market data</a></li>
+          <li style="--i:2"><a href="#" onclick="openDash(); return false;">Daily key levels</a></li>
+          <li style="--i:3"><a href="#orb-today">8AM ORB bot</a></li>
+        </ul>
+      </div>
       <div class="hx-ctas">
         <button type="button" class="hx-btn hx-trade" id="hxTrade" aria-label="Trade Now: open the Paper Desk"><canvas class="hxt-cv" aria-hidden="true"></canvas><span class="hxt-tick" aria-hidden="true"><i></i>NQ <b id="hxtPx">--</b></span><span class="hxt-side" aria-hidden="true" id="hxtSide">BUY MKT</span><span class="hxt-lbl" id="hxtLbl">Trade Now</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
         <a href="#journal" class="hx-btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Free Resources</span></a>
@@ -5742,6 +5845,27 @@
       .catch(function(er){ msg.className='ml-msg err'; msg.textContent=(er&&er.message&&er.message!=='x')?er.message:'Couldn\u2019t sign you up. Try again.'; })
       .then(function(){ go.disabled=false; go.textContent='Join the list'; });
   });
+})();
+</script>
+<script>
+/* Hero price line: tap to open a beginner's guide to NQ, 1m, ET and OHLC */
+(function(){
+  var w=document.getElementById('hxLgw'), b=document.getElementById('hxLeg'); if(!w||!b) return;
+  var $=function(id){return document.getElementById(id)}, f=$('hxLpSvg');
+  function sync(){
+    var n=function(id){return parseFloat(($(id).textContent||'').replace(/,/g,''))}, o=n('hxO'), c=n('hxC'), h=n('hxH'), l=n('hxL');
+    if(isNaN(o)||isNaN(c)) return; var up=c>=o;
+    f.parentNode.style.setProperty('--cc', up?'#F97316':'#C084FC');
+    $('hxLpH').textContent=$('hxH').textContent; $('hxLpL').textContent=$('hxL').textContent;
+    $('hxLpTopT').firstChild.nodeValue=up?'C ':'O '; $('hxLpTop').textContent=up?$('hxC').textContent:$('hxO').textContent;
+    $('hxLpBotT').firstChild.nodeValue=up?'O ':'C '; $('hxLpBot').textContent=up?$('hxO').textContent:$('hxC').textContent;
+    $('hxLpCap').textContent=(up?'Buyers won this minute':'Sellers won this minute')+' \u00b7 '+$('hxTime').textContent;
+  }
+  var mo=new MutationObserver(function(){ if(w.classList.contains('open')) sync(); });
+  mo.observe($('hxC'),{childList:true,characterData:true,subtree:true});
+  function set(open){ w.classList.toggle('open',open); b.setAttribute('aria-expanded',open); if(open){ sync(); if(window.gtag) gtag('event','hero_legend_open'); } }
+  b.addEventListener('click',function(){ set(!w.classList.contains('open')); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&w.classList.contains('open')){ set(false); b.focus(); } });
 })();
 </script>
 </body>
