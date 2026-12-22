@@ -64,6 +64,8 @@ export class Desk {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT, player TEXT, sym TEXT, side INTEGER, qty INTEGER, type TEXT, price REAL, stop REAL, target REAL, created INTEGER, checked INTEGER, status TEXT, pos INTEGER)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS ord_work ON orders(status, sym)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS regs(ip TEXT, day TEXT, n INTEGER, PRIMARY KEY(ip, day))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS subs(email TEXT PRIMARY KEY COLLATE NOCASE, created INTEGER, src TEXT, country TEXT)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS subips(ip TEXT, day TEXT, n INTEGER, PRIMARY KEY(ip, day))`);
     // One-time wipes: bump WIPE to clear the leaderboard (finished trades) and put every account back to the start.
     this.sql.exec(`CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v INTEGER)`);
     const wiped = this.sql.exec(`SELECT v FROM meta WHERE k='wipe'`).toArray();
@@ -267,6 +269,25 @@ export class Desk {
         const rows = this.sql.exec(`SELECT p.name name, ROUND(SUM(x.pnl),2) pnl, COUNT(*) n, SUM(CASE WHEN x.pnl>0 THEN 1 ELSE 0 END) w, x.player pid FROM positions x JOIN players p ON p.id=x.player WHERE x.status='closed' AND x.${per}=? GROUP BY x.player ORDER BY pnl DESC`, key).toArray();
         const pl = await this.player(req); const mine = pl ? rows.findIndex(r => r.pid === pl.id) : -1;
         return json({ period: per, key, total: rows.length, top: rows.slice(0, 25).map((r, i) => ({ rank: i + 1, name: r.name, pnl: r.pnl, n: r.n, w: r.w, me: !!pl && r.pid === pl.id })), mine: mine >= 0 ? { rank: mine + 1, pnl: rows[mine].pnl, n: rows[mine].n } : null });
+      }
+      if (path === '/subscribe' && req.method === 'POST') {
+        // email list: one address per row, kept on this server; export with /subscribers.csv
+        const email = String(body.email || '').trim().toLowerCase().slice(0, 120), src = String(body.src || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
+        if (body.hp) return json({ ok: true });
+        if (!/^[^\s@,;"<>]+@[^\s@,;"<>]+\.[a-z]{2,}$/i.test(email)) return err('Add a valid email.');
+        const ip = req.headers.get('cf-connecting-ip') || 'x', day = tradeDay(Date.now());
+        const r = this.sql.exec(`SELECT n FROM subips WHERE ip=? AND day=?`, ip, day).toArray()[0];
+        if (r && r.n >= 10) return err('Too many sign-ups from here today.', 429);
+        this.sql.exec(`INSERT INTO subips(ip,day,n) VALUES(?,?,1) ON CONFLICT(ip,day) DO UPDATE SET n=n+1`, ip, day);
+        this.sql.exec(`INSERT OR IGNORE INTO subs(email,created,src,country) VALUES(?,?,?,?)`, email, Date.now(), src, (req.headers.get('cf-ipcountry') || '').slice(0, 2));
+        return json({ ok: true });
+      }
+      if (path === '/subscribers.csv') {
+        const tok = this.env.ADMIN_TOKEN, auth = req.headers.get('authorization') || '', q = url.searchParams.get('key') || '';
+        if (!tok || (auth !== 'Bearer ' + tok && q !== tok)) return err('Not found', 404);
+        const rows = this.sql.exec(`SELECT email, created, src, country FROM subs ORDER BY created`).toArray();
+        const csv = 'email,joined_utc,source,country\n' + rows.map(r => [r.email, new Date(r.created).toISOString(), r.src, r.country].join(',')).join('\n') + '\n';
+        return new Response(csv, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="toptickgorilla-subscribers.csv"', 'cache-control': 'no-store' } });
       }
       if (path === '/register' && req.method === 'POST') {
         const name = String(body.name || '').trim();
