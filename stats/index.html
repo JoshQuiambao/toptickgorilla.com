@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Numbers | TopTickGorilla</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages.css">
+<style>
+.st-lock { max-width:460px; margin-top:26px; }
+.st-lock input { width:100%; min-height:50px; padding:0 14px; border:1px solid #3A2E55; background:#0A0710; color:var(--white); font:inherit; font-size:16px; }
+.st-lock input:focus { outline:none; border-color:var(--ora); }
+.st-lock .pg-btn { margin-top:12px; }
+.st-msg { margin-top:10px; font:700 13px 'JetBrains Mono',monospace; color:#FB923C; min-height:18px; }
+.st-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:28px; }
+.st-k { padding:18px; border:1px solid var(--line); border-left:3px solid var(--ora); background:rgba(18,13,28,.9); animation:stIn .5s cubic-bezier(.2,.9,.25,1) both; animation-delay:calc(var(--i) * 60ms); }
+.st-k:nth-child(even) { border-left-color:var(--pur); }
+@keyframes stIn { from { opacity:0; transform:translateY(10px); } }
+.st-k small { display:block; font:700 10.5px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.st-k b { display:block; margin-top:6px; font:400 44px/1 'Anton',sans-serif; color:var(--white); }
+.st-k span { font-size:13px; color:var(--muted); }
+.st-sec { margin-top:34px; }
+.st-sec h2 { margin:0 0 12px; font:400 26px 'Anton',sans-serif; text-transform:uppercase; color:var(--white); }
+.st-bars { display:grid; gap:8px; max-width:620px; }
+.st-bar { display:grid; grid-template-columns:150px 1fr 60px; gap:12px; align-items:center; font:700 12px 'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.06em; }
+.st-bar .t { height:12px; background:#1E1530; transform:skewX(-12deg); overflow:hidden; }
+.st-bar .t i { display:block; height:100%; background:linear-gradient(90deg,var(--ora),var(--pur)); }
+.st-bar b { text-align:right; color:var(--white); }
+.st-links a { display:inline-block; margin:0 18px 8px 0; font:700 12px 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--ora); }
+</style>
+</head>
+<body>
+<header class="pg-nav"><a class="home" href="/"><img src="/icons/badge-256.png" alt="" width="36" height="36"><b>TopTick<span>Gorilla</span></b></a><nav class="links"><a href="/">Home</a></nav></header>
+<main>
+  <div class="pg-tag">// Private &middot; owner only</div>
+  <h1 class="pg-h">The <span>numbers.</span></h1>
+  <div class="pg-bar"></div>
+  <p class="pg-lead">Email list, Paper Desk and members&rsquo;-tier survey results, straight from your server. Visitors, countries and quiz plays live in Google Analytics.</p>
+  <form class="st-lock" id="stLock" autocomplete="off">
+    <input type="password" id="stKey" placeholder="Your admin token" aria-label="Admin token">
+    <button class="pg-btn" type="submit">Unlock &rarr;</button>
+    <div class="st-msg" id="stMsg" role="status"></div>
+  </form>
+  <div id="stOut" hidden></div>
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, API=null, KEY='ttgAdmin';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+  function bars(rows,lab,val){ var max=Math.max.apply(null,rows.map(function(r){return r[val]}).concat([1]));
+    return '<div class="st-bars">'+(rows.length?rows.map(function(r){ return '<div class="st-bar"><span>'+esc(r[lab]||'unknown')+'</span><span class="t"><i style="width:'+(r[val]/max*100)+'%"></i></span><b>'+r[val]+'</b></div>'; }).join(''):'<span class="st-k"><span>Nothing yet.</span></span>')+'</div>'; }
+  function render(d){ var e=d.email_list, p=d.paper_desk, m=d.polls.members, i=0;
+    function k(l,v,sub){ return '<div class="st-k" style="--i:'+(i++)+'"><small>'+l+'</small><b>'+v+'</b><span>'+(sub||'')+'</span></div>'; }
+    var pr=m.total?Math.round((m.answers.yes+m.answers.maybe)/m.total*100):0;
+    var h='<div class="st-grid">'+k('Email list',e.total,'+'+e.last_7_days+' this week')+k('Desk traders',p.players,'+'+p.new_last_7_days+' new this week')+k('Active traders',p.active_traders_last_7_days,'traded in the last 7 days')+k('Trades closed',p.trades_closed,p.trades_last_7_days+' this week')+k('Survey answers',m.total,pr+'% yes or maybe')+'</div>';
+    h+='<div class="st-sec"><h2>Members&rsquo; tier: would you pay?</h2>'+bars(['yes','maybe','no'].map(function(a){return {a:a==='no'?'keep it free':a,n:m.answers[a]||0}}),'a','n')+'</div>';
+    h+='<div class="st-sec"><h2>Fair price a month</h2>'+bars(m.prices.map(function(r){return {p:'$'+r.price+(r.price==='30'?'+':''),n:r.n}}),'p','n')+'</div>';
+    h+='<div class="st-sec"><h2>Email list by country</h2>'+bars(e.by_country,'country','n')+'</div>';
+    h+='<div class="st-sec"><h2>Email list by source</h2>'+bars(e.by_source,'source','n')+'</div>';
+    h+='<div class="st-sec st-links"><h2>More</h2><a href="'+API+'/subscribers.csv?key='+encodeURIComponent(localStorage.getItem(KEY)||'')+'">Download email list (CSV)</a><a href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics</a><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console</a></div>';
+    $('stOut').innerHTML=h; $('stOut').hidden=false; $('stLock').hidden=true; }
+  function load(key){ $('stMsg').textContent='Loading...';
+    fetch(API+'/stats',{headers:{authorization:'Bearer '+key}}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){ try{localStorage.setItem(KEY,key)}catch(e){} $('stMsg').textContent=''; render(d); })
+      .catch(function(){ try{localStorage.removeItem(KEY)}catch(e){} $('stLock').hidden=false; $('stMsg').textContent='That token didn\u2019t work.'; }); }
+  fetch('https://raw.githubusercontent.com/JoshQuiambao/toptickgorilla.com/data/paper.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){ API=c.api; var k=localStorage.getItem(KEY); if(k) load(k); }).catch(function(){ $('stMsg').textContent='Server address not found.'; });
+  $('stLock').addEventListener('submit',function(e){ e.preventDefault(); var k=$('stKey').value.trim(); if(k&&API) load(k); });
+})();
+</script>
+</body>
+</html>

@@ -31,6 +31,7 @@ export function tradeWeek(ms) { const d = tradeDay(ms), dt = new Date(d + 'T12:0
 const snap = (x, tick) => Math.round(Math.round(x / tick) * tick * 1e6) / 1e6;
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const err = (msg, status = 400) => json({ error: msg }, status);
+const POLLS = { members: { answers: ['yes', 'maybe', 'no'], prices: ['5', '10', '20', '30'] } };
 async function sha256(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 const BAD = /(fuck|shit|cunt|nigg|fag|bitch|whore|slut|rape|nazi|hitler|retard|kike|spic|chink)/i;
 
@@ -66,6 +67,7 @@ export class Desk {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS regs(ip TEXT, day TEXT, n INTEGER, PRIMARY KEY(ip, day))`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS subs(email TEXT PRIMARY KEY COLLATE NOCASE, created INTEGER, src TEXT, country TEXT)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS subips(ip TEXT, day TEXT, n INTEGER, PRIMARY KEY(ip, day))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS votes(poll TEXT, voter TEXT, answer TEXT, price TEXT, country TEXT, created INTEGER, PRIMARY KEY(poll, voter))`);
     // One-time wipes: bump WIPE to clear the leaderboard (finished trades) and put every account back to the start.
     this.sql.exec(`CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v INTEGER)`);
     const wiped = this.sql.exec(`SELECT v FROM meta WHERE k='wipe'`).toArray();
@@ -229,6 +231,13 @@ export class Desk {
     return { name: pl.name, balance: Math.round(pl.balance * 100) / 100, start: START, trades: pl.trades, wins: pl.wins, open, recent, orders };
   }
 
+  pollResults(poll) {
+    const rows = this.sql.exec(`SELECT answer, COUNT(*) n FROM votes WHERE poll=? GROUP BY answer`, poll).toArray(), out = { poll, total: 0, answers: {} };
+    for (const a of POLLS[poll].answers) out.answers[a] = 0;
+    for (const r of rows) { out.answers[r.answer] = r.n; out.total += r.n; }
+    return out;
+  }
+
   async fetch(req) {
     const url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/';
     let body = {}; if (req.method === 'POST') { try { body = await req.json(); } catch (e) { return err('Bad request'); } }
@@ -281,6 +290,32 @@ export class Desk {
         this.sql.exec(`INSERT INTO subips(ip,day,n) VALUES(?,?,1) ON CONFLICT(ip,day) DO UPDATE SET n=n+1`, ip, day);
         this.sql.exec(`INSERT OR IGNORE INTO subs(email,created,src,country) VALUES(?,?,?,?)`, email, Date.now(), src, (req.headers.get('cf-ipcountry') || '').slice(0, 2));
         return json({ ok: true });
+      }
+      if (path === '/poll' && req.method === 'POST') {
+        // one-question surveys: one vote per visitor (hashed IP), changeable, no personal data kept
+        const poll = String(body.poll || ''), P = POLLS[poll]; if (!P) return err('Unknown poll');
+        const answer = String(body.answer || ''), price = String(body.price || '');
+        if (!P.answers.includes(answer)) return err('Pick an answer.');
+        if (price && !P.prices.includes(price)) return err('Pick a price.');
+        const voter = (await sha256(poll + ':' + (req.headers.get('cf-connecting-ip') || 'x'))).slice(0, 32);
+        this.sql.exec(`INSERT INTO votes(poll,voter,answer,price,country,created) VALUES(?,?,?,?,?,?) ON CONFLICT(poll,voter) DO UPDATE SET answer=excluded.answer, price=excluded.price, created=excluded.created`, poll, voter, answer, price, (req.headers.get('cf-ipcountry') || '').slice(0, 2), Date.now());
+        return json(this.pollResults(poll));
+      }
+      if (path === '/poll') { const poll = url.searchParams.get('poll') || ''; if (!POLLS[poll]) return err('Unknown poll'); return json(this.pollResults(poll)); }
+      if (path === '/stats') {
+        // private numbers review for the owner: same ADMIN_TOKEN as the email export
+        const tok = this.env.ADMIN_TOKEN, auth = req.headers.get('authorization') || '', q = url.searchParams.get('key') || '';
+        if (!tok || (auth !== 'Bearer ' + tok && q !== tok)) return err('Not found', 404);
+        const one = (sql, ...a) => this.sql.exec(sql, ...a).toArray()[0] || {}, all = (sql, ...a) => this.sql.exec(sql, ...a).toArray();
+        const wk = Date.now() - 7 * DAY;
+        return json({
+          email_list: { total: one(`SELECT COUNT(*) n FROM subs`).n, last_7_days: one(`SELECT COUNT(*) n FROM subs WHERE created>?`, wk).n,
+            by_country: all(`SELECT country, COUNT(*) n FROM subs GROUP BY country ORDER BY n DESC LIMIT 20`), by_source: all(`SELECT src source, COUNT(*) n FROM subs GROUP BY src ORDER BY n DESC`) },
+          paper_desk: { players: one(`SELECT COUNT(*) n FROM players`).n, new_last_7_days: one(`SELECT COUNT(*) n FROM players WHERE created>?`, wk).n,
+            trades_closed: one(`SELECT COUNT(*) n FROM positions WHERE status='closed'`).n, trades_last_7_days: one(`SELECT COUNT(*) n FROM positions WHERE status='closed' AND closed>?`, wk).n,
+            active_traders_last_7_days: one(`SELECT COUNT(DISTINCT player) n FROM positions WHERE opened>?`, wk).n },
+          polls: Object.fromEntries(Object.keys(POLLS).map(k => [k, { ...this.pollResults(k), prices: all(`SELECT price, COUNT(*) n FROM votes WHERE poll=? AND price!='' GROUP BY price`, k), by_country: all(`SELECT country, answer, COUNT(*) n FROM votes WHERE poll=? GROUP BY country, answer ORDER BY n DESC LIMIT 30`, k) }])),
+        });
       }
       if (path === '/subscribers.csv') {
         const tok = this.env.ADMIN_TOKEN, auth = req.headers.get('authorization') || '', q = url.searchParams.get('key') || '';

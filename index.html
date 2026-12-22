@@ -1728,6 +1728,35 @@
   @media (prefers-reduced-motion: reduce) { .hxt-tick i { animation: none; } .hx-ctas .hx-trade { --tx: 0px !important; --ty: 0px !important; } }
 
 
+
+  /* MEMBERS' TIER POLL (roadmap week 4) */
+  .pl { margin:16px 0 0; padding:22px 24px; border:1px solid #2E2340; border-left:3px solid #C084FC; background:linear-gradient(100deg, rgba(192,132,252,.08), rgba(249,115,22,.04) 70%, transparent); }
+  .pl-tag { font:700 11px 'JetBrains Mono',monospace; letter-spacing:.18em; color:#C084FC; text-transform:uppercase; }
+  .pl h3 { margin:8px 0 6px; font-family:'Anton',sans-serif; font-weight:400; font-size:28px; line-height:1.05; text-transform:uppercase; color:var(--white); transform:skewX(-7deg); transform-origin:left bottom; }
+  .pl h3 span { color:#C084FC; }
+  .pl p { margin:0 0 14px; color:var(--text); font-size:15px; line-height:1.6; max-width:620px; }
+  .pl-opts, .pl-prices { display:flex; flex-wrap:wrap; gap:10px; }
+  .pl-opts button, .pl-prices button { min-height:46px; padding:0 18px; border:1px solid #3A2E55; background:#0A0710; color:var(--white); font:400 18px 'Anton',sans-serif; letter-spacing:.04em; text-transform:uppercase; cursor:pointer; transform:skewX(-8deg); transition:border-color .2s, background .2s, transform .2s, color .2s; }
+  .pl-opts button:hover, .pl-prices button:hover { border-color:#C084FC; transform:skewX(-8deg) translateY(-2px); }
+  .pl-opts button[data-a=yes]:hover { border-color:var(--gold); }
+  .pl-prices { margin-top:12px; }
+  .pl-prices button { min-height:40px; font:700 13px 'JetBrains Mono',monospace; letter-spacing:.06em; }
+  .pl-prices button[aria-pressed=true], .pl-opts button[aria-pressed=true] { background:#C084FC; border-color:#C084FC; color:#0A0710; }
+  .pl-step { animation:plIn .45s cubic-bezier(.2,.9,.25,1) both; }
+  @keyframes plIn { from { opacity:0; transform:translateY(8px); } }
+  .pl-sub { margin-top:14px; font:700 11px 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .pl-res { display:grid; gap:10px; margin-top:6px; max-width:560px; }
+  .pl-row { display:grid; grid-template-columns:130px 1fr 52px; align-items:center; gap:12px; font:700 12px 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--text); }
+  .pl-row .t { height:12px; background:#1E1530; transform:skewX(-12deg); overflow:hidden; }
+  .pl-row .t i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),#C084FC); transition:width 1s cubic-bezier(.2,.9,.25,1); }
+  .pl-row.me { color:var(--white); }
+  .pl-row.me .t i { box-shadow:0 0 14px rgba(192,132,252,.7); }
+  .pl-row b { text-align:right; color:var(--white); }
+  .pl-msg { margin-top:10px; font:600 13px 'JetBrains Mono',monospace; color:#C084FC; min-height:18px; }
+  .pl-msg.err { color:#FB923C; }
+  .pl-again { background:none; border:0; padding:0; margin-top:8px; font:700 11px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); cursor:pointer; text-decoration:underline; }
+  @media (max-width:520px) { .pl-row { grid-template-columns:96px 1fr 44px; } }
+
   /* EMAIL LIST + FAQ (roadmap week 1-2) */
   .ml { margin:28px 0 0; padding:24px; border:1px solid #2E2340; border-left:3px solid var(--gold); background:linear-gradient(100deg, rgba(249,115,22,.07), rgba(192,132,252,.05) 70%, transparent); }
   .ml-tag { font:700 11px 'JetBrains Mono',monospace; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; }
@@ -3397,6 +3426,17 @@
       </form>
       <div class="ml-msg" id="mlMsg" role="status"></div>
       <div class="ml-fine">See the <a href="/privacy/">privacy policy</a>.</div>
+    </div>
+    <div class="pl" id="poll">
+      <div class="pl-tag">// One question &middot; anonymous</div>
+      <h3>Would you pay for a <span>members&rsquo; tier?</span></h3>
+      <p>Everything here stays free for at least the next year. If a members&rsquo; tier ever happened, extras on top, the free tools still free, would you pay for it? Your answer shapes what gets built.</p>
+      <div class="pl-step" id="plAsk">
+        <div class="pl-opts" role="group" aria-label="Your answer"><button type="button" data-a="yes">Yes</button><button type="button" data-a="maybe">Maybe</button><button type="button" data-a="no">No, keep it free</button></div>
+        <div id="plPrice" hidden><div class="pl-sub">What would feel fair a month? (optional)</div><div class="pl-prices" role="group" aria-label="Monthly price"><button type="button" data-p="5">$5</button><button type="button" data-p="10">$10</button><button type="button" data-p="20">$20</button><button type="button" data-p="30">$30+</button><button type="button" data-p="">Skip</button></div></div>
+      </div>
+      <div class="pl-step" id="plDone" hidden><div class="pl-sub" id="plTotal"></div><div class="pl-res" id="plRes"></div><button type="button" class="pl-again" id="plAgain">Change my answer</button></div>
+      <div class="pl-msg" id="plMsg" role="status"></div>
     </div>
   </div>
 </section>
@@ -5932,6 +5972,31 @@
   cards.forEach(function(c){ var h=c.querySelector('.pdx-h'); h.addEventListener('click',function(){ var open=!c.classList.contains('open');
     cards.forEach(function(o){ o.classList.remove('open'); o.querySelector('.pdx-h').setAttribute('aria-expanded','false'); });
     if(open){ c.classList.add('open'); h.setAttribute('aria-expanded','true'); if(window.gtag) gtag('event','desk_card_open',{card:c.querySelector('.pdx-t b').textContent}); } }); });
+})();
+</script>
+<script>
+/* Members' tier poll: one anonymous vote per visitor, stored on the TopTickGorilla server */
+(function(){
+  var root=document.getElementById('poll'); if(!root) return; var $=function(i){return document.getElementById(i)}, API=null, ans=null, KEY='ttgPollMembers';
+  var LABEL={yes:'Yes',maybe:'Maybe',no:'Keep it free'};
+  fetch('https://raw.githubusercontent.com/JoshQuiambao/toptickgorilla.com/data/paper.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){ API=c.api; var v=null; try{ v=JSON.parse(localStorage.getItem(KEY)); }catch(e){} if(v&&v.answer){ ans=v.answer; load(); } }).catch(function(){});
+  function msg(t,err){ var m=$('plMsg'); m.className='pl-msg'+(err?' err':''); m.textContent=t||''; }
+  function show(r){ $('plAsk').hidden=true; $('plDone').hidden=false; var box=$('plRes'); box.innerHTML='';
+    $('plTotal').textContent=r.total+(r.total===1?' answer so far':' answers so far');
+    ['yes','maybe','no'].forEach(function(k){ var n=r.answers[k]||0, pc=r.total?Math.round(n/r.total*100):0, row=document.createElement('div');
+      row.className='pl-row'+(k===ans?' me':''); row.innerHTML='<span>'+LABEL[k]+(k===ans?' \u2713':'')+'</span><span class="t"><i></i></span><b>'+pc+'%</b>'; box.appendChild(row);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ row.querySelector('i').style.width=pc+'%'; }); }); }); }
+  function load(){ if(!API) return; fetch(API+'/poll?poll=members').then(function(r){return r.json()}).then(show).catch(function(){}); }
+  function send(price){ if(!API){ msg('Warming up. Try again in a minute.',true); return; } msg('Sending...');
+    fetch(API+'/poll',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({poll:'members',answer:ans,price:price||''})})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'x'); return j; }); })
+      .then(function(j){ msg('Thanks. Noted.'); try{ localStorage.setItem(KEY,JSON.stringify({answer:ans,price:price||''})); }catch(e){} show(j); if(window.gtag) gtag('event','members_poll',{answer:ans,price:price||'none'}); })
+      .catch(function(e){ msg(e&&e.message&&e.message!=='x'?e.message:'Couldn\u2019t send that. Try again.',true); }); }
+  [].forEach.call(root.querySelectorAll('.pl-opts button'),function(b){ b.addEventListener('click',function(){ ans=b.dataset.a;
+    [].forEach.call(root.querySelectorAll('.pl-opts button'),function(x){ x.setAttribute('aria-pressed',x===b); });
+    if(ans==='no'){ $('plPrice').hidden=true; send(''); } else { $('plPrice').hidden=false; $('plPrice').classList.remove('pl-step'); void $('plPrice').offsetWidth; $('plPrice').classList.add('pl-step'); } }); });
+  [].forEach.call(root.querySelectorAll('.pl-prices button'),function(b){ b.addEventListener('click',function(){ send(b.dataset.p); }); });
+  $('plAgain').addEventListener('click',function(){ $('plDone').hidden=true; $('plAsk').hidden=false; $('plPrice').hidden=true; msg(''); [].forEach.call(root.querySelectorAll('[aria-pressed]'),function(x){ x.setAttribute('aria-pressed','false'); }); });
 })();
 </script>
 </body>
