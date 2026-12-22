@@ -51,27 +51,110 @@
       "name": "TopTickGorilla",
       "description": "Free futures trading tools, price action guide, setup videos and a daily quiz for traders of every level.",
       "inLanguage": "en",
-      "publisher": { "@id": "https://toptickgorilla.com/#org" }
+      "publisher": {
+        "@id": "https://toptickgorilla.com/#org"
+      }
     },
     {
       "@type": "Organization",
       "@id": "https://toptickgorilla.com/#org",
       "name": "TopTickGorilla",
       "url": "https://toptickgorilla.com/",
-      "logo": { "@type": "ImageObject", "url": "https://toptickgorilla.com/icons/icon-512.png", "width": 512, "height": 512 },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://toptickgorilla.com/icons/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
       "email": "joshua@toptickgorilla.com",
-      "founder": { "@id": "https://toptickgorilla.com/#joshua" },
-      "sameAs": ["https://instagram.com/toptickgorilla"]
+      "founder": {
+        "@id": "https://toptickgorilla.com/#joshua"
+      },
+      "sameAs": [
+        "https://instagram.com/toptickgorilla"
+      ]
     },
     {
       "@type": "Person",
       "@id": "https://toptickgorilla.com/#joshua",
       "name": "Joshua Quiambao",
-      "alternateName": ["Josh Quiambao", "Joshua M. Quiambao", "Joshua Macaraeg Quiambao"],
+      "alternateName": [
+        "Josh Quiambao",
+        "Joshua M. Quiambao",
+        "Joshua Macaraeg Quiambao"
+      ],
       "jobTitle": "Futures Trader",
       "url": "https://toptickgorilla.com/#about",
-      "worksFor": { "@id": "https://toptickgorilla.com/#org" },
-      "sameAs": ["https://instagram.com/joshrilla", "https://github.com/JoshQuiambao", "https://twitter.com/bandypelosi"]
+      "worksFor": {
+        "@id": "https://toptickgorilla.com/#org"
+      },
+      "sameAs": [
+        "https://instagram.com/joshrilla",
+        "https://github.com/JoshQuiambao",
+        "https://twitter.com/bandypelosi"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://toptickgorilla.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is TopTickGorilla really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Everything on the site is free: the dashboard, key levels, the Paper Desk, the Daily 10 quiz, the Field Guide and the setup videos. No sign-up, no card, no paywall."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the market data real-time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Prices on the site run on a delay, and the key levels update daily. That's fine for learning, planning and practice, but don't use it to place real trades."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Paper Desk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free paper trading on real CME futures prices (delayed). You start with a $50,000 practice account, place market, limit and stop orders with a stop and target, and can climb the public leaderboard. No real money is involved."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I win a free live trading session?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Score 7/10 or better on the Daily 10 quiz. A form unlocks so you can claim your session. One free session per person. A new Daily 10 drops every day at midnight ET."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the 8AM ORB bot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An open-source opening-range breakout bot for futures. You can fork it free on GitHub and read every line. It's shared for learning; test it on a simulator, and trading it live is at your own risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who runs TopTickGorilla?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Joshua Quiambao, a full-time futures trader. The site is built to give traders at every level the tools and lessons he uses, for free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this financial advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything here is educational. Futures trading involves substantial risk of loss and isn't right for everyone. Past results don't guarantee future results."
+          }
+        }
+      ]
     }
   ]
 }
@@ -1583,6 +1666,33 @@
   @keyframes hxtRing { to { width: 320px; height: 320px; border-width: 1px; opacity: 0; } }
   @media (max-width: 768px) { .hx-ctas .hx-trade { min-width: 0; padding: 30px 26px 20px; } .hxt-tick { left: 30px; } .hxt-side { right: 30px; } }
   @media (prefers-reduced-motion: reduce) { .hxt-tick i { animation: none; } .hx-ctas .hx-trade { --tx: 0px !important; --ty: 0px !important; } }
+
+
+  /* EMAIL LIST + FAQ (roadmap week 1-2) */
+  .ml { margin:28px 0 0; padding:24px; border:1px solid #2E2340; border-left:3px solid var(--gold); background:linear-gradient(100deg, rgba(249,115,22,.07), rgba(192,132,252,.05) 70%, transparent); }
+  .ml-tag { font:700 11px 'JetBrains Mono',monospace; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; }
+  .ml h3 { margin:8px 0 6px; font-family:'Anton',sans-serif; font-weight:400; font-size:30px; letter-spacing:.01em; text-transform:uppercase; color:var(--white); }
+  .ml h3 span { color:var(--gold); }
+  .ml p { margin:0 0 14px; color:var(--text); font-size:15px; line-height:1.6; max-width:620px; }
+  .ml-form { display:flex; gap:10px; flex-wrap:wrap; max-width:560px; }
+  .ml-form input[type=email] { flex:1 1 240px; min-height:48px; padding:0 14px; border-radius:10px; border:1px solid #3A2E55; background:#0A0710; color:var(--white); font:inherit; font-size:15px; }
+  .ml-form input[type=email]:focus { outline:2px solid var(--gold); outline-offset:1px; }
+  .ml-form .qz-btn { margin-top:0; }
+  .ml-msg { margin-top:10px; font:600 13px 'JetBrains Mono',monospace; color:#C084FC; min-height:18px; }
+  .ml-msg.err { color:#FB923C; }
+  .ml-fine { margin-top:6px; font-size:12px; color:var(--muted); }
+  .ml-fine a { color:var(--muted); }
+  .faq { padding:72px 24px; background:var(--bg); }
+  .faq-in { max-width:880px; margin:0 auto; }
+  .faq-tag { font:700 12px 'JetBrains Mono',monospace; letter-spacing:.2em; color:var(--gold); text-transform:uppercase; }
+  .faq h2 { margin:10px 0 24px; font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(40px,7vw,72px); line-height:.95; text-transform:uppercase; color:var(--white); transform:skewX(-7deg); transform-origin:left bottom; }
+  .faq h2 span { color:var(--gold); }
+  .faq details { border-bottom:1px solid #2E2340; }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 2px; font-weight:700; font-size:17px; color:var(--white); }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:'+'; font:700 22px 'JetBrains Mono',monospace; color:var(--gold); transition:transform .2s; }
+  .faq details[open] summary::after { transform:rotate(45deg); }
+  .faq details p { margin:0 0 18px; color:var(--text); font-size:15px; line-height:1.7; max-width:760px; }
 
   /* DAILY ORB */
   #orb-today { background: var(--bg2); padding-top: 24px; }
@@ -3118,6 +3228,18 @@
       </div>
     </div>
     <p class="qz-foot">Keys 1&ndash;4 answer, Enter goes to the next question. Your stats stay in this browser. For fun and learning, not financial advice.</p>
+    <div class="ml" id="mailList">
+      <div class="ml-tag">// The TopTickGorilla list</div>
+      <h3>Get the edge <span>in your inbox.</span></h3>
+      <p>New tools, fresh lessons and the week-ahead calendar before the open. Free, no spam, unsubscribe anytime.</p>
+      <form class="ml-form" id="mlForm" novalidate>
+        <input type="email" name="email" autocomplete="email" placeholder="you@email.com" maxlength="120" aria-label="Email address" required>
+        <div class="qz-hp" aria-hidden="true"><input type="text" name="hp" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="qz-btn" id="mlGo">Join the list</button>
+      </form>
+      <div class="ml-msg" id="mlMsg" role="status"></div>
+      <div class="ml-fine">See the <a href="/privacy/">privacy policy</a>.</div>
+    </div>
   </div>
 </section>
 
@@ -3520,11 +3642,25 @@
 </script>
 
 <!-- FOOTER -->
+<section class="faq" id="faq" aria-labelledby="faqH">
+  <div class="faq-in">
+    <div class="faq-tag">// Questions</div>
+    <h2 id="faqH">Straight <span>answers.</span></h2>
+    <details><summary>Is TopTickGorilla really free?</summary><p>Yes. Everything on the site is free: the dashboard, key levels, the Paper Desk, the Daily 10 quiz, the Field Guide and the setup videos. No sign-up, no card, no paywall.</p></details>
+    <details><summary>Is the market data real-time?</summary><p>No. Prices on the site run on a delay, and the key levels update daily. That's fine for learning, planning and practice, but don't use it to place real trades.</p></details>
+    <details><summary>What is the Paper Desk?</summary><p>Free paper trading on real CME futures prices (delayed). You start with a $50,000 practice account, place market, limit and stop orders with a stop and target, and can climb the public leaderboard. No real money is involved.</p></details>
+    <details><summary>How do I win a free live trading session?</summary><p>Score 7/10 or better on the Daily 10 quiz. A form unlocks so you can claim your session. One free session per person. A new Daily 10 drops every day at midnight ET.</p></details>
+    <details><summary>What is the 8AM ORB bot?</summary><p>An open-source opening-range breakout bot for futures. You can fork it free on GitHub and read every line. It's shared for learning; test it on a simulator, and trading it live is at your own risk.</p></details>
+    <details><summary>Who runs TopTickGorilla?</summary><p>Joshua Quiambao, a full-time futures trader. The site is built to give traders at every level the tools and lessons he uses, for free.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. Everything here is educational. Futures trading involves substantial risk of loss and isn't right for everyone. Past results don't guarantee future results.</p></details>
+  </div>
+</section>
+
 <footer class="ft">
   <div class="ft-top">
     <a class="ft-brand" href="#" aria-label="TopTickGorilla, back to top"><img src="/icons/badge-256.png" width="64" height="64" alt=""><span>TOPTICK<b>GORILLA</b></span></a>
     <div class="ft-links" role="navigation" aria-label="Footer">
-      <a href="#trade" onclick="openDesk(); return false;">Paper Desk</a><a href="#setups">Setups</a><a href="#tech">Tech</a><a href="#orderflow">Order Flow</a><a href="#journal">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#trade" onclick="openDesk(); return false;">Paper Desk</a><a href="#setups">Setups</a><a href="#tech">Tech</a><a href="#orderflow">Order Flow</a><a href="#journal">Resources</a><a href="#quiz">Quiz</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a href="/privacy/">Privacy</a>
     </div>
   </div>
   <div class="ft-name" id="ftName" role="img" aria-label="Joshua Quiambao"><span class="w ft-first">JOSHUA</span><span class="w ft-last">QUIAMBAO</span></div>
@@ -4768,6 +4904,9 @@
   $('qStart').addEventListener('click',function(){ if(mode==='endless') startEndless(); else startBlitz(); });
   /* Reward: 7/10+ on the Daily 10 unlocks a free live session claim form */
   var RKEY='ttgReward', FORM_URL='https://formsubmit.co/ajax/joshua@toptickgorilla.com';
+  /* Monthly cap on free sessions: set SESSIONS_FULL=true when this month's spots are taken; claims then join a waitlist */
+  var SESSIONS_FULL=false;
+  if(SESSIONS_FULL){ $('qWinGo').textContent='Join the waitlist'; var wp=document.createElement('p'); wp.className='qz-fine'; wp.textContent='This month\u2019s free sessions are full. Join the waitlist and you\u2019ll get the next open spot.'; $('qWinForm').parentNode.insertBefore(wp,$('qWinForm')); }
   function rGet(){ try{ return JSON.parse(localStorage.getItem(RKEY)||'{}'); }catch(e){ return {}; } }
   function reward(sc){
     var win=$('qWin'), near=$('qNear'), r=rGet();
@@ -4782,7 +4921,7 @@
   }
   function doneMsg(first){
     $('qWinForm').hidden=true; var m=$('qWinMsg'); m.className='qz-msg qz-done';
-    m.innerHTML='<b>You\u2019re in'+(first?', '+first.replace(/[<>&"]/g,''):'')+'.</b>I\u2019ll text or email you soon to set up your session. Bring your questions.';
+    m.innerHTML=SESSIONS_FULL?'<b>You\u2019re on the waitlist'+(first?', '+first.replace(/[<>&"]/g,''):'')+'.</b>I\u2019ll reach out as soon as a spot opens.':'<b>You\u2019re in'+(first?', '+first.replace(/[<>&"]/g,''):'')+'.</b>I\u2019ll text or email you soon to set up your session. Bring your questions.';
   }
   $('qWinForm').addEventListener('submit',function(e){
     e.preventDefault();
@@ -4794,7 +4933,7 @@
     d.last_initial=d.last_initial.toUpperCase();
     var sc=G.res?G.res.filter(Boolean).length:'';
     var body={ 'First name':d.first_name, 'Last initial':d.last_initial, 'Phone':d.phone, 'Email':d.email, 'Score':sc+'/10', 'Daily 10 date':G.date||'',
-      _subject:'Free session claim: '+d.first_name+' '+d.last_initial+'. ('+sc+'/10)', _template:'table', _captcha:'false' };
+      _subject:(SESSIONS_FULL?'WAITLIST: ':'')+'Free session claim: '+d.first_name+' '+d.last_initial+'. ('+sc+'/10)', _template:'table', _captcha:'false' };
     go.disabled=true; go.textContent='Sending...'; m.className='qz-msg'; m.textContent='';
     fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
       .then(function(res){ if(!res.ok) throw 0; return res.json(); })
@@ -5587,6 +5726,24 @@
     btn.classList.add('filled'); lbl.textContent='Filled \u2713'; side.textContent=lastPx?'@ '+px.textContent.replace(/ [\u25B2\u25BC]/,''):'FILLED';
     setTimeout(function(){ if(typeof openDesk==='function') openDesk(); }, still?0:420);
     setTimeout(function(){ btn.classList.remove('filled'); lbl.textContent='Trade Now'; side.textContent='BUY MKT'; busy=false; }, 1600); });
+})();
+</script>
+<script>
+/* Email list: posts to the TopTickGorilla server (same one as the Paper Desk) */
+(function(){
+  var f=document.getElementById('mlForm'); if(!f) return; var msg=document.getElementById('mlMsg'), go=document.getElementById('mlGo'), API=null;
+  fetch('https://raw.githubusercontent.com/JoshQuiambao/toptickgorilla.com/data/paper.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){API=c.api}).catch(function(){});
+  try{ if(localStorage.getItem('ttgList')){ msg.textContent='You\u2019re on the list. \u2713'; } }catch(e){}
+  f.addEventListener('submit',function(e){ e.preventDefault(); var em=(f.elements.email.value||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){ msg.className='ml-msg err'; msg.textContent='Add a valid email.'; return; }
+    if(!API){ msg.className='ml-msg err'; msg.textContent='Sign-ups are warming up. Try again in a minute.'; return; }
+    go.disabled=true; go.textContent='Joining...'; msg.className='ml-msg'; msg.textContent='';
+    fetch(API+'/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,src:'quiz',hp:f.elements.hp.value})})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'x'); return j; }); })
+      .then(function(){ msg.textContent='You\u2019re on the list. \u2713'; f.reset(); try{localStorage.setItem('ttgList','1')}catch(e){} if(window.gtag) gtag('event','sign_up',{method:'email_list'}); })
+      .catch(function(er){ msg.className='ml-msg err'; msg.textContent=(er&&er.message&&er.message!=='x')?er.message:'Couldn\u2019t sign you up. Try again.'; })
+      .then(function(){ go.disabled=false; go.textContent='Join the list'; });
+  });
 })();
 </script>
 </body>

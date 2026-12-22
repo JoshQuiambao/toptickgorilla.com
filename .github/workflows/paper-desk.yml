@@ -4,6 +4,7 @@ name: Paper Desk server
 # and writes its address to paper.json on the "data" branch so the site can find it.
 #
 # Needs repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, DATABENTO_API_KEY.
+# Optional: ADMIN_TOKEN (any long password) unlocks the email-list export at /subscribers.csv.
 # Without the Cloudflare ones, runs skip quietly and the site shows "The desk is warming up".
 on:
   workflow_dispatch:
@@ -28,6 +29,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+      ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
     steps:
       - name: Check secrets
         id: check
@@ -65,6 +67,13 @@ jobs:
         run: |
           if [ -z "$DATABENTO_API_KEY" ]; then echo "::warning::DATABENTO_API_KEY not set; the desk will show no prices."; exit 0; fi
           printf '%s' "$DATABENTO_API_KEY" | npx --yes wrangler@4 secret put DATABENTO_API_KEY
+
+      - name: Give the Worker the admin token
+        if: steps.check.outputs.ready == 'true'
+        working-directory: site/workers/paper-desk
+        run: |
+          if [ -z "$ADMIN_TOKEN" ]; then echo "::notice::ADMIN_TOKEN not set; the email-list export stays off."; exit 0; fi
+          printf '%s' "$ADMIN_TOKEN" | npx --yes wrangler@4 secret put ADMIN_TOKEN
 
       - uses: actions/checkout@v4
         if: steps.check.outputs.ready == 'true'
