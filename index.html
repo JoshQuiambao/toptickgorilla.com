@@ -1898,9 +1898,20 @@
   .pd-app { container-type:inline-size; }
   .calc-send { width:100%; margin-top:10px; padding:10px; border-radius:6px; border:1px solid rgba(192,132,252,.5); background:rgba(192,132,252,.08); color:#C084FC; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
   .calc-send:hover { background:rgba(192,132,252,.16); }
-  .pd-feats { list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px; padding:0; }
-  .pd-feats li { padding:10px 14px; border:1px solid #2A2138; border-radius:10px; background:var(--panel); color:var(--text); font-size:14px; }
-  .pd-feats b { color:var(--white); }
+  .pd-terms { display:grid; gap:10px; max-width:720px; margin:0 0 28px; }
+  .pd-terms details { background:var(--panel); border:1px solid #2A2138; border-radius:12px; overflow:hidden; transition:border-color .2s; }
+  .pd-terms details[open] { border-color:rgba(192,132,252,.5); }
+  .pd-terms summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; padding:12px 16px; color:var(--text); font-size:15px; line-height:1.35; cursor:pointer; }
+  .pd-terms summary::-webkit-details-marker { display:none; }
+  .pd-terms summary:focus-visible { outline:2px solid #C084FC; outline-offset:-2px; }
+  .pd-terms summary b { color:var(--white); font-weight:700; }
+  .pd-term-q { min-width:0; }
+  .pd-terms summary::after { content:'+'; flex:0 0 auto; font:700 20px/1 'JetBrains Mono',monospace; color:#C084FC; }
+  .pd-terms details[open] summary::after { content:'\2212'; }
+  .pd-terms details p { margin:0; padding:0 16px 16px; color:var(--text); font-size:14px; line-height:1.6; }
+  .pd-terms details p b { color:var(--white); font-weight:700; }
+  .pd-terms-note { margin:16px 0 0; font-size:14px; color:var(--muted); }
+  .pd-terms-note a { color:#C084FC; text-decoration:underline; text-underline-offset:3px; }
   .pd-cta { font-size:18px; padding:18px 34px; }
   /* ===== PAPER DESK ===== */
   .pd-lede { max-width:720px; margin:0 0 28px; color:var(--text); font-size:16px; line-height:1.6; }
@@ -2160,6 +2171,14 @@
     .pd-dom { max-height:330px; }
     .pd-pl li { grid-template-columns:1.3fr 1fr 1fr 1fr auto; } .pd-pl li .hide-s { display:none; }
     .pd-term .pd-bh { flex-wrap:wrap; padding:0 6px; } .pd-btabs2 button { padding:0 9px; }
+  }
+  @media (max-width: 600px) {
+    .pd-lede { font-size:17px; line-height:1.5; margin-bottom:24px; }
+    .pd-terms { margin-bottom:24px; }
+    .pd-terms summary { font-size:16px; padding:14px 16px; }
+    .pd-terms details p { font-size:15px; }
+    .pd-cta { display:flex; width:100%; justify-content:center; align-items:center; font-size:18px; padding:18px 20px; box-sizing:border-box; }
+    .pd-terms-note { margin:16px 0 0; }
   }
   @media (max-width: 900px) {
     .pd-main, .pd-bottom { grid-template-columns:1fr; }
@@ -2596,14 +2615,27 @@
 <section id="desk" class="pd">
   <div class="section-label">Paper trading &middot; Real CME prices</div>
   <h2 class="section-title">The Paper Desk<span>.</span></h2>
-  <p class="pd-lede">$50,000 of paper money, a real ES or Gold chart, and your own stop and target. Pick a size, hit Buy or Sell, drag your levels on the chart and find out what it actually feels like when price comes for them. Prices run on a delay behind the live market.</p>
-  <ul class="pd-feats">
-    <li><b>$50,000</b> paper account</li>
-    <li><b>ES &amp; Gold</b> on real CME prices</li>
-    <li><b>1000T to 1W</b> charts</li>
-    <li><b>Daily &amp; weekly</b> leaderboard</li>
-  </ul>
+  <p class="pd-lede">Trade futures with $50,000 of fake money on real, slightly delayed prices. Set your own stop and target, then find out how it feels when price comes for them.</p>
+  <div class="pd-terms">
+    <details>
+      <summary><span class="pd-term-q"><b>$50,000 paper account</b></span></summary>
+      <p>Fake money. Every trade uses a $50,000 practice balance, so nothing here costs you real cash. Blow it up and you can reset it to $50,000 for free.</p>
+    </details>
+    <details>
+      <summary><span class="pd-term-q"><b>ES &amp; Gold</b> on real CME prices</span></summary>
+      <p>You can trade two markets. <b>ES</b> is the E-mini S&amp;P 500, a futures contract that tracks the 500 biggest US companies. <b>Gold</b> is a futures contract on gold. Futures are contracts traded on <b>CME</b>, the Chicago Mercantile Exchange, and these are its real prices, delayed a little.</p>
+    </details>
+    <details>
+      <summary><span class="pd-term-q"><b>1000T to 1W</b> charts</span></summary>
+      <p>These are timeframes, meaning how much time each candle covers. <b>1W</b> is one candle per week. <b>1000T</b> is a tick chart: each candle closes after 1,000 trades, so busy markets print candles faster.</p>
+    </details>
+    <details>
+      <summary><span class="pd-term-q"><b>Daily &amp; weekly</b> leaderboard</span></summary>
+      <p>Every paper account is ranked by profit. There's a board for today and one for the week, so you can climb the rankings without needing a month of wins.</p>
+    </details>
+  </div>
   <button type="button" class="hx-btn pd-cta" onclick="openDesk()">Trade now &rarr;</button>
+  <p class="pd-terms-note">New to any of this? The <a href="/glossary/">Glossary</a> explains every term.</p>
 </section>
 
 <div class="divider"></div>
