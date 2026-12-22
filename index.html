@@ -5972,6 +5972,8 @@
   cards.forEach(function(c){ var h=c.querySelector('.pdx-h'); h.addEventListener('click',function(){ var open=!c.classList.contains('open');
     cards.forEach(function(o){ o.classList.remove('open'); o.querySelector('.pdx-h').setAttribute('aria-expanded','false'); });
     if(open){ c.classList.add('open'); h.setAttribute('aria-expanded','true'); if(window.gtag) gtag('event','desk_card_open',{card:c.querySelector('.pdx-t b').textContent}); } }); });
+})();
+</script>
 <script>
 /* Members' tier poll: one anonymous vote per visitor, stored on the TopTickGorilla server */
 (function(){
