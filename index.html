@@ -1583,7 +1583,19 @@
   .hx-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9C93B3; }
   .hx-legend b { color: #F0EAFB; font-weight: 700; }
   .hx-legend i { font-style: normal; color: #F0EAFB; }
-  .hx-desc { margin-top: 22px; max-width: 640px; font-size: 18px; line-height: 1.6; color: #C4BCD6; }
+  .hx-desc { margin-top: 26px; max-width: 680px; }
+  .hx-lead { margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(30px, 4.6vw, 46px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: #F0EAFB; transform: skewX(-7deg); transform-origin: left bottom; }
+  .hx-lead .w { display: inline-block; animation: hxWord .7s cubic-bezier(.2,.9,.25,1) calc(1.15s + var(--i) * .14s) both; }
+  .hx-lead .hl { background: linear-gradient(100deg, #F97316 0%, #FDBA74 45%, #C084FC 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @keyframes hxWord { from { opacity: 0; transform: translateY(70%) skewY(6deg); filter: blur(8px); } }
+  .hx-feats { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .hx-feats li { animation: hxChip .55s cubic-bezier(.2,.9,.25,1) calc(1.6s + var(--i) * .11s) both; }
+  .hx-feats a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px 8px 11px; border: 1px solid #2E2340; border-left: 2px solid #F97316; background: rgba(18,13,28,.72); font: 700 12px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #C4BCD6; text-decoration: none; transform: skewX(-7deg); transition: color .2s, border-color .2s, background .2s; }
+  .hx-feats a::before { content: ''; width: 6px; height: 6px; background: #F97316; transform: rotate(45deg); flex: none; }
+  .hx-feats li:nth-child(even) a { border-left-color: #C084FC; }
+  .hx-feats li:nth-child(even) a::before { background: #C084FC; }
+  .hx-feats a:hover { color: #F0EAFB; border-color: #F97316; background: rgba(249,115,22,.1); }
+  @keyframes hxChip { from { opacity: 0; transform: translateX(-14px); } }
   .hx-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
   .hx-btn { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; padding: 16px 26px; border-radius: 6px; background: #F97316; color: #0A0710; border: 1px solid #F97316; cursor: pointer; text-decoration: none; transition: transform .15s ease, background .15s ease; }
   .hx-btn:hover { transform: translateY(-2px); background: #FB8A3C; }
@@ -1611,7 +1623,7 @@
     .hx-title { font-size: clamp(64px, 22vw, 160px); }
     .hx-out { -webkit-text-stroke-width: 1.5px; }
     .hx-legend { font-size: 12px; gap: 4px 14px; }
-    .hx-desc { font-size: 16px; }
+    .hx-feats a { font-size: 11px; padding: 7px 11px 7px 9px; }
     .hx-btn { flex: 1 1 100%; text-align: center; }
     .hx-btn.hx-trade { font-size: 22px; letter-spacing: .02em; padding: 22px 26px; min-height: 72px; border-radius: 10px; box-shadow: 0 10px 30px rgba(249,115,22,.35); }
   }
@@ -1640,7 +1652,7 @@
     .hx-ctas .hx-btn { flex: 1 1 100%; font-size: 24px; padding: 20px 26px; }
     .hx-ctas .hx-btn.ghost { font-size: 19px; padding: 15px 26px; }
   }
-  @media (prefers-reduced-motion: reduce) { .hx-solid, .hx-ctas .hx-trade { animation: none; background-position: 0 0; } .hx-bar { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .hx-solid, .hx-ctas .hx-trade { animation: none; background-position: 0 0; } .hx-bar, .hx-lead .w, .hx-feats li { animation: none; } }
 
   /* TRADE NOW: live order-ticket button (running candles, live price, magnet, spotlight, fill burst) */
   .hx-ctas .hx-trade { overflow: hidden; isolation: isolate; min-width: 360px; padding: 30px 46px 20px; --tx: 0px; --ty: 0px; transform: translate(var(--tx), var(--ty)) skewX(-12deg); transition: transform .28s cubic-bezier(.2,.9,.25,1), box-shadow .2s ease; }
@@ -2319,7 +2331,15 @@
         <b>NQ · 1m</b><span id="hxTime">--:-- ET</span>
         <span>O <i id="hxO">--</i></span><span>H <i id="hxH">--</i></span><span>L <i id="hxL">--</i></span><span>C <i id="hxC">--</i></span>
       </div>
-      <p class="hx-desc">Learn your edge. Free trading guides, live market data, daily key levels &amp; the 8AM ORB bot.</p>
+      <div class="hx-desc">
+        <p class="hx-lead" aria-label="Learn your edge."><span class="w" style="--i:0">Learn</span> <span class="w" style="--i:1">your</span> <span class="w hl" style="--i:2">edge.</span></p>
+        <ul class="hx-feats" aria-label="What's free on TopTickGorilla">
+          <li style="--i:0"><a href="#journal">Free trading guides</a></li>
+          <li style="--i:1"><a href="#" onclick="openDash(); return false;">Market data</a></li>
+          <li style="--i:2"><a href="#" onclick="openDash(); return false;">Daily key levels</a></li>
+          <li style="--i:3"><a href="#orb-today">8AM ORB bot</a></li>
+        </ul>
+      </div>
       <div class="hx-ctas">
         <button type="button" class="hx-btn hx-trade" id="hxTrade" aria-label="Trade Now: open the Paper Desk"><canvas class="hxt-cv" aria-hidden="true"></canvas><span class="hxt-tick" aria-hidden="true"><i></i>NQ <b id="hxtPx">--</b></span><span class="hxt-side" aria-hidden="true" id="hxtSide">BUY MKT</span><span class="hxt-lbl" id="hxtLbl">Trade Now</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
         <a href="#journal" class="hx-btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Free Resources</span></a>
