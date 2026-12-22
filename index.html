@@ -1729,6 +1729,18 @@
 
 
 
+
+  /* Muted on-screen previews for setup and lesson videos (click still opens the full video with sound) */
+  .vp-prev { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .5s ease; pointer-events:none; }
+  .vp-on .vp-prev { opacity:1; }
+  .vp-on img { opacity:0 !important; }
+  .vp-on .setup-play { transform:scale(.62); opacity:.55; transition:transform .3s, opacity .3s; }
+  .vp-on:hover .setup-play { transform:scale(.8); opacity:1; }
+  .vp-tag { position:absolute; right:8px; top:8px; z-index:2; display:inline-flex; align-items:center; gap:6px; padding:4px 8px; background:rgba(10,7,16,.82); border:1px solid rgba(249,115,22,.45); font:700 9px 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:#F0EAFB; opacity:0; transform:translateY(4px); transition:opacity .35s, transform .35s; pointer-events:none; }
+  .vp-tag i { width:6px; height:6px; border-radius:50%; background:#F97316; animation:vpDot 1.2s ease-in-out infinite; }
+  .vp-on .vp-tag { opacity:1; transform:none; }
+  @keyframes vpDot { 50% { opacity:.25; } }
+
   /* MEMBERS' TIER POLL (roadmap week 4) */
   .pl { margin:16px 0 0; padding:22px 24px; border:1px solid #2E2340; border-left:3px solid #C084FC; background:linear-gradient(100deg, rgba(192,132,252,.08), rgba(249,115,22,.04) 70%, transparent); }
   .pl-tag { font:700 11px 'JetBrains Mono',monospace; letter-spacing:.18em; color:#C084FC; text-transform:uppercase; }
@@ -5997,6 +6009,27 @@
     if(ans==='no'){ $('plPrice').hidden=true; send(''); } else { $('plPrice').hidden=false; $('plPrice').classList.remove('pl-step'); void $('plPrice').offsetWidth; $('plPrice').classList.add('pl-step'); } }); });
   [].forEach.call(root.querySelectorAll('.pl-prices button'),function(b){ b.addEventListener('click',function(){ send(b.dataset.p); }); });
   $('plAgain').addEventListener('click',function(){ $('plDone').hidden=true; $('plAsk').hidden=false; $('plPrice').hidden=true; msg(''); [].forEach.call(root.querySelectorAll('[aria-pressed]'),function(x){ x.setAttribute('aria-pressed','false'); }); });
+})();
+</script>
+<script>
+/* Setup and lesson thumbnails: muted, looping previews that play only while on screen
+   (like the 5th Street site). Skipped for reduced motion and data saver. */
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, save=navigator.connection&&navigator.connection.saveData;
+  if(reduce||save||!('IntersectionObserver' in window)) return;
+  var thumbs=[].slice.call(document.querySelectorAll('.setup-thumb[data-video], .lib-thumb[data-video]'));
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var b=e.target, v=b._vp;
+    if(e.isIntersecting&&e.intersectionRatio>=.6){
+      if(!v){ v=document.createElement('video'); v.className='vp-prev'; v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto'; v.setAttribute('aria-hidden','true'); v.tabIndex=-1;
+        var img=b.querySelector('img'); if(img) v.poster=img.currentSrc||img.src;
+        v.addEventListener('playing',function(){ b.classList.add('vp-on'); });
+        v.src=b.dataset.video; b.insertBefore(v,b.firstChild);
+        var t=document.createElement('span'); t.className='vp-tag'; t.innerHTML='<i></i>Preview \u00b7 tap for sound'; b.appendChild(t); b._vp=v; }
+      var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+    } else if(v){ v.pause(); b.classList.remove('vp-on'); }
+  }); },{threshold:[0,.6]});
+  thumbs.forEach(function(b){ io.observe(b); b.addEventListener('click',function(){ thumbs.forEach(function(x){ if(x._vp) x._vp.pause(); }); }); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) thumbs.forEach(function(b){ if(b._vp) b._vp.pause(); }); });
 })();
 </script>
 </body>
