@@ -2255,56 +2255,19 @@
   }
   @media (prefers-reduced-motion: reduce) { .pd-status.live i, .pd-chartwrap.shake { animation:none; } }
 
-  /* ===== desktop side art: decorative animations that fill the empty right side of section intros ===== */
+  /* ===== desktop side art: 3D candlesticks flying toward the screen (canvas), right side of section intros ===== */
   .sa{display:none}
   @media (min-width:1200px){
-    .sa{display:block;position:absolute;right:48px;top:96px;width:clamp(360px,calc(100vw - var(--sa-left,900px) - 140px),600px);aspect-ratio:6/4;pointer-events:none;z-index:0;opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
-    .sa.in{opacity:1;transform:none}
-    .sa svg{width:100%;height:100%;display:block;overflow:visible}
-    #desk .sa{--sa-left:960px}
-    #setups .sa{--sa-left:640px;top:60px;aspect-ratio:2/1;width:clamp(360px,calc(100vw - 640px - 140px),560px)}
-    #orderflow .sa{--sa-left:860px;top:80px}
+    .sa{display:block;position:absolute;top:0;bottom:0;right:0;width:calc(100% - var(--sa-left,900px));min-height:520px;pointer-events:none;z-index:0;opacity:0;transition:opacity 1s ease;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 100%),linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+    .sa.in{opacity:1}
+    .sa canvas{width:100%;height:100%;display:block}
+    #desk .sa{--sa-left:880px}
+    #setups .sa{--sa-left:560px}
+    #orderflow .sa{--sa-left:760px}
+    #desk>*:not(.sa),#setups>*:not(.sa),#orderflow>*:not(.sa){position:relative;z-index:1}
     #setups:has(#playDrop[aria-expanded="true"]) .sa,#orderflow:has(#ofDrop[aria-expanded="true"]) .sa{opacity:0;visibility:hidden}
   }
-  @media (min-width:1200px) and (max-width:1439px){ #desk .sa{display:none} }
-  .sa-panel{fill:rgba(18,12,28,.72);stroke:#2E2340;stroke-width:1}
-  .sa-glow{filter:drop-shadow(0 0 18px rgba(249,115,22,.18))}
-  .sa-mono{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.08em;fill:#A79BC0}
-  .sa-mono.o{fill:#F97316}.sa-mono.p{fill:#C084FC}.sa-mono.w{fill:#F4EEFF}.sa-mono.g{fill:#4ADE80}.sa-mono.r{fill:#F87171}
-  .sa-big{font:400 30px 'Anton',sans-serif;letter-spacing:.02em}
-  /* desk terminal */
-  .sa-c{transform-box:fill-box;transform-origin:50% 100%;animation:saGrow 7s cubic-bezier(.2,.8,.2,1) infinite both}
-  @keyframes saGrow{0%{transform:scaleY(0);opacity:0}6%{opacity:1}12%{transform:scaleY(1)}92%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-  .sa-tick{animation:saTick 7s ease infinite both}
-  @keyframes saTick{0%,44%{opacity:0;transform:translateY(8px)}50%,92%{opacity:1;transform:none}100%{opacity:0}}
-  .sa-stamp{transform-box:fill-box;transform-origin:center;animation:saStamp 7s cubic-bezier(.2,1.6,.4,1) infinite both}
-  @keyframes saStamp{0%,54%{opacity:0;transform:scale(1.8) rotate(-12deg)}60%,90%{opacity:1;transform:scale(1) rotate(-8deg)}96%,100%{opacity:0;transform:scale(1) rotate(-8deg)}}
-  .sa-pnl{animation:saPnl 7s ease infinite both}
-  @keyframes saPnl{0%,62%{opacity:0}68%,92%{opacity:1}100%{opacity:0}}
-  .sa-line{stroke-dasharray:6 5;animation:saDash 1.2s linear infinite}
-  @keyframes saDash{to{stroke-dashoffset:-22}}
-  /* playbook chart */
-  .sa-path{stroke-dasharray:900;stroke-dashoffset:900;animation:saDraw 8s ease-in-out infinite}
-  @keyframes saDraw{0%{stroke-dashoffset:900}55%{stroke-dashoffset:0}90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-  .sa-zone{animation:saZone 8s ease infinite}
-  @keyframes saZone{0%,10%{opacity:0}18%,90%{opacity:1}100%{opacity:0}}
-  .sa-lab1{animation:saLab 8s ease infinite;animation-delay:0s}
-  .sa-lab2{animation:saLab2 8s ease infinite}
-  .sa-lab3{animation:saLab3 8s ease infinite}
-  @keyframes saLab{0%,14%{opacity:0}20%,90%{opacity:1}100%{opacity:0}}
-  @keyframes saLab2{0%,30%{opacity:0}36%,90%{opacity:1}100%{opacity:0}}
-  @keyframes saLab3{0%,48%{opacity:0}54%,90%{opacity:1}100%{opacity:0}}
-  .sa-pulse{transform-box:fill-box;transform-origin:center;animation:saPulse 1.6s ease-out infinite}
-  @keyframes saPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
-  /* DOM + tape */
-  .sa-bar{transform-box:fill-box;animation:saBar 2.4s ease-in-out infinite alternate}
-  .sa-bar.l{transform-origin:100% 50%}.sa-bar.r{transform-origin:0 50%}
-  @keyframes saBar{0%{transform:scaleX(.35)}100%{transform:scaleX(1)}}
-  .sa-hl{animation:saHl 6s steps(1) infinite}
-  @keyframes saHl{0%{transform:translateY(0)}16%{transform:translateY(-22px)}33%{transform:translateY(-44px)}50%{transform:translateY(-22px)}66%{transform:translateY(0)}83%{transform:translateY(22px)}}
-  .sa-tape{animation:saTape 9s linear infinite}
-  @keyframes saTape{from{transform:translateY(0)}to{transform:translateY(-264px)}}
-  @media (prefers-reduced-motion:reduce){.sa *{animation:none !important}.sa-path{stroke-dashoffset:0}.sa-c,.sa-tick,.sa-stamp,.sa-pnl,.sa-zone,.sa-lab1,.sa-lab2,.sa-lab3{opacity:1}}
 </style>
 <script>
   // Full-screen chart symbols (keys match the openChart() calls on the dashboard cards)
@@ -2730,13 +2693,7 @@
 
 <!-- PAPER DESK: paper trade ES and Gold on delayed real CME prices (server: workers/paper-desk) -->
 <section id="desk" class="pd">
-  <div class="sa" aria-hidden="true"><svg viewBox="0 0 600 400"><g class="sa-glow"><rect class="sa-panel" x="0.5" y="0.5" width="599" height="399" rx="14"/></g>
-<text class="sa-mono w" x="24" y="34">ES · 1m</text><text class="sa-mono p" x="100" y="34">PAPER</text><text class="sa-mono" x="576" y="34" text-anchor="end">$50,000.00</text>
-<line x1="24" y1="50" x2="576" y2="50" stroke="#2E2340"/>
-<line x1="40" y1="90" x2="560" y2="90" stroke="#1E1630"/><line x1="40" y1="130" x2="560" y2="130" stroke="#1E1630"/><line x1="40" y1="170" x2="560" y2="170" stroke="#1E1630"/><line x1="40" y1="210" x2="560" y2="210" stroke="#1E1630"/><line x1="40" y1="250" x2="560" y2="250" stroke="#1E1630"/><line x1="40" y1="290" x2="560" y2="290" stroke="#1E1630"/><g class="sa-c" style="animation-delay:0.00s"><line x1="54" y1="241" x2="54" y2="287" stroke="#C084FC" stroke-width="1.6"/><rect x="48" y="258" width="12" height="6" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:0.12s"><line x1="76" y1="235" x2="76" y2="275" stroke="#C084FC" stroke-width="1.6"/><rect x="70" y="251" width="12" height="7" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:0.24s"><line x1="98" y1="235" x2="98" y2="282" stroke="#F97316" stroke-width="1.6"/><rect x="92" y="251" width="12" height="12" fill="#F97316" rx="1.5"/></g><g class="sa-c" style="animation-delay:0.36s"><line x1="120" y1="227" x2="120" y2="276" stroke="#C084FC" stroke-width="1.6"/><rect x="114" y="235" width="12" height="29" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:0.48s"><line x1="142" y1="213" x2="142" y2="273" stroke="#F97316" stroke-width="1.6"/><rect x="136" y="235" width="12" height="19" fill="#F97316" rx="1.5"/></g><g class="sa-c" style="animation-delay:0.60s"><line x1="164" y1="229" x2="164" y2="301" stroke="#F97316" stroke-width="1.6"/><rect x="158" y="254" width="12" height="22" fill="#F97316" rx="1.5"/></g><g class="sa-c" style="animation-delay:0.72s"><line x1="186" y1="239" x2="186" y2="285" stroke="#C084FC" stroke-width="1.6"/><rect x="180" y="257" width="12" height="19" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:0.84s"><line x1="208" y1="240" x2="208" y2="288" stroke="#F97316" stroke-width="1.6"/><rect x="202" y="257" width="12" height="24" fill="#F97316" rx="1.5"/></g><g class="sa-c" style="animation-delay:0.96s"><line x1="230" y1="270" x2="230" y2="300" stroke="#F97316" stroke-width="1.6"/><rect x="224" y="281" width="12" height="12" fill="#F97316" rx="1.5"/></g><g class="sa-c" style="animation-delay:1.08s"><line x1="252" y1="272" x2="252" y2="315" stroke="#C084FC" stroke-width="1.6"/><rect x="246" y="286" width="12" height="6" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:1.20s"><line x1="274" y1="258" x2="274" y2="302" stroke="#C084FC" stroke-width="1.6"/><rect x="268" y="276" width="12" height="10" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:1.32s"><line x1="296" y1="241" x2="296" y2="288" stroke="#C084FC" stroke-width="1.6"/><rect x="290" y="256" width="12" height="20" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:1.44s"><line x1="318" y1="189" x2="318" y2="279" stroke="#C084FC" stroke-width="1.6"/><rect x="312" y="214" width="12" height="42" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:1.56s"><line x1="340" y1="179" x2="340" y2="224" stroke="#C084FC" stroke-width="1.6"/><rect x="334" y="191" width="12" height="23" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:1.68s"><line x1="362" y1="183" x2="362" y2="217" stroke="#F97316" stroke-width="1.6"/><rect x="356" y="191" width="12" height="5" fill="#F97316" rx="1.5"/></g><g class="sa-c" style="animation-delay:1.80s"><line x1="384" y1="172" x2="384" y2="210" stroke="#C084FC" stroke-width="1.6"/><rect x="378" y="194" width="12" height="3" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:1.92s"><line x1="406" y1="132" x2="406" y2="200" stroke="#C084FC" stroke-width="1.6"/><rect x="400" y="154" width="12" height="40" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:2.04s"><line x1="428" y1="131" x2="428" y2="180" stroke="#F97316" stroke-width="1.6"/><rect x="422" y="154" width="12" height="11" fill="#F97316" rx="1.5"/></g><g class="sa-c" style="animation-delay:2.16s"><line x1="450" y1="110" x2="450" y2="173" stroke="#C084FC" stroke-width="1.6"/><rect x="444" y="124" width="12" height="41" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:2.28s"><line x1="472" y1="85" x2="472" y2="135" stroke="#C084FC" stroke-width="1.6"/><rect x="466" y="106" width="12" height="18" fill="#C084FC" rx="1.5"/></g><g class="sa-c" style="animation-delay:2.40s"><line x1="494" y1="93" x2="494" y2="150" stroke="#F97316" stroke-width="1.6"/><rect x="488" y="106" width="12" height="19" fill="#F97316" rx="1.5"/></g><g class="sa-c" style="animation-delay:2.52s"><line x1="516" y1="90" x2="516" y2="136" stroke="#C084FC" stroke-width="1.6"/><rect x="510" y="99" width="12" height="26" fill="#C084FC" rx="1.5"/></g><line class="sa-line" x1="40" y1="99" x2="560" y2="99" stroke="#4ADE80" stroke-width="1.2" opacity=".7"/><g class="sa-tick"><rect x="380" y="113" width="150" height="30" rx="6" fill="#F97316"/><text class="sa-mono" x="455" y="133" text-anchor="middle" style="fill:#0A0710">BUY 1 ES · MKT</text></g><g class="sa-stamp"><rect x="200" y="110" width="200" height="74" rx="8" fill="none" stroke="#C084FC" stroke-width="4"/><text class="sa-big" x="300" y="160" text-anchor="middle" fill="#C084FC">FILLED</text></g>
-<line x1="24" y1="344" x2="576" y2="344" stroke="#2E2340"/>
-<text class="sa-mono" x="24" y="374">OPEN P&amp;L</text><text class="sa-mono g sa-pnl" x="120" y="374">+$212.50</text><text class="sa-mono" x="576" y="374" text-anchor="end">FAKE MONEY · REAL CHARTS</text>
-</svg></div>
+  <div class="sa" aria-hidden="true"><canvas></canvas></div>
   <div class="section-label">Practice trading &middot; 100% free</div>
   <h2 class="section-title">The Paper Desk<span>.</span></h2>
   <p class="pd-lede"><b>Trade real futures prices with fake money.</b> Find out if your strategy works before it costs you a dime.</p>
@@ -2766,15 +2723,7 @@
 <div class="divider"></div>
 <!-- SETUPS -->
 <section id="setups">
-  <div class="sa" aria-hidden="true"><svg viewBox="0 0 600 300"><g class="sa-glow"><rect class="sa-panel" x="0.5" y="0" width="599" height="299" rx="14"/></g>
-<text class="sa-mono o" x="24" y="34">SETUP 01</text><text class="sa-mono w" x="110" y="34">DEAD CAT BOUNCE SHORT</text><text class="sa-mono" x="576" y="34" text-anchor="end">15m · 4H BIAS</text>
-<line x1="24" y1="50" x2="576" y2="50" stroke="#2E2340"/>
-<g class="sa-zone"><rect x="40" y="136" width="520" height="22" fill="rgba(249,115,22,.10)" stroke="rgba(249,115,22,.45)" stroke-dasharray="5 5"/><text class="sa-mono o" x="48" y="132">BREAKDOWN ZONE</text></g>
-<path class="sa-path" d="M40,82 L80,89 L110,86 L140,125 L165,118 L190,182 L215,197 L240,188 L265,164 L290,148 L312,144 L330,154 L352,175 L378,205 L404,226 L430,220 L460,246 L490,254 L520,249 L556,267" fill="none" stroke="#C084FC" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<g class="sa-lab1"><text class="sa-mono" x="200" y="216">FLUSH</text></g>
-<g class="sa-lab2"><circle cx="312" cy="144" r="6" fill="#F97316"/><circle class="sa-pulse" cx="312" cy="144" r="6" fill="none" stroke="#F97316" stroke-width="2"/><text class="sa-mono w" x="324" y="122">WEAK BOUNCE · REJECTED</text></g>
-<g class="sa-lab3"><path d="M372 214 l0 30 m-8 -8 l8 8 l8 -8" stroke="#F97316" stroke-width="2.5" fill="none"/><rect x="392" y="187" width="74" height="26" rx="5" fill="#F97316"/><text class="sa-mono" x="429" y="200" text-anchor="middle" style="fill:#0A0710">SHORT</text><text class="sa-mono g" x="560" y="285" text-anchor="end">CONTINUATION LOWER</text></g>
-</svg></div>
+  <div class="sa" aria-hidden="true"><canvas></canvas></div>
   <div class="section-label">Setups</div>
   <h2 class="section-title">The Playbook<span>.</span></h2>
   <button type="button" class="story-drop" id="playDrop" aria-expanded="false" aria-controls="playBody">
@@ -2982,15 +2931,7 @@
 <div class="divider"></div>
 <!-- ORDER FLOW GUIDE -->
 <section id="orderflow" class="of">
-  <div class="sa" aria-hidden="true"><svg viewBox="0 0 600 400"><defs><clipPath id="saTapeClip"><rect x="400" y="62" width="180" height="270"/></clipPath></defs><g class="sa-glow"><rect class="sa-panel" x="0.5" y="0.5" width="599" height="399" rx="14"/></g>
-<text class="sa-mono w" x="24" y="34">DOM</text><text class="sa-mono" x="76" y="34">BID · PRICE · ASK</text><text class="sa-mono w" x="420" y="34">TAPE</text><text class="sa-mono" x="576" y="34" text-anchor="end">SIZE</text>
-<line x1="24" y1="50" x2="576" y2="50" stroke="#2E2340"/><line x1="390" y1="58" x2="390" y2="340" stroke="#2E2340"/>
-<g class="sa-hl"><rect x="112" y="182" width="76" height="20" rx="3" fill="none" stroke="#FDE047" stroke-width="1.5"/></g>
-<text class="sa-mono " x="150" y="85" text-anchor="middle">7372.00</text><rect class="sa-bar r" style="animation-delay:0.0s" x="196" y="74" width="33" height="14" rx="2" fill="rgba(249,115,22,.55)"/><text class="sa-mono o" x="235" y="85">37</text><text class="sa-mono " x="150" y="107" text-anchor="middle">7371.75</text><rect class="sa-bar r" style="animation-delay:0.2s" x="196" y="96" width="108" height="14" rx="2" fill="rgba(249,115,22,.55)"/><text class="sa-mono o" x="310" y="107">120</text><text class="sa-mono " x="150" y="129" text-anchor="middle">7371.50</text><rect class="sa-bar r" style="animation-delay:0.4s" x="196" y="118" width="53" height="14" rx="2" fill="rgba(249,115,22,.55)"/><text class="sa-mono o" x="255" y="129">59</text><text class="sa-mono " x="150" y="151" text-anchor="middle">7371.25</text><rect class="sa-bar r" style="animation-delay:0.6s" x="196" y="140" width="58" height="14" rx="2" fill="rgba(249,115,22,.55)"/><text class="sa-mono o" x="260" y="151">65</text><text class="sa-mono " x="150" y="173" text-anchor="middle">7371.00</text><rect class="sa-bar r" style="animation-delay:0.8s" x="196" y="162" width="114" height="14" rx="2" fill="rgba(249,115,22,.55)"/><text class="sa-mono o" x="316" y="173">127</text><text class="sa-mono w" x="150" y="195" text-anchor="middle">7370.75</text><rect class="sa-bar r" style="animation-delay:1.0s" x="196" y="184" width="94" height="14" rx="2" fill="rgba(249,115,22,.55)"/><text class="sa-mono o" x="296" y="195">104</text><text class="sa-mono w" x="150" y="217" text-anchor="middle">7370.50</text><rect class="sa-bar l" style="animation-delay:1.2s" x="39" y="206" width="65" height="14" rx="2" fill="rgba(192,132,252,.55)"/><text class="sa-mono p" x="33" y="217" text-anchor="end">108</text><text class="sa-mono " x="150" y="239" text-anchor="middle">7370.25</text><rect class="sa-bar l" style="animation-delay:1.4s" x="20" y="228" width="84" height="14" rx="2" fill="rgba(192,132,252,.55)"/><text class="sa-mono p" x="14" y="239" text-anchor="end">140</text><text class="sa-mono " x="150" y="261" text-anchor="middle">7370.00</text><rect class="sa-bar l" style="animation-delay:1.6s" x="68" y="250" width="36" height="14" rx="2" fill="rgba(192,132,252,.55)"/><text class="sa-mono p" x="62" y="261" text-anchor="end">60</text><text class="sa-mono " x="150" y="283" text-anchor="middle">7369.75</text><rect class="sa-bar l" style="animation-delay:1.8s" x="77" y="272" width="27" height="14" rx="2" fill="rgba(192,132,252,.55)"/><text class="sa-mono p" x="71" y="283" text-anchor="end">45</text><text class="sa-mono " x="150" y="305" text-anchor="middle">7369.50</text><rect class="sa-bar l" style="animation-delay:2.0s" x="61" y="294" width="43" height="14" rx="2" fill="rgba(192,132,252,.55)"/><text class="sa-mono p" x="55" y="305" text-anchor="end">72</text><text class="sa-mono " x="150" y="327" text-anchor="middle">7369.25</text><rect class="sa-bar l" style="animation-delay:2.2s" x="15" y="316" width="89" height="14" rx="2" fill="rgba(192,132,252,.55)"/><text class="sa-mono p" x="9" y="327" text-anchor="end">149</text>
-<g clip-path="url(#saTapeClip)"><g class="sa-tape"><text class="sa-mono g" x="420" y="82">7370.50</text><text class="sa-mono w" x="560" y="82" text-anchor="end">25</text><text class="sa-mono g" x="420" y="104">7370.75</text><text class="sa-mono " x="560" y="104" text-anchor="end">1</text><text class="sa-mono r" x="420" y="126">7370.50</text><text class="sa-mono " x="560" y="126" text-anchor="end">8</text><text class="sa-mono g" x="420" y="148">7370.50</text><text class="sa-mono " x="560" y="148" text-anchor="end">8</text><text class="sa-mono r" x="420" y="170">7370.25</text><text class="sa-mono w" x="560" y="170" text-anchor="end">12</text><text class="sa-mono r" x="420" y="192">7370.75</text><text class="sa-mono " x="560" y="192" text-anchor="end">1</text><text class="sa-mono r" x="420" y="214">7370.75</text><text class="sa-mono w" x="560" y="214" text-anchor="end">25</text><text class="sa-mono g" x="420" y="236">7370.25</text><text class="sa-mono w" x="560" y="236" text-anchor="end">12</text><text class="sa-mono r" x="420" y="258">7370.25</text><text class="sa-mono " x="560" y="258" text-anchor="end">8</text><text class="sa-mono g" x="420" y="280">7370.75</text><text class="sa-mono " x="560" y="280" text-anchor="end">1</text><text class="sa-mono g" x="420" y="302">7370.75</text><text class="sa-mono " x="560" y="302" text-anchor="end">8</text><text class="sa-mono r" x="420" y="324">7370.50</text><text class="sa-mono w" x="560" y="324" text-anchor="end">25</text><text class="sa-mono g" x="420" y="346">7370.50</text><text class="sa-mono " x="560" y="346" text-anchor="end">3</text><text class="sa-mono g" x="420" y="368">7370.25</text><text class="sa-mono " x="560" y="368" text-anchor="end">1</text><text class="sa-mono g" x="420" y="390">7370.25</text><text class="sa-mono " x="560" y="390" text-anchor="end">2</text><text class="sa-mono g" x="420" y="412">7370.25</text><text class="sa-mono w" x="560" y="412" text-anchor="end">25</text><text class="sa-mono g" x="420" y="434">7370.50</text><text class="sa-mono " x="560" y="434" text-anchor="end">1</text><text class="sa-mono r" x="420" y="456">7370.75</text><text class="sa-mono " x="560" y="456" text-anchor="end">5</text><text class="sa-mono r" x="420" y="478">7370.75</text><text class="sa-mono " x="560" y="478" text-anchor="end">3</text><text class="sa-mono g" x="420" y="500">7370.75</text><text class="sa-mono w" x="560" y="500" text-anchor="end">25</text><text class="sa-mono g" x="420" y="522">7370.75</text><text class="sa-mono " x="560" y="522" text-anchor="end">3</text><text class="sa-mono g" x="420" y="544">7370.50</text><text class="sa-mono w" x="560" y="544" text-anchor="end">12</text><text class="sa-mono g" x="420" y="566">7370.50</text><text class="sa-mono " x="560" y="566" text-anchor="end">1</text><text class="sa-mono g" x="420" y="588">7370.25</text><text class="sa-mono " x="560" y="588" text-anchor="end">3</text></g></g>
-<line x1="24" y1="352" x2="576" y2="352" stroke="#2E2340"/>
-<text class="sa-mono" x="24" y="380">DELTA</text><text class="sa-mono g" x="90" y="380">+1,284</text><text class="sa-mono" x="576" y="380" text-anchor="end">ABSORPTION · IMBALANCE · ICEBERG</text>
-</svg></div>
+  <div class="sa" aria-hidden="true"><canvas></canvas></div>
   <div class="section-label">Order Flow</div>
   <h2 class="section-title">Read the Tape<span>.</span></h2>
   <p class="of-lede">Price is the result. Order flow is the cause. This is the whole nine yards: the DOM, the tape, footprints, delta, imbalances, absorption, auctions, profile, icebergs and spoofs, and how it all plugs into the 8AM ORB. Plain English, no hand-waving.</p>
@@ -6108,6 +6049,47 @@
   document.addEventListener('visibilitychange',function(){ if(document.hidden) thumbs.forEach(function(b){ if(b._vp) b._vp.pause(); }); });
 })();
 </script>
-<script>(function(){var a=document.querySelectorAll('.sa');if(!('IntersectionObserver' in window)){a.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});a.forEach(function(e){io.observe(e)})})();</script>
+<script>(function(){
+var els=[].slice.call(document.querySelectorAll('.sa'));if(!els.length||!window.matchMedia)return;
+var mq=matchMedia('(min-width:1200px)'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COL=[[249,115,22],[192,132,252]],L=[-.45,-.6,-.66],F=620,NEAR=70,FAR=2600;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function mk(c,z){return{x:rnd(-.55,.75),y:rnd(-.6,.6),z:z,w:rnd(32,52),h:rnd(90,240),wt:rnd(30,80),wb:rnd(20,70),
+ up:Math.random()<.5,rx:rnd(-.9,.9),ry:rnd(0,6.28),rz:rnd(-.7,.7),vx:rnd(-.25,.25),vy:rnd(.2,.6),vz:rnd(-.2,.2),sp:rnd(380,620)}}
+function rot(p,c){var x=p[0],y=p[1],z=p[2],t;
+ t=y*Math.cos(c.rx)-z*Math.sin(c.rx);z=y*Math.sin(c.rx)+z*Math.cos(c.rx);y=t;
+ t=x*Math.cos(c.ry)+z*Math.sin(c.ry);z=-x*Math.sin(c.ry)+z*Math.cos(c.ry);x=t;
+ t=x*Math.cos(c.rz)-y*Math.sin(c.rz);y=x*Math.sin(c.rz)+y*Math.cos(c.rz);x=t;return[x,y,z]}
+var FACES=[[0,1,2,3,[0,0,-1]],[5,4,7,6,[0,0,1]],[4,0,3,7,[-1,0,0]],[1,5,6,2,[1,0,0]],[4,5,1,0,[0,-1,0]],[3,2,6,7,[0,1,0]]];
+function box(w,h,d,oy){var a=w/2,b=d/2;return[[-a,oy-h/2,-b],[a,oy-h/2,-b],[a,oy+h/2,-b],[-a,oy+h/2,-b],[-a,oy-h/2,b],[a,oy-h/2,b],[a,oy+h/2,b],[-a,oy+h/2,b]]}
+function Scene(el){var cv=el.querySelector('canvas'),x=cv.getContext('2d'),W=0,H=0,cs=[],run=false,last=0,dpr=Math.min(2,window.devicePixelRatio||1),sp=[];
+ function size(){var r=el.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+ for(var i=0;i<14;i++)cs.push(mk(0,NEAR+(FAR-NEAR)*i/14));
+ for(i=0;i<60;i++)sp.push({x:rnd(-1,1),y:rnd(-1,1),z:rnd(NEAR,FAR)});
+ function draw(dt){x.clearRect(0,0,W,H);var cx=W*.42,cy=H*.5,sc=Math.max(W,H)/900*F;
+  // speed streak particles
+  for(var i=0;i<sp.length;i++){var p=sp[i],z0=p.z;p.z-=dt*900;if(p.z<NEAR){p.z=FAR;p.x=rnd(-1,1);p.y=rnd(-1,1);continue}
+   var k=Math.min(1,(FAR-p.z)/900)*.5,X0=cx+p.x*500*sc/z0,Y0=cy+p.y*500*sc/z0,X1=cx+p.x*500*sc/p.z,Y1=cy+p.y*500*sc/p.z;
+   x.strokeStyle='rgba(244,238,255,'+k*.5+')';x.lineWidth=1;x.beginPath();x.moveTo(X0,Y0);x.lineTo(X1,Y1);x.stroke()}
+  cs.sort(function(a,b){return b.z-a.z});
+  for(i=0;i<cs.length;i++){var c=cs[i];c.z-=dt*c.sp;c.rx+=c.vx*dt;c.ry+=c.vy*dt;c.rz+=c.vz*dt;
+   if(c.z<NEAR){var n=mk(0,FAR);for(var q in n)c[q]=n[q];continue}
+   var fog=Math.min(1,(FAR-c.z)/700),near=c.z<260?Math.max(0,(c.z-NEAR)/190):1,al=fog*near;if(al<=0)continue;
+   var col=COL[c.up?1:0],wx=c.x*900,wy=c.y*700,parts=[[box(c.w,c.h,c.w,0),1],[box(4,c.wt,4,-c.h/2-c.wt/2),.8],[box(4,c.wb,4,c.h/2+c.wb/2),.8]];
+   x.shadowColor='rgba('+col.join(',')+','+(al*.8)+')';x.shadowBlur=c.z<1100?18:0;for(var pi=0;pi<parts.length;pi++){var V=parts[pi][0].map(function(v){var r=rot(v,c);return[r[0]+wx,r[1]+wy,r[2]+c.z]}),P=V.map(function(v){return[cx+v[0]*sc/v[2],cy+v[1]*sc/v[2]]});
+    var fl=[];for(var f=0;f<6;f++){var fc=FACES[f],nr=rot(fc[4],c),ctr=[0,0,0];for(var j=0;j<4;j++){ctr[0]+=V[fc[j]][0]/4;ctr[1]+=V[fc[j]][1]/4;ctr[2]+=V[fc[j]][2]/4}
+     if(nr[0]*ctr[0]+nr[1]*ctr[1]+nr[2]*ctr[2]>=0)continue;var d=-(nr[0]*L[0]+nr[1]*L[1]+nr[2]*L[2]);fl.push([fc,.5+.8*Math.max(0,d)])}
+    for(f=0;f<fl.length;f++){var fc2=fl[f][0],lt=fl[f][1]*parts[pi][1];x.beginPath();x.moveTo(P[fc2[0]][0],P[fc2[0]][1]);for(j=1;j<4;j++)x.lineTo(P[fc2[j]][0],P[fc2[j]][1]);x.closePath();
+     x.fillStyle='rgba('+Math.min(255,col[0]*lt|0)+','+Math.min(255,col[1]*lt|0)+','+Math.min(255,col[2]*lt|0)+','+al+')';x.fill();
+     if(pi===0){x.strokeStyle='rgba(255,236,214,'+(al*.35)+')';x.lineWidth=1;x.stroke()}}}
+  }x.shadowBlur=0}
+ function loop(t){if(!run)return;var dt=Math.min(.05,(t-(last||t))/1000);last=t;draw(dt);requestAnimationFrame(loop)}
+ this.start=function(){if(run||!mq.matches)return;size();if(rm){draw(0);return}run=true;last=0;requestAnimationFrame(loop)};
+ this.stop=function(){run=false};this.resize=function(){if(mq.matches){size();if(!run)draw(0)}};}
+var sc=els.map(function(e){return new Scene(e)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var i=els.indexOf(e.target);if(e.isIntersecting){e.target.classList.add('in');sc[i].start()}else sc[i].stop()})},{threshold:.05});
+els.forEach(function(e){io.observe(e)});
+addEventListener('resize',function(){sc.forEach(function(s){s.resize()})});
+})();</script>
 </body>
 </html>
