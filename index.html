@@ -2268,6 +2268,32 @@
     #desk>*:not(.sa),#setups>*:not(.sa),#orderflow>*:not(.sa){position:relative;z-index:1}
     #setups:has(#playDrop[aria-expanded="true"]) .sa,#orderflow:has(#ofDrop[aria-expanded="true"]) .sa{opacity:0;visibility:hidden}
   }
+
+  /* Know Your Contract dropdowns */
+  .lk-hint{margin:8px 0 0;color:var(--muted);font:400 12px/1.5 'JetBrains Mono',monospace;letter-spacing:.04em}
+  .lk-row{cursor:pointer;transition:background .2s}
+  .lk-row:hover,.lk-row.open{background:rgba(192,132,252,.06)}
+  .lk-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:inherit;color:inherit}
+  .lk-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:4px}
+  .lk-ar{font-size:11px;color:var(--muted);transition:transform .25s;display:inline-block}
+  .lk-row.open .lk-ar{transform:rotate(180deg);color:var(--gold)}
+  .lk-row.open th,.lk-row.open td{border-bottom-color:transparent}
+  .lk-det>td{padding:0 18px 22px !important;background:rgba(10,7,16,.5)}
+  .lk-in{position:sticky;left:18px;max-width:min(1100px,calc(100vw - 86px));animation:lkIn .35s ease}
+  @keyframes lkIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .lk-top{display:flex;align-items:baseline;gap:14px;margin:4px 0 14px}
+  .lk-sym{font:400 34px/1 'Anton',sans-serif}.lk-sym.o{color:var(--gold)}.lk-sym.p{color:var(--cyan)}
+  .lk-tag{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .lk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .lk-card{background:var(--panel);border:1px solid #221A30;border-radius:10px;padding:16px 18px}
+  .lk-wide{grid-column:1/-1}
+  .lk-card h5{margin:0 0 8px;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+  .lk-card p{margin:0;color:var(--text);font-size:15px;line-height:1.65;white-space:normal}
+  .lk-card p b{color:var(--white)}
+  .lk-math{border-color:rgba(192,132,252,.35)}.lk-math h5{color:var(--cyan)}
+  .lk-warn{border-color:rgba(249,115,22,.35)}
+  .lk-stars{display:inline-flex;gap:3px}.lk-stars i{width:8px;height:8px;border-radius:2px;background:#2E2340}.lk-stars i.on{background:var(--gold)}
+  @media (max-width:760px){.lk-grid{grid-template-columns:1fr}.lk-in{max-width:calc(100vw - 86px)}.lk-card p{font-size:14px}}
 </style>
 <script>
   // Full-screen chart symbols (keys match the openChart() calls on the dashboard cards)
@@ -3310,18 +3336,88 @@
       <div class="lib-map-card"><div class="lib-map-h">ES <em>≠</em> NQ</div><div class="lib-map-k o">Divergence = signal</div><p>When one index makes a new high and the other can't, the move is often running out of buyers. A classic SMT tell.</p></div>
   </div>
 
-  <div class="lib-head"><div><div class="lib-kicker">Cheat Sheet</div><h3 class="lib-h">Know Your Contract<span>.</span></h3></div></div>
+  <div class="lib-head"><div><div class="lib-kicker">Cheat Sheet</div><h3 class="lib-h">Know Your Contract<span>.</span></h3><p class="lk-hint">Tap any contract to learn what it is, how the money works and when it moves.</p></div></div>
   <div class="lib-table-wrap">
     <table class="lib-table">
       <thead><tr><th scope="col">Symbol</th><th scope="col">What it is</th><th scope="col">Tick</th><th scope="col">$ / tick</th><th scope="col">$ / point</th><th scope="col">Micro</th></tr></thead>
       <tbody>
-          <tr><th scope="row" class="o">ES</th><td>S&amp;P 500 E-mini</td><td class="m">0.25</td><td class="m">$12.50</td><td class="m">$50</td><td class="m">MES · $5/pt</td></tr>
-          <tr><th scope="row" class="o">NQ</th><td>Nasdaq-100 E-mini</td><td class="m">0.25</td><td class="m">$5.00</td><td class="m">$20</td><td class="m">MNQ · $2/pt</td></tr>
-          <tr><th scope="row" class="o">YM</th><td>Dow Jones E-mini</td><td class="m">1.00</td><td class="m">$5.00</td><td class="m">$5</td><td class="m">MYM · $0.50/pt</td></tr>
-          <tr><th scope="row" class="o">RTY</th><td>Russell 2000 E-mini</td><td class="m">0.10</td><td class="m">$5.00</td><td class="m">$50</td><td class="m">M2K · $5/pt</td></tr>
-          <tr><th scope="row" class="p">GC</th><td>Gold (100 oz)</td><td class="m">0.10</td><td class="m">$10.00</td><td class="m">$100</td><td class="m">MGC · $10/pt</td></tr>
-          <tr><th scope="row" class="p">CL</th><td>Crude Oil (1,000 bbl)</td><td class="m">0.01</td><td class="m">$10.00</td><td class="m">$1,000</td><td class="m">MCL · $100/pt</td></tr>
-          <tr><th scope="row" class="p">6E</th><td>Euro FX</td><td class="m">0.00005</td><td class="m">$6.25</td><td class="m">$125,000</td><td class="m">M6E · $12,500/pt</td></tr>
+          <tr class="lk-row" data-k="0"><th scope="row" class="o"><button type="button" class="lk-btn" aria-expanded="false" aria-controls="lk0"><span class="lk-ar" aria-hidden="true">&#9662;</span>ES</button></th><td>S&amp;P 500 E-mini</td><td class="m">0.25</td><td class="m">$12.50</td><td class="m">$50</td><td class="m">MES · $5/pt</td></tr>
+<tr class="lk-det" id="lk0" hidden><td colspan="6"><div class="lk-in">
+<div class="lk-top"><span class="lk-sym o">ES</span><span class="lk-tag">The king of futures</span></div>
+<div class="lk-grid">
+<div class="lk-card lk-wide"><h5>What it is</h5><p>ES follows the <b>S&amp;P 500</b>: the 500 biggest public companies in America rolled into one number. When people say "the market was up today," this is usually what they mean. Buying ES is a bet that the whole US stock market goes up. Selling (shorting) it is a bet that it goes down.</p></div>
+<div class="lk-card"><h5>Why traders use it</h5><p>It is the most traded futures contract in the world. Millions of contracts change hands every day, so your orders fill instantly and the price moves smoothly. Most other markets take their cue from ES.</p></div>
+<div class="lk-card lk-math"><h5>The money math</h5><p>Every 1-point move = <b>$50</b> per contract. The smallest move (a tick) is 0.25 points = <b>$12.50</b>.<br>Example: buy at 6,000.00, sell at 6,004.00. That is 4 points = 16 ticks = <b>+$200</b>. Same trade on the micro (MES) = <b>+$20</b>.</p></div>
+<div class="lk-card"><h5>When it moves</h5><p>Trades almost 24 hours, Sunday 6 PM to Friday 5 PM ET, with a one-hour break each day at 5 PM. The real action is 9:30 AM to 4 PM ET. Big jolts happen at 8:30 AM economic reports (jobs, inflation) and 2 PM Fed announcements.</p></div>
+<div class="lk-card lk-warn"><h5>Watch out</h5><p>It looks calm, but it is big money. With ES around 6,000, one contract controls about <b>$300,000</b> worth of stock. A normal 40-point day is $2,000 per contract.</p></div>
+<div class="lk-card lk-wide lk-nb"><h5>Beginner friendly <span class="lk-stars" aria-label="5 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></h5><p>Great market to learn on. Start with <b>MES</b> (1/10 the size) until you are consistent.</p></div>
+</div></div></td></tr>
+          <tr class="lk-row" data-k="1"><th scope="row" class="o"><button type="button" class="lk-btn" aria-expanded="false" aria-controls="lk1"><span class="lk-ar" aria-hidden="true">&#9662;</span>NQ</button></th><td>Nasdaq-100 E-mini</td><td class="m">0.25</td><td class="m">$5.00</td><td class="m">$20</td><td class="m">MNQ · $2/pt</td></tr>
+<tr class="lk-det" id="lk1" hidden><td colspan="6"><div class="lk-in">
+<div class="lk-top"><span class="lk-sym o">NQ</span><span class="lk-tag">The fast one</span></div>
+<div class="lk-grid">
+<div class="lk-card lk-wide"><h5>What it is</h5><p>NQ follows the <b>Nasdaq-100</b>: the 100 largest non-bank companies on the Nasdaq exchange. It is packed with tech giants like Apple, Microsoft, Nvidia, Amazon and Google, so it is basically a bet on big tech.</p></div>
+<div class="lk-card"><h5>Why traders use it</h5><p>It moves a lot. NQ often travels 2 to 3 times more points than ES in a day, which means more opportunity for traders who like speed. Tech earnings and interest rates hit it hardest.</p></div>
+<div class="lk-card lk-math"><h5>The money math</h5><p>Every 1-point move = <b>$20</b> per contract. One tick is 0.25 points = <b>$5</b>.<br>Example: NQ rallies 50 points. That is <b>+$1,000</b> per NQ, or <b>+$100</b> on the micro (MNQ).</p></div>
+<div class="lk-card"><h5>When it moves</h5><p>Same hours as ES: nearly 24 hours, Sunday 6 PM to Friday 5 PM ET. Busiest at the 9:30 AM open and around big tech earnings, 8:30 AM data and 2 PM Fed days.</p></div>
+<div class="lk-card lk-warn"><h5>Watch out</h5><p>It can whip 30 to 50 points in a few minutes. Stops get hit fast. A 300-point day is $6,000 per contract.</p></div>
+<div class="lk-card lk-wide lk-nb"><h5>Beginner friendly <span class="lk-stars" aria-label="3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></h5><p>Exciting but unforgiving. Learn on <b>MNQ</b> first and keep your stops sized small.</p></div>
+</div></div></td></tr>
+          <tr class="lk-row" data-k="2"><th scope="row" class="o"><button type="button" class="lk-btn" aria-expanded="false" aria-controls="lk2"><span class="lk-ar" aria-hidden="true">&#9662;</span>YM</button></th><td>Dow Jones E-mini</td><td class="m">1.00</td><td class="m">$5.00</td><td class="m">$5</td><td class="m">MYM · $0.50/pt</td></tr>
+<tr class="lk-det" id="lk2" hidden><td colspan="6"><div class="lk-in">
+<div class="lk-top"><span class="lk-sym o">YM</span><span class="lk-tag">The slow, steady one</span></div>
+<div class="lk-grid">
+<div class="lk-card lk-wide"><h5>What it is</h5><p>YM follows the <b>Dow Jones Industrial Average</b>: 30 big, well-known US companies like Goldman Sachs, Home Depot and Coca-Cola. Unlike the S&amp;P, the Dow is <b>price-weighted</b>: a company with a higher share price moves the index more, no matter how big the company is.</p></div>
+<div class="lk-card"><h5>Why traders use it</h5><p>It is calmer and more "old economy" than NQ. Some traders like it because each tick is a full point, which makes the math simple.</p></div>
+<div class="lk-card lk-math"><h5>The money math</h5><p>Every 1-point move = <b>$5</b> per contract. One tick is a full 1 point = <b>$5</b>.<br>Example: the Dow drops 100 points. A short YM makes <b>+$500</b>, the micro (MYM) <b>+$50</b>.</p></div>
+<div class="lk-card"><h5>When it moves</h5><p>Nearly 24 hours, Sunday 6 PM to Friday 5 PM ET. Busiest 9:30 AM to 4 PM ET.</p></div>
+<div class="lk-card lk-warn"><h5>Watch out</h5><p>Fewer traders than ES or NQ, so it can feel a bit jumpier at quiet times. The headline numbers look big (a 300-point day) but that is only $1,500 per contract.</p></div>
+<div class="lk-card lk-wide lk-nb"><h5>Beginner friendly <span class="lk-stars" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h5><p>Fine to learn on, simple tick math. Most beginners still pick ES or NQ for the volume.</p></div>
+</div></div></td></tr>
+          <tr class="lk-row" data-k="3"><th scope="row" class="o"><button type="button" class="lk-btn" aria-expanded="false" aria-controls="lk3"><span class="lk-ar" aria-hidden="true">&#9662;</span>RTY</button></th><td>Russell 2000 E-mini</td><td class="m">0.10</td><td class="m">$5.00</td><td class="m">$50</td><td class="m">M2K · $5/pt</td></tr>
+<tr class="lk-det" id="lk3" hidden><td colspan="6"><div class="lk-in">
+<div class="lk-top"><span class="lk-sym o">RTY</span><span class="lk-tag">The small-company one</span></div>
+<div class="lk-grid">
+<div class="lk-card lk-wide"><h5>What it is</h5><p>RTY follows the <b>Russell 2000</b>: 2,000 smaller US companies. These businesses depend more on the US economy and on borrowing money, so RTY is very sensitive to interest rates.</p></div>
+<div class="lk-card"><h5>Why traders use it</h5><p>When traders feel confident about the US economy, small companies tend to rip. When rates rise or fear hits, they usually fall harder than the big names. That makes RTY a good "risk-on, risk-off" gauge.</p></div>
+<div class="lk-card lk-math"><h5>The money math</h5><p>Every 1-point move = <b>$50</b> per contract. One tick is 0.10 points = <b>$5</b>.<br>Example: RTY climbs 20 points. That is <b>+$1,000</b> per RTY, or <b>+$100</b> on the micro (M2K).</p></div>
+<div class="lk-card"><h5>When it moves</h5><p>Nearly 24 hours, Sunday 6 PM to Friday 5 PM ET. Most active 9:30 AM to 4 PM ET. Moves hard on 8:30 AM data and Fed days.</p></div>
+<div class="lk-card lk-warn"><h5>Watch out</h5><p>Choppier and thinner than ES. It can fake one direction, then snap the other way.</p></div>
+<div class="lk-card lk-wide lk-nb"><h5>Beginner friendly <span class="lk-stars" aria-label="3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></h5><p>Better as a second market once you know ES. Use <b>M2K</b> while learning.</p></div>
+</div></div></td></tr>
+          <tr class="lk-row" data-k="4"><th scope="row" class="p"><button type="button" class="lk-btn" aria-expanded="false" aria-controls="lk4"><span class="lk-ar" aria-hidden="true">&#9662;</span>GC</button></th><td>Gold (100 oz)</td><td class="m">0.10</td><td class="m">$10.00</td><td class="m">$100</td><td class="m">MGC · $10/pt</td></tr>
+<tr class="lk-det" id="lk4" hidden><td colspan="6"><div class="lk-in">
+<div class="lk-top"><span class="lk-sym p">GC</span><span class="lk-tag">The safe haven</span></div>
+<div class="lk-grid">
+<div class="lk-card lk-wide"><h5>What it is</h5><p>GC is a contract for <b>100 troy ounces of gold</b>. Gold is the classic "safe" asset: people buy it when they are scared, when inflation is high, or when the US dollar is weak.</p></div>
+<div class="lk-card"><h5>Why traders use it</h5><p>It trends beautifully when there is a story behind it (wars, rate cuts, inflation scares) and it reacts clearly to the dollar and interest rates. Lots of traders around the world, nearly all day.</p></div>
+<div class="lk-card lk-math"><h5>The money math</h5><p>Every $1 move in the gold price = <b>$100</b> per contract. One tick is $0.10 = <b>$10</b>.<br>Example: gold rises $15. That is <b>+$1,500</b> per GC, or <b>+$150</b> on the micro (MGC, 10 oz).</p></div>
+<div class="lk-card"><h5>When it moves</h5><p>Nearly 24 hours, Sunday 6 PM to Friday 5 PM ET. Busy during the London session (about 3 AM ET) and the New York morning, especially 8:30 AM reports and Fed days.</p></div>
+<div class="lk-card lk-warn"><h5>Watch out</h5><p>News can spike it $20 to $50 in minutes. GC is a <b>physical delivery</b> contract: you must close or roll before expiration (your broker will usually force it).</p></div>
+<div class="lk-card lk-wide lk-nb"><h5>Beginner friendly <span class="lk-stars" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></h5><p>Good teacher of trends. Start with <b>MGC</b>, since a full GC moves $100 per dollar.</p></div>
+</div></div></td></tr>
+          <tr class="lk-row" data-k="5"><th scope="row" class="p"><button type="button" class="lk-btn" aria-expanded="false" aria-controls="lk5"><span class="lk-ar" aria-hidden="true">&#9662;</span>CL</button></th><td>Crude Oil (1,000 bbl)</td><td class="m">0.01</td><td class="m">$10.00</td><td class="m">$1,000</td><td class="m">MCL · $100/pt</td></tr>
+<tr class="lk-det" id="lk5" hidden><td colspan="6"><div class="lk-in">
+<div class="lk-top"><span class="lk-sym p">CL</span><span class="lk-tag">The wild one</span></div>
+<div class="lk-grid">
+<div class="lk-card lk-wide"><h5>What it is</h5><p>CL is a contract for <b>1,000 barrels of WTI crude oil</b>, the main US oil price. It moves on supply and demand: OPEC+ decisions, wars in oil regions, US production and how strong the global economy looks.</p></div>
+<div class="lk-card"><h5>Why traders use it</h5><p>Big, fast moves and clean levels. Oil traders love the volatility, and every Wednesday brings a scheduled catalyst.</p></div>
+<div class="lk-card lk-math"><h5>The money math</h5><p>Every $1 move in oil = <b>$1,000</b> per contract. One tick is $0.01 = <b>$10</b>.<br>Example: oil moves $0.50 your way. That is <b>+$500</b> per CL, or <b>+$50</b> on the micro (MCL, 100 barrels).</p></div>
+<div class="lk-card"><h5>When it moves</h5><p>Nearly 24 hours, Sunday 6 PM to Friday 5 PM ET. Busiest 9 AM to 2:30 PM ET. The weekly US oil inventory report hits <b>Wednesday 10:30 AM ET</b> and often causes a sharp spike.</p></div>
+<div class="lk-card lk-warn"><h5>Watch out</h5><p>One of the most volatile major contracts. A $2 to $3 day is $2,000 to $3,000 per contract. Physical delivery, so close or roll before expiration.</p></div>
+<div class="lk-card lk-wide lk-nb"><h5>Beginner friendly <span class="lk-stars" aria-label="2 out of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></h5><p>Not a first market. Learn on index futures, then try <b>MCL</b> small.</p></div>
+</div></div></td></tr>
+          <tr class="lk-row" data-k="6"><th scope="row" class="p"><button type="button" class="lk-btn" aria-expanded="false" aria-controls="lk6"><span class="lk-ar" aria-hidden="true">&#9662;</span>6E</button></th><td>Euro FX</td><td class="m">0.00005</td><td class="m">$6.25</td><td class="m">$125,000</td><td class="m">M6E · $12,500/pt</td></tr>
+<tr class="lk-det" id="lk6" hidden><td colspan="6"><div class="lk-in">
+<div class="lk-top"><span class="lk-sym p">6E</span><span class="lk-tag">The currency one</span></div>
+<div class="lk-grid">
+<div class="lk-card lk-wide"><h5>What it is</h5><p>6E is a bet on the <b>euro vs. the US dollar</b>. Each contract is 125,000 euros. If you think the euro will strengthen against the dollar, you buy. If you think the dollar will win, you sell.</p></div>
+<div class="lk-card"><h5>Why traders use it</h5><p>Currency markets are the biggest in the world. 6E moves on interest rates: when the European Central Bank (ECB) or the Fed changes rates, or hints at it, this market reacts.</p></div>
+<div class="lk-card lk-math"><h5>The money math</h5><p>Prices look like 1.0850. One tick is 0.00005 = <b>$6.25</b>. Most traders count in "pips": 0.0001 = <b>$12.50</b>. (A full 1.0000 point would be $125,000, which is why the table shows a huge number. It almost never moves that far.)<br>Example: 1.0850 to 1.0900 is 50 pips = <b>+$625</b> per 6E, or <b>+$62.50</b> on the micro (M6E).</p></div>
+<div class="lk-card"><h5>When it moves</h5><p>Nearly 24 hours, Sunday 6 PM to Friday 5 PM ET. Busiest when London and New York overlap, about 8 AM to 12 PM ET. Big moves on ECB and Fed days and on inflation data from either side.</p></div>
+<div class="lk-card lk-warn"><h5>Watch out</h5><p>Can be quiet for hours, then jump on a central bank headline. Tiny decimals make it easy to misread your risk, so always do the dollar math first.</p></div>
+<div class="lk-card lk-wide lk-nb"><h5>Beginner friendly <span class="lk-stars" aria-label="3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></h5><p>Good if you are curious about forex. Start with <b>M6E</b> and learn the pip math.</p></div>
+</div></div></td></tr>
       </tbody>
     </table>
   </div>
@@ -6091,5 +6187,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var i=els.in
 els.forEach(function(e){io.observe(e)});
 addEventListener('resize',function(){sc.forEach(function(s){s.resize()})});
 })();</script>
+<script>(function(){document.querySelectorAll('.lk-row').forEach(function(r){var b=r.querySelector('.lk-btn'),d=document.getElementById(b.getAttribute('aria-controls'));
+function t(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);r.classList.toggle('open',o);d.hidden=!o;if(o&&window.gtag)gtag('event','contract_open',{symbol:b.textContent.replace(/[^A-Z0-9]/g,'')})}
+r.addEventListener('click',function(e){if(e.target.closest('a'))return;t()});b.addEventListener('click',function(e){e.stopPropagation();t()})})})();</script>
 </body>
 </html>
