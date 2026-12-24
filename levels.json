@@ -31,8 +31,8 @@
       "pdl": 3581.6,
       "prev_close": 3641.4,
       "poc": 3619.5,
-      "onh": 3644.3,
-      "onl": 3621.7,
+      "onh": 3676.6,
+      "onl": 3621.4,
       "pwh": 3770.5,
       "pwl": 3632.7,
       "week_open": 3677.9,
@@ -43,15 +43,15 @@
       "pdl": 80.63,
       "prev_close": 81.18,
       "poc": 81.43,
-      "onh": 81.31,
-      "onl": 81.05,
+      "onh": 81.43,
+      "onl": 80.52,
       "pwh": 82.15,
       "pwl": 75.57,
       "week_open": 81.26,
       "prev_session": "2026-12-23"
     }
   },
-  "updated": "2026-12-24T04:11-05:00",
-  "data_through": "2026-12-23T20:11-05:00",
+  "updated": "2026-12-24T11:33-05:00",
+  "data_through": "2026-12-24T03:33-05:00",
   "source": "Databento CME Globex (GLBX.MDP3), front-month by volume"
 }
