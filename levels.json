@@ -1,13 +1,13 @@
 {
   "session": "2026-12-24",
-  "overnight_complete": false,
+  "overnight_complete": true,
   "instruments": {
     "ES": {
       "pdh": 7455.0,
       "pdl": 7353.75,
       "prev_close": 7453.25,
       "poc": 7392.5,
-      "onh": 7466.25,
+      "onh": 7466.5,
       "onl": 7440.0,
       "pwh": 7383.75,
       "pwl": 6884.75,
@@ -44,14 +44,14 @@
       "prev_close": 81.18,
       "poc": 81.43,
       "onh": 81.43,
-      "onl": 80.52,
+      "onl": 80.24,
       "pwh": 82.15,
       "pwl": 75.57,
       "week_open": 81.26,
       "prev_session": "2026-12-23"
     }
   },
-  "updated": "2026-12-24T16:36-05:00",
-  "data_through": "2026-12-24T08:36-05:00",
+  "updated": "2026-12-24T20:53-05:00",
+  "data_through": "2026-12-24T12:53-05:00",
   "source": "Databento CME Globex (GLBX.MDP3), front-month by volume"
 }
