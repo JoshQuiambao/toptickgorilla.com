@@ -7,11 +7,11 @@
       "pdl": 7440.0,
       "prev_close": 7490.25,
       "poc": 7489.5,
-      "onh": null,
-      "onl": null,
+      "onh": 7498.0,
+      "onl": 7459.0,
       "pwh": 7499.75,
       "pwl": 7344.25,
-      "week_open": null,
+      "week_open": 7488.5,
       "prev_session": "2026-12-24"
     },
     "NQ": {
@@ -19,11 +19,11 @@
       "pdl": 28057.75,
       "prev_close": 28246.5,
       "poc": 28352.5,
-      "onh": null,
-      "onl": null,
+      "onh": 28283.0,
+      "onl": 27996.5,
       "pwh": 28389.5,
       "pwl": 27577.75,
-      "week_open": null,
+      "week_open": 28230.0,
       "prev_session": "2026-12-24"
     },
     "GC": {
@@ -31,11 +31,11 @@
       "pdl": 3621.4,
       "prev_close": 3651.5,
       "poc": 3647.5,
-      "onh": null,
-      "onl": null,
+      "onh": 3659.9,
+      "onl": 3597.5,
       "pwh": 3708.0,
       "pwl": 3581.6,
-      "week_open": null,
+      "week_open": 3659.7,
       "prev_session": "2026-12-24"
     },
     "CL": {
@@ -43,15 +43,15 @@
       "pdl": 80.24,
       "prev_close": 80.63,
       "poc": 80.93,
-      "onh": null,
-      "onl": null,
+      "onh": 81.38,
+      "onl": 79.89,
       "pwh": 85.08,
       "pwl": 80.19,
-      "week_open": null,
+      "week_open": 80.93,
       "prev_session": "2026-12-24"
     }
   },
-  "updated": "2026-12-27T20:57-05:00",
-  "data_through": "2026-12-27T12:57-05:00",
+  "updated": "2026-12-28T09:44-05:00",
+  "data_through": "2026-12-28T01:44-05:00",
   "source": "Databento CME Globex (GLBX.MDP3), front-month by volume"
 }
