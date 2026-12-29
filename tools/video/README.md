@@ -15,6 +15,7 @@ narration from Piper TTS or from your own recorded takes, encoded with ffmpeg.
 ## Files
 - `engine.py`: chart, annotations, captions, audio mix and `render(setup, out, takes=None)`
 - `setups.py`, `orb_v2.py`: Playbook setup scripts (`orb_v2.py` is the current 8AM ORB, setup-02)
+- `orb_v3.py`: the 8AM ORB with volume on the break and the pullback (studio id `setup-02-volume`; a setup with a `volume` list gets volume bars)
 - `learn.py`, `learn2.py`: Library lesson scripts
 - `timings.py`: prints where each narration line sits in a render (used for the studio page)
 - `voice.py`: turns recorded lines into one clean, continuous voice track

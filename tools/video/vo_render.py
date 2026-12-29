@@ -12,6 +12,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine, voice
 
 def load_setup(vid):
+    if vid == 'setup-02-volume':
+        from orb_v3 import setup
+        return setup
     kind, n = vid.split('-')
     if vid == 'setup-02':
         from orb_v2 import setup
