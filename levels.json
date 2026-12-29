@@ -1,57 +1,57 @@
 {
-  "session": "2026-12-28",
-  "overnight_complete": true,
+  "session": "2026-12-29",
+  "overnight_complete": false,
   "instruments": {
     "ES": {
-      "pdh": 7499.75,
-      "pdl": 7440.0,
-      "prev_close": 7490.25,
-      "poc": 7489.5,
-      "onh": 7498.0,
-      "onl": 7443.5,
+      "pdh": 7498.0,
+      "pdl": 7441.0,
+      "prev_close": 7482.0,
+      "poc": 7482.5,
+      "onh": 7488.0,
+      "onl": 7467.0,
       "pwh": 7499.75,
       "pwl": 7344.25,
       "week_open": 7488.5,
-      "prev_session": "2026-12-24"
+      "prev_session": "2026-12-28"
     },
     "NQ": {
-      "pdh": 28389.5,
-      "pdl": 28057.75,
-      "prev_close": 28246.5,
-      "poc": 28352.5,
-      "onh": 28283.0,
-      "onl": 27861.0,
+      "pdh": 28283.0,
+      "pdl": 27861.0,
+      "prev_close": 28201.0,
+      "poc": 28077.5,
+      "onh": 28262.25,
+      "onl": 28130.25,
       "pwh": 28389.5,
       "pwl": 27577.75,
       "week_open": 28230.0,
-      "prev_session": "2026-12-24"
+      "prev_session": "2026-12-28"
     },
     "GC": {
-      "pdh": 3677.6,
-      "pdl": 3621.4,
-      "prev_close": 3651.5,
-      "poc": 3647.5,
-      "onh": 3659.9,
-      "onl": 3594.1,
+      "pdh": 3659.9,
+      "pdl": 3594.1,
+      "prev_close": 3607.0,
+      "poc": 3604.5,
+      "onh": 3634.9,
+      "onl": 3605.5,
       "pwh": 3708.0,
       "pwl": 3581.6,
       "week_open": 3659.7,
-      "prev_session": "2026-12-24"
+      "prev_session": "2026-12-28"
     },
     "CL": {
-      "pdh": 81.43,
-      "pdl": 80.24,
-      "prev_close": 80.63,
-      "poc": 80.93,
-      "onh": 82.18,
-      "onl": 79.89,
+      "pdh": 82.18,
+      "pdl": 79.35,
+      "prev_close": 80.12,
+      "poc": 81.02,
+      "onh": 81.03,
+      "onl": 79.91,
       "pwh": 85.08,
       "pwl": 80.19,
       "week_open": 80.93,
-      "prev_session": "2026-12-24"
+      "prev_session": "2026-12-28"
     }
   },
-  "updated": "2026-12-28T18:58-05:00",
-  "data_through": "2026-12-28T10:58-05:00",
+  "updated": "2026-12-29T10:41-05:00",
+  "data_through": "2026-12-29T02:41-05:00",
   "source": "Databento CME Globex (GLBX.MDP3), front-month by volume"
 }
