@@ -17,16 +17,20 @@ narration from Piper TTS or from your own recorded takes, encoded with ffmpeg.
 - `setups.py`, `orb_v2.py`: Playbook setup scripts (`orb_v2.py` is the current 8AM ORB, setup-02)
 - `learn.py`, `learn2.py`: Library lesson scripts
 - `timings.py`: prints where each narration line sits in a render (used for the studio page)
+- `voice.py`: turns recorded lines into one clean, continuous voice track
 - `vo_render.py`: re-renders a video from a VO Studio export
 
 ## Your own voice (VO Studio)
 1. Open `https://toptickgorilla.com/studio/` in Safari or Chrome (not inside Instagram),
    record each line, then **Download takes**. You get `vo-setup-02-YYYY-MM-DD.zip`:
    `manifest.json` (line text, edits, take file names) plus one audio file per recorded line.
-2. `python3 tools/video/vo_render.py vo-setup-02-....zip videos/setup-02.mp4`
-   - Recorded lines: silence trimmed, low rumble and room noise reduced, level evened to -17 LUFS.
-   - Every scene stretches or shrinks to the length of your take. Lines without a take keep the AI voice.
-   - Edited lines change the on-screen caption.
+2. `python3 tools/video/vo_render.py vo-setup-02-....zip videos/setup-02.mp4 [captions.json]`
+   - All lines recorded: voice isolated, tone and level matched between lines, long pauses shortened,
+     mastered as one track with no music bed. Needs `pip install numpy scipy soundfile` and the
+     DeepFilterNet binary (set `DEEP_FILTER` to its path).
+   - Some lines missing: those keep the AI voice (needs the Piper models).
+   - Scenes follow the length of each take. If the words were changed while recording, pass `captions.json`
+     (format in `vo_render.py`) so the captions match.
 3. Make the thumbnail: frame scaled to 640 wide, cropped to 640x285, saved as `videos/setup-02.jpg`.
 
 Candles follow the site convention: purple bullish, orange bearish.
