@@ -34,3 +34,6 @@ narration from Piper TTS or from your own recorded takes, encoded with ffmpeg.
 3. Make the thumbnail: frame scaled to 640 wide, cropped to 640x285, saved as `videos/setup-02.jpg`.
 
 Candles follow the site convention: purple bullish, orange bearish.
+
+When a video on the site switches to your own voice, keep the AI cut as `videos/<id>-ai.mp4` and point
+the studio at it: the studio's line timings and "Hear AI line" belong to the AI cut.
