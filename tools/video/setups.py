@@ -231,10 +231,10 @@ SETUPS = {
         ],
     },
     '08': {
-        'num': '08', 'name': 'The Strat - Rob Smith', 'tags': ['THE STRAT', 'MULTI-TF', 'PRICE ACTION'], 'narrator': 'us_female',
+        'num': '08', 'name': 'The Strat', 'tags': ['THE STRAT', 'MULTI-TF', 'PRICE ACTION'], 'narrator': 'us_female',
         'candles': strat(),
         'segments': [
-            {'text': 'Setup eight: The Strat, by Rob Smith.', 'show': 1},
+            {'text': 'Setup eight: The Strat.', 'show': 1},
             {'text': 'The Strat labels every candle by how it relates to the one before it. No indicators.', 'show': 4,
              'add': [{'type': 'mark', 'i': k, 'y': [6659, 6653, 6647][k - 1], 'text': '2D', 'color': 'purple', 'at': .4 + k * .12} for k in (1, 2, 3)]},
             {'text': 'A 2 breaks one side of the previous candle. 2 down breaks the low, 2 up breaks the high.',

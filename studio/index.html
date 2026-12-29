@@ -86,10 +86,11 @@
 <div class="wrap">
   <div class="kick">TopTickGorilla · private</div>
   <h1>VO Studio<span>.</span></h1>
-  <p class="lede">Record your own voice over the Playbook videos, one line at a time. Your takes stay in this browser until you download them. When a video is done, download the takes and send the file to Claude to cut the new video.</p>
+  <p class="lede">Record your own voice over the Playbook and Library videos, one line at a time. Your takes stay in this browser until you download them. When a video is done, download the takes and send the file to Claude to cut the new video.</p>
   <div class="bar">
     <select id="pick" aria-label="Video"></select>
     <button class="btn" id="mic">Turn on the mic</button>
+    <select id="micPick" aria-label="Microphone" hidden></select>
     <span class="small" id="micInfo">Mic is off.</span>
   </div>
   <div class="warn" id="warn"></div>
@@ -102,7 +103,7 @@
   <div class="panel tipsbox">
       <div class="prog" id="prog">0 of 0 lines recorded</div>
       <ul class="tips">
-        <li><b>Headphones on</b>, so the AI reference line doesn't leak into your mic.</li>
+        <li><b>Headphones on</b>, so the AI reference line doesn't leak into your mic. But <b>record with your computer's or phone's own mic</b>, not the AirPods mic. Pick it next to the mic button.</li>
         <li>Quiet room, phone about a hand's length from your mouth. Soft things around you (couch, closet, bed) kill echo.</li>
         <li>Talk like you're explaining it to a friend at the desk. Your pace sets the video's pace: every scene stretches or shrinks to fit your take.</li>
         <li>Don't worry about the breath before or after. Claude trims the silence and evens out the volume.</li>
@@ -123,21 +124,268 @@
 
 <script>
 (function () {
-  // Narration lines per video, with where each line sits in the current AI-voiced cut (seconds).
+  // Narration lines per video, with where each line sits in the current AI-voiced cut (seconds, read from the caption changes in the video).
   var VIDEOS = {
-    'setup-02': { name: '8AM ORB Breakout', video: '../videos/setup-02.mp4', gap: 0.45, segments: [
-      { start: 0.6, dur: 3.344, text: 'Setup two: the 8AM Opening Range Breakout.' },
-      { start: 4.394, dur: 7.308, text: 'On the 15-minute, the 8:00 to 8:15 candle is your range. Mark its high and low, wicks included.' },
-      { start: 12.152, dur: 5.468, text: 'Drop to the 5-minute and mark the middle of that range. That is your entry level.' },
-      { start: 18.07, dur: 4.08, text: 'Zoom into the 1-minute and wait for a break of the high or the low.' },
-      { start: 22.6, dur: 7.404, text: 'Entries only trigger at or after the 9:30 New York bell. Before that, you wait.' },
-      { start: 30.454, dur: 6.6, text: "Don't chase the break. It tells you the side. Let price come back to the middle." },
-      { start: 37.504, dur: 5.532, text: 'When it retests the middle, that is your entry. Long here, because the high broke.' },
-      { start: 43.486, dur: 5.12, text: 'Stop goes just past the 15-minute wick, on the other side of the range.' },
-      { start: 49.056, dur: 2.736, text: 'Target two times your risk, and let it run.' },
-      { start: 52.242, dur: 5.056, text: "If the low breaks instead, it's the same plan flipped short: retest of the middle, stop above the high wick." },
-      { start: 57.748, dur: 5.856, text: "And if price breaks both the high and the low of the 8:00 candle before you're in, there's no trade that day." },
-      { start: 64.054, dur: 5.996, text: 'One trade a day, disciplined execution. It is the setup behind the automated ORB bot.' }
+    'setup-01': { name: "Dead Cat Bounce Short", group: 'Playbook setups', video: '../videos/setup-01.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.28, text: "Setup one: the Dead Cat Bounce Short." },
+      { start: 3.33, dur: 5.28, text: "Start with the bias. On the four hour, the trend is pointing down." },
+      { start: 9.07, dur: 4.35, text: "Price was holding this level. Then it drops hard, straight through it." },
+      { start: 13.87, dur: 6.12, text: "Now the bounce. Small, weak candles drift back up into the zone that just broke." },
+      { start: 20.43, dur: 4.85, text: "Buyers think the bottom is in, and they jump in here. That is the trap." },
+      { start: 25.73, dur: 5.18, text: "Price taps the zone and gets rejected. Long wicks on top, no follow through." },
+      { start: 31.37, dur: 5.85, text: "Drop to the fifteen minute. Enter short on the rejection, with your stop just above the zone." },
+      { start: 37.67, dur: 4.02, text: "Then let it run lower, as those trapped longs are forced to sell." },
+      { start: 42.13, dur: 4.12, text: "Trap the trapped longs. Wait for the rejection, then let the move come to you." }
+    ] },
+    'setup-02': { name: "8AM ORB Breakout", group: 'Playbook setups', video: '../videos/setup-02.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 3.25, text: "Setup two: the 8AM Opening Range Breakout." },
+      { start: 4.3, dur: 6.82, text: "On the 15-minute, the 8:00 to 8:15 candle is your range. Mark its high and low, wicks included." },
+      { start: 11.57, dur: 6.22, text: "Drop to the 5-minute and mark the middle of that range. That is your entry level." },
+      { start: 18.23, dur: 4.12, text: "Zoom into the 1-minute and wait for a break of the high or the low." },
+      { start: 22.8, dur: 6.95, text: "Entries only trigger at or after the 9:30 New York bell. Before that, you wait." },
+      { start: 30.2, dur: 5.28, text: "Don't chase the break. It tells you the side. Let price come back to the middle." },
+      { start: 35.93, dur: 4.92, text: "When it retests the middle, that is your entry. Long here, because the high broke." },
+      { start: 41.3, dur: 5.78, text: "Stop goes just past the 15-minute wick, on the other side of the range." },
+      { start: 47.53, dur: 2.42, text: "Target two times your risk, and let it run." },
+      { start: 50.4, dur: 5.68, text: "If the low breaks instead, it's the same plan flipped short: retest of the middle, stop above the high wick." },
+      { start: 56.53, dur: 6.18, text: "And if price breaks both the high and the low of the 8:00 candle before you're in, there's no trade that day." },
+      { start: 63.17, dur: 6.18, text: "One trade a day, disciplined execution. It is the setup behind the automated ORB bot." }
+    ] },
+    'setup-03': { name: "Liquidity Sweep Reversal", group: 'Playbook setups', video: '../videos/setup-03.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.58, text: "Setup three: the Liquidity Sweep Reversal." },
+      { start: 3.63, dur: 3.45, text: "Price taps the same low twice. Those are equal lows." },
+      { start: 7.53, dur: 5.35, text: "Every trader can see them, so stop losses pile up just underneath. That is liquidity." },
+      { start: 13.33, dur: 4.75, text: "Then price spikes through, runs those stops, and snaps right back above the level." },
+      { start: 18.53, dur: 5.28, text: "Wait for a candle to close back above. Enter long, with your stop just below the sweep wick." },
+      { start: 24.27, dur: 3.25, text: "Those stops were the fuel. Now price reverses hard." },
+      { start: 27.97, dur: 3.98, text: "Mark equal highs and lows on the hourly, and take the entry on the fifteen minute." }
+    ] },
+    'setup-04': { name: "Fair Value Gap Entry", group: 'Playbook setups', video: '../videos/setup-04.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.45, text: "Setup four: the Fair Value Gap Entry." },
+      { start: 3.5, dur: 4.68, text: "Look for a strong impulse: three candles, with a big displacement candle in the middle." },
+      { start: 8.63, dur: 7.48, text: "Between the first candle's high and the third candle's low, price left a gap. Nothing traded there. That is the fair value gap." },
+      { start: 16.57, dur: 3.78, text: "Price usually comes back to rebalance that gap before it continues." },
+      { start: 20.8, dur: 5.45, text: "When it retests the gap in the direction of the trend, that is your entry. Stop just below the gap." },
+      { start: 26.7, dur: 1.52, text: "Then ride the continuation." },
+      { start: 28.67, dur: 5.25, text: "It works long or short. Read the trend on the hourly, and time the gap on the fifteen minute." }
+    ] },
+    'setup-05': { name: "London Killzone Reversal", group: 'Playbook setups', video: '../videos/setup-05.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 3.08, text: "Setup five: the London Killzone Reversal." },
+      { start: 4.13, dur: 5.08, text: "Overnight, the Asian session builds a range. Mark its high and its low." },
+      { start: 9.67, dur: 4.18, text: "Then London opens. From 2 to 5 AM Eastern is the killzone." },
+      { start: 14.3, dur: 4.75, text: "Early in London, price runs above the Asian high and takes the stops sitting there." },
+      { start: 19.5, dur: 5.28, text: "But it cannot hold. Price snaps back inside the range. That is the reversal signal." },
+      { start: 25.23, dur: 6.55, text: "Enter short back inside the range, stop above the sweep high, and target the Asian low and beyond." },
+      { start: 32.23, dur: 5.52, text: "It works the same in reverse at the lows. A favorite on gold and Nasdaq overnight." }
+    ] },
+    'setup-06': { name: "Supply Zone Retest", group: 'Playbook setups', video: '../videos/setup-06.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 3.32, text: "Setup six: the Supply Zone Retest." },
+      { start: 4.37, dur: 6.12, text: "Price rallies, stalls for a few candles, then sellers take over and it drops hard." },
+      { start: 10.93, dur: 5.78, text: "That stall before the drop is the supply zone. Sellers left orders there they never filled." },
+      { start: 17.17, dur: 2.72, text: "Later, price climbs back up into that zone." },
+      { start: 20.33, dur: 5.35, text: "Sellers reload right where they left off, and buyers who missed the first move get trapped again." },
+      { start: 26.13, dur: 5.15, text: "Short the retest on the hourly, stop above the zone, and target the last low." },
+      { start: 31.73, dur: 3.82, text: "Mark the zone on the four hour, then let price come back to you." }
+    ] },
+    'setup-07': { name: "Silver Bullet", group: 'Playbook setups', video: '../videos/setup-07.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.95, text: "Setup seven: the Silver Bullet." },
+      { start: 4.0, dur: 5.02, text: "It only happens in one window: 10 to 11 AM, Eastern time." },
+      { start: 9.47, dur: 4.95, text: "First, price sweeps liquidity. Here, it runs just above the morning high." },
+      { start: 14.87, dur: 6.35, text: "Then comes displacement: a fast move down that leaves a fair value gap behind." },
+      { start: 21.67, dur: 2.75, text: "Wait for price to pull back into the gap." },
+      { start: 24.87, dur: 6.75, text: "Enter short in the gap, stop above the sweep high, and target the liquidity below the morning low." },
+      { start: 32.07, dur: 4.85, text: "Sweep, displacement, gap, entry. All inside one hour." },
+      { start: 37.37, dur: 2.22, text: "The trade that changed everything." }
+    ] },
+    'setup-08': { name: "The Strat", group: 'Playbook setups', video: '../videos/setup-08.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 3.32, text: "Setup eight: The Strat." },
+      { start: 4.37, dur: 6.62, text: "The Strat labels every candle by how it relates to the one before it. No indicators." },
+      { start: 11.43, dur: 6.78, text: "A 2 breaks one side of the previous candle. 2 down breaks the low, 2 up breaks the high." },
+      { start: 18.67, dur: 4.42, text: "A 3 is an outside bar. It takes out both the high and the low." },
+      { start: 23.53, dur: 8.92, text: "A 1 is an inside bar. It stays inside the previous range. Here, after a 2 down, we get a 1." },
+      { start: 32.9, dur: 8.98, text: "When the next candle breaks above that inside bar, it becomes a 2 up. That is a 2-1-2 reversal, and the trigger." },
+      { start: 42.33, dur: 8.38, text: "Then check timeframe continuity. When the higher timeframes point up too, the trade has the wind at its back." },
+      { start: 51.17, dur: 1.18, text: "Then let it run." }
+    ] },
+    'setup-09': { name: "Order Block Entry", group: 'Playbook setups', video: '../videos/setup-09.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 3.08, text: "Setup nine: the Order Block Entry." },
+      { start: 4.13, dur: 4.98, text: "Price is moving down, then suddenly explodes higher." },
+      { start: 9.57, dur: 7.88, text: "Find the last opposing candle before that impulse. Here, the last down candle. That is the order block." },
+      { start: 17.9, dur: 4.88, text: "This is where institutions loaded up. They leave their fingerprints here." },
+      { start: 23.23, dur: 7.05, text: "Look for confluence. The impulse also left a fair value gap right on top of it." },
+      { start: 30.73, dur: 7.32, text: "Confirm the four hour bias is bullish. Then, on the fifteen minute, wait for price to return to the block." },
+      { start: 38.5, dur: 4.92, text: "Enter on the retest, stop below the order block, and ride the move." }
+    ] },
+    'learn-01': { name: "Why the Mag 7 Move NQ", group: 'Library lessons', video: '../videos/learn-01.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.95, text: "Why the Mag 7 move NQ." },
+      { start: 3.0, dur: 7.18, text: "NQ tracks the Nasdaq-100: one hundred companies, weighted by size. The biggest ones count the most." },
+      { start: 10.63, dur: 5.85, text: "Seven of them, the Magnificent 7, carry roughly 40% of the whole index." },
+      { start: 16.93, dur: 6.08, text: "At 4:00 PM the stock market closes. But one of the seven reports earnings right after." },
+      { start: 23.47, dur: 5.65, text: "Say that company is 8% of the index, and its stock jumps 5%." },
+      { start: 29.57, dur: 9.12, text: "8% × 5% = 0.4% on the index. With NQ at 25,000, that is about 100 points." },
+      { start: 39.13, dur: 7.18, text: "100 points is $2,000 per NQ contract, and $200 per micro. From one stock, overnight." },
+      { start: 46.77, dur: 5.78, text: "So before the open, scan the seven. Most of them green? NQ longs have a tailwind." },
+      { start: 53.0, dur: 6.08, text: "But if NQ keeps climbing while its leaders fade, be careful. That rally is running on fumes." }
+    ] },
+    'learn-02': { name: "Ticks, Points & Contract Sizes", group: 'Library lessons', video: '../videos/learn-02.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.48, text: "Ticks, points and contract sizes." },
+      { start: 3.53, dur: 7.82, text: "Every futures contract moves in a minimum step called a tick. On NQ, one tick is a quarter of a point." },
+      { start: 11.8, dur: 6.48, text: "Four ticks make one point. Each NQ point is worth $20, so one tick is worth $5." },
+      { start: 18.73, dur: 2.65, text: "Say you buy here, and sell twenty points higher." },
+      { start: 21.83, dur: 5.85, text: "Twenty points times $20 is $400 on one NQ contract." },
+      { start: 28.13, dur: 6.48, text: "The micro, MNQ, is one tenth the size. The same move is worth $40." },
+      { start: 35.07, dur: 8.42, text: "ES is $50 a point. Gold is $100 a point. Know the number before you size the trade." }
+    ] },
+    'learn-03': { name: "Sessions & Market Hours", group: 'Library lessons', video: '../videos/learn-03.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.25, text: "Sessions and market hours." },
+      { start: 3.3, dur: 7.15, text: "Index futures trade almost around the clock, Sunday evening to Friday afternoon, with a short break each day." },
+      { start: 10.9, dur: 5.25, text: "Overnight, Asia trades first. Volume is thin, and ranges are usually small." },
+      { start: 16.6, dur: 7.32, text: "Around 3 AM Eastern, London opens. Volume picks up, and the overnight range often gets tested." },
+      { start: 24.37, dur: 7.98, text: "At 8:30, U.S. economic data hits. At 9:30, the stock market opens and New York takes over." },
+      { start: 32.8, dur: 6.72, text: "That is when volume and volatility peak. Many day traders do all their work in the first two hours." },
+      { start: 39.97, dur: 3.45, text: "Know which session you trade, and what it usually looks like." }
+    ] },
+    'learn-04': { name: "ES vs NQ: When They Split", group: 'Library lessons', video: '../videos/learn-04.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.88, text: "ES versus NQ: when they split." },
+      { start: 3.93, dur: 5.42, text: "ES and NQ usually move together. Most of the biggest tech stocks are in both indexes." },
+      { start: 9.8, dur: 4.38, text: "Here, NQ makes a high, pulls back, then pushes to a new high." },
+      { start: 14.63, dur: 4.32, text: "But look at ES at the same moment. It cannot get past its earlier high." },
+      { start: 19.4, dur: 6.72, text: "When two related markets disagree at a high, one of them is lying. Traders call it SMT divergence." },
+      { start: 26.57, dur: 5.28, text: "Often the stronger one gets dragged back down. Here, NQ rolls over." },
+      { start: 32.3, dur: 5.68, text: "Divergence is a warning, not an entry. Wait for your setup to confirm it." }
+    ] },
+    'learn-05': { name: "Earnings Night: Mega-Caps into NQ", group: 'Library lessons', video: '../videos/learn-05.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.55, text: "Earnings night: when a mega-cap reports." },
+      { start: 3.6, dur: 6.95, text: "The biggest tech companies report after the 4 PM close. Stocks are shut, but NQ keeps trading." },
+      { start: 11.0, dur: 8.25, text: "Before the report, options traders price in an expected move. Look it up. It tells you how big the reaction could be." },
+      { start: 19.7, dur: 5.08, text: "The numbers drop. If they miss, the stock can gap down hard, and NQ goes with it." },
+      { start: 25.23, dur: 5.32, text: "One heavyweight falling 8% can knock well over a hundred points off NQ in minutes." },
+      { start: 31.0, dur: 6.35, text: "Spreads widen and stops slip. Many traders simply stay flat through the release." },
+      { start: 37.8, dur: 5.68, text: "Know the earnings calendar. Some of the biggest moves happen while the stock market is closed." }
+    ] },
+    'learn-06': { name: "Dollar vs Gold", group: 'Library lessons', video: '../videos/learn-06.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.72, text: "The dollar versus gold." },
+      { start: 2.77, dur: 6.08, text: "Gold is priced in U.S. dollars. When the dollar strengthens, gold gets pricier for the rest of the world." },
+      { start: 9.3, dur: 3.22, text: "So the two often move in opposite directions." },
+      { start: 12.97, dur: 5.08, text: "Here, a hot inflation number comes out at 8:30, and the dollar index jumps." },
+      { start: 18.5, dur: 1.68, text: "Gold drops in the same minute." },
+      { start: 20.63, dur: 6.98, text: "Before trading gold, check the dollar index. If it is ripping higher, be careful with longs." },
+      { start: 28.07, dur: 7.32, text: "It is a tendency, not a law. In a real panic, both can rise together as safe havens." }
+    ] },
+    'learn-07': { name: "Yields vs Tech", group: 'Library lessons', video: '../videos/learn-07.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.55, text: "Yields versus tech." },
+      { start: 2.6, dur: 4.18, text: "The 10-year Treasury yield is the price of money. Watch it every day." },
+      { start: 7.23, dur: 7.25, text: "Tech is valued on profits years in the future. Higher yields make those future profits worth less today." },
+      { start: 14.93, dur: 3.05, text: "Here, yields spike after strong economic data." },
+      { start: 18.43, dur: 4.82, text: "NQ sells off harder than ES, because it is packed with long-duration tech." },
+      { start: 23.7, dur: 3.98, text: "When yields fall, the opposite often happens, and NQ leads the rally." },
+      { start: 28.13, dur: 3.38, text: "Keep a 10-year yield chart next to your NQ chart." }
+    ] },
+    'learn-08': { name: "Oil, Inflation & Rates", group: 'Library lessons', video: '../videos/learn-08.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.95, text: "Oil, inflation and rates." },
+      { start: 3.0, dur: 5.55, text: "Crude oil feeds into almost everything: fuel, shipping, plastics, airline tickets." },
+      { start: 9.0, dur: 2.35, text: "Here, crude spikes on a supply shock." },
+      { start: 11.8, dur: 4.65, text: "Higher oil means higher inflation expectations, and that pushes bond yields up." },
+      { start: 16.9, dur: 5.85, text: "Higher yields pressure stocks, especially tech. One move in crude, three markets hit." },
+      { start: 23.2, dur: 7.32, text: "Crude has its own calendar too. The weekly inventory report lands Wednesday at 10:30 AM Eastern." },
+      { start: 30.97, dur: 3.18, text: "A big oil move is never just an oil story." }
+    ] },
+    'learn-09': { name: "The VIX & the S&P", group: 'Library lessons', video: '../videos/learn-09.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.88, text: "The VIX and the S&P." },
+      { start: 2.93, dur: 7.12, text: "The VIX measures how much movement traders expect in the S&P 500 over the next 30 days, from options prices." },
+      { start: 10.5, dur: 4.82, text: "It is called the fear gauge. When stocks fall fast, the VIX usually jumps." },
+      { start: 15.77, dur: 2.88, text: "When stocks grind higher, it usually drifts lower." },
+      { start: 19.1, dur: 6.12, text: "Watch for the exception. If ES and the VIX rise together, big players may be buying protection." },
+      { start: 25.67, dur: 4.88, text: "A high VIX also means wider ranges. Size down when it is elevated." }
+    ] },
+    'learn-10': { name: "ES, NQ, YM & RTY", group: 'Library lessons', video: '../videos/learn-10.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 4.78, text: "The index four: ES, NQ, YM and RTY." },
+      { start: 5.83, dur: 7.58, text: "ES tracks the S&P 500, five hundred large U.S. companies. It is one of the most traded futures in the world." },
+      { start: 13.87, dur: 6.22, text: "NQ tracks the Nasdaq-100. It is heavy in tech, and it moves faster than ES." },
+      { start: 20.53, dur: 4.55, text: "YM tracks the Dow: just thirty companies, weighted by share price instead of size." },
+      { start: 25.53, dur: 5.65, text: "RTY tracks the Russell 2000: smaller U.S. companies, more sensitive to rates and the economy." },
+      { start: 31.63, dur: 6.58, text: "Each has a micro at one tenth the size: MES, MNQ, MYM and M2K." },
+      { start: 38.67, dur: 2.92, text: "Pick one, learn its personality, and stay with it." }
+    ] },
+    'learn-11': { name: "Gold & Silver Futures", group: 'Library lessons', video: '../videos/learn-11.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.62, text: "Gold and silver futures." },
+      { start: 2.67, dur: 7.05, text: "GC is gold: one hundred troy ounces per contract. Every one-dollar move is worth $100." },
+      { start: 10.17, dur: 4.82, text: "The micro, MGC, is ten ounces, so $10 for every dollar gold moves." },
+      { start: 15.43, dur: 7.28, text: "Gold reacts to the dollar, interest rates, inflation and fear. It often rallies when the world gets scary." },
+      { start: 23.17, dur: 6.78, text: "SI is silver: five thousand ounces per contract. It tends to follow gold, with bigger swings both ways." },
+      { start: 30.4, dur: 6.52, text: "On data days, metals can move fast. Size down until you know their rhythm." }
+    ] },
+    'learn-12': { name: "Crude Oil Futures", group: 'Library lessons', video: '../videos/learn-12.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.35, text: "Crude oil futures." },
+      { start: 2.4, dur: 6.15, text: "CL is one thousand barrels of oil. A one-cent move, one tick, is worth $10." },
+      { start: 9.0, dur: 5.32, text: "The micro, MCL, is one hundred barrels, at $1 a tick." },
+      { start: 14.77, dur: 5.75, text: "Crude moves on supply and demand: OPEC decisions, inventories, the economy and conflict." },
+      { start: 20.97, dur: 7.12, text: "Every Wednesday at 10:30 AM Eastern, the weekly inventory report hits. Expect a fast move." },
+      { start: 28.53, dur: 5.08, text: "Crude contracts expire every month, so know the roll date and trade the active contract." },
+      { start: 34.07, dur: 4.08, text: "Oil trends hard and reverses hard. Use a stop every time." }
+    ] },
+    'learn-13': { name: "Bonds & Currencies", group: 'Library lessons', video: '../videos/learn-13.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.55, text: "Bonds and currencies." },
+      { start: 2.6, dur: 6.42, text: "ZN is the 10-year Treasury note future. When yields rise, bond prices fall, so ZN drops." },
+      { start: 9.47, dur: 3.42, text: "Equity traders watch it because yields drive how stocks are valued." },
+      { start: 13.33, dur: 6.62, text: "6E is the euro against the U.S. dollar. One tick is worth $6.25." },
+      { start: 20.4, dur: 5.75, text: "The euro is the biggest piece of the dollar index, so 6E usually moves opposite the dollar." },
+      { start: 26.6, dur: 4.02, text: "Here, the dollar weakens after soft data, and 6E rallies." },
+      { start: 31.07, dur: 4.75, text: "Even if you only trade NQ or gold, these two charts tell you what money is doing." }
+    ] },
+    'learn-14': { name: "Drawdown Rules Explained", group: 'Library lessons', video: '../videos/learn-14.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.02, text: "Drawdown rules, explained." },
+      { start: 3.07, dur: 5.05, text: "Every prop account has a maximum loss, called the drawdown. Touch it, and the account is gone." },
+      { start: 8.57, dur: 7.05, text: "Here is a $50,000 account with a $2,000 drawdown. The limit starts at $48,000." },
+      { start: 16.07, dur: 3.75, text: "With a static drawdown, the limit never moves. Simple." },
+      { start: 20.27, dur: 8.55, text: "With a trailing drawdown, the limit follows your highest balance. Hit $51,500, and it climbs to $49,500." },
+      { start: 29.27, dur: 7.05, text: "Some firms trail during the trade, open profit included. Others only update at the end of the day." },
+      { start: 36.77, dur: 5.62, text: "Read which type you have before your first trade. It changes how much room you really have." }
+    ] },
+    'learn-15': { name: "The Payout Playbook", group: 'Library lessons', video: '../videos/learn-15.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.32, text: "The payout playbook." },
+      { start: 2.37, dur: 7.02, text: "Passing the evaluation is step one. Getting paid, again and again, is the real game." },
+      { start: 9.83, dur: 4.98, text: "Rule one: never pay full price. Evaluations go on sale all the time." },
+      { start: 15.27, dur: 5.08, text: "Rule two: respect the consistency rule. One giant day can push your payout back." },
+      { start: 20.8, dur: 4.22, text: "Rule three: build a cushion above your drawdown, then withdraw on schedule." },
+      { start: 25.47, dur: 4.58, text: "Money left in a funded account is not yours yet. Money in your bank is." },
+      { start: 30.5, dur: 5.02, text: "Rule four: budget for blown accounts. They are a cost of doing business, not a crisis." }
+    ] },
+    'learn-16': { name: "Scaling to Many Accounts", group: 'Library lessons', video: '../videos/learn-16.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.35, text: "Scaling to many accounts." },
+      { start: 3.4, dur: 5.58, text: "One funded account caps what you can make. Many accounts multiply the same edge." },
+      { start: 9.43, dur: 5.82, text: "Once a strategy passes and pays on one account, add more evaluations and run the same plan." },
+      { start: 15.7, dur: 5.02, text: "Every firm limits how many accounts you can hold. Check the limit before you buy." },
+      { start: 21.17, dur: 4.28, text: "Spreading across firms protects you if one of them changes its rules." },
+      { start: 25.9, dur: 3.62, text: "To run them all at once, you copy trade every account from one lead." },
+      { start: 29.97, dur: 4.55, text: "Scale only what already works. More accounts multiply mistakes too." }
+    ] },
+    'learn-17': { name: "How Copy Trading Works", group: 'Library lessons', video: '../videos/learn-17.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.08, text: "How copy trading works." },
+      { start: 3.13, dur: 3.78, text: "You trade one account, the lead. A trade copier watches it." },
+      { start: 7.37, dur: 4.88, text: "The moment you enter, the copier places the same trade on every follower account." },
+      { start: 12.7, dur: 5.35, text: "Same entry, same stop, same target, at the size you set for each account." },
+      { start: 18.5, dur: 2.98, text: "When you exit on the lead, every follower exits with you." },
+      { start: 21.93, dur: 5.92, text: "Fills can differ by a tick or two between accounts. That is normal, so plan for it." },
+      { start: 28.3, dur: 4.62, text: "One decision, many accounts. That is how one trader runs a fleet." }
+    ] },
+    'learn-18': { name: "Lead & Follower Setup", group: 'Library lessons', video: '../videos/learn-18.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 1.72, text: "Lead and follower setup." },
+      { start: 2.77, dur: 4.45, text: "Step one: connect every account to your copier, and choose one as the lead." },
+      { start: 7.67, dur: 6.85, text: "Step two: set the size for each follower. One to one copies your exact size. A multiplier scales it." },
+      { start: 14.97, dur: 7.12, text: "Step three: check symbol mapping. Mixing up NQ and MNQ changes your risk tenfold." },
+      { start: 22.53, dur: 5.08, text: "Step four: place a small test trade, and confirm every follower filled." },
+      { start: 28.07, dur: 5.98, text: "Step five: know your kill switch. One click should flatten every account." },
+      { start: 34.5, dur: 2.48, text: "Set it up once, test it, then trust it." }
+    ] },
+    'learn-19': { name: "Risk Across 80 Accounts", group: 'Library lessons', video: '../videos/learn-19.mp4', gap: 0.45, segments: [
+      { start: 0.6, dur: 2.05, text: "Risk across eighty accounts." },
+      { start: 3.1, dur: 3.55, text: "Copy trading multiplies everything: your wins, and your losses." },
+      { start: 7.1, dur: 6.78, text: "Say you take a 10-point loss on MNQ. On one account, that is $20." },
+      { start: 14.33, dur: 8.65, text: "Across 80 accounts, the same trade costs $1,600. On full-size NQ, it is $16,000." },
+      { start: 23.43, dur: 4.05, text: "So set a daily loss limit at the copier, not just in your head." },
+      { start: 27.93, dur: 5.52, text: "Never revenge trade a fleet. One bad decision gets copied eighty times." },
+      { start: 33.9, dur: 4.58, text: "Smaller size, strict limits, and a kill switch you are willing to use." }
     ] }
   };
   var $ = function (id) { return document.getElementById(id); };
@@ -159,10 +407,13 @@
   function fmt(s) { return s.toFixed(1) + 's'; }
 
   // ---------- video picker ----------
-  Object.keys(VIDEOS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = VIDEOS[k].name; $('pick').appendChild(o); });
+  var groups = {};
+  Object.keys(VIDEOS).forEach(function (k) { var g = VIDEOS[k].group, o = document.createElement('option'); if (!groups[g]) { groups[g] = document.createElement('optgroup'); groups[g].label = g; $('pick').appendChild(groups[g]); }
+    o.value = k; o.textContent = VIDEOS[k].name; groups[g].appendChild(o); });
   $('pick').addEventListener('change', function () { load($('pick').value); });
 
   function load(id) {
+    if (rec) stopRec(); stopAll(); $('vbadge').textContent = 'B-ROLL';
     curId = id; cur = VIDEOS[id]; v.src = cur.video; v.muted = true;
     Promise.all([getState(id), allTakes(id)]).then(function (r) { S = r[0] || { texts: {}, keep: {} }; TAKES = r[1] || []; render(); });
   }
@@ -204,19 +455,39 @@
   }
 
   // ---------- playback ----------
-  function stopAll() { playTok++; v.pause(); if (window._ta) { window._ta.pause(); window._ta = null; } }
+  function stopAll() { playTok++; v.pause(); v.playbackRate = 1; if (window._ta) { window._ta.pause(); window._ta = null; } }
   function seek(t) { return new Promise(function (ok) { if (Math.abs(v.currentTime - t) < 0.05) return ok(); var h = function () { v.removeEventListener('seeked', h); ok(); }; v.addEventListener('seeked', h); v.currentTime = t; }); }
   function watchUntil(t, tok) { var f = function () { if (tok !== playTok) return; if (v.currentTime >= t) { v.pause(); return; } requestAnimationFrame(f); }; requestAnimationFrame(f); }
   function playWindow(i, muted) {
     stopAll(); var tok = playTok, sg = cur.segments[i]; v.muted = muted; $('vbadge').textContent = muted ? 'B-ROLL · LINE ' + (i + 1) : 'AI VOICE · LINE ' + (i + 1);
     seek(sg.start).then(function () { if (tok !== playTok) return; v.play(); watchUntil(sg.start + sg.dur + cur.gap, tok); });
   }
+  // Where the talking starts and stops in a take, so previews skip the dead air around each line.
+  function bounds(t) {
+    if (t._b) return Promise.resolve(t._b);
+    var C = window.AudioContext || window.webkitAudioContext, c = ac || (bounds.c = bounds.c || new C());
+    return t.blob.arrayBuffer().then(function (b) { return c.decodeAudioData(b); }).then(function (buf) {
+      var d = buf.getChannelData(0), n = Math.round(buf.sampleRate * 0.03), e = [], j, k, s;
+      for (j = 0; j + n <= d.length; j += n) { s = 0; for (k = j; k < j + n; k++) s += d[k] * d[k]; e.push(Math.sqrt(s / n)); }
+      var top = e.slice().sort(function (x, y) { return x - y; })[Math.floor(e.length * 0.9)] || 0, th = top * 0.06, a = -1, z = -1;
+      for (j = 1; j < e.length; j++) if (e[j] > th && e[j - 1] > th) { if (a < 0) a = j - 1; z = j; }
+      return (t._b = a < 0 ? [0, buf.duration] : [Math.max(0, a * 0.03 - 0.12), Math.min(buf.duration, (z + 1) * 0.03 + 0.22)]);
+    }).catch(function () { return [0, t.dur]; });
+  }
   function playTake(t, i, pic) {
-    stopAll(); var tok = playTok, a = new Audio(URL.createObjectURL(t.blob)); window._ta = a; $('vbadge').textContent = 'YOUR TAKE · LINE ' + (i + 1);
-    if (!pic) { a.play(); return Promise.resolve(); }
-    v.muted = true; var sg = cur.segments[i];
-    return seek(sg.start).then(function () { if (tok !== playTok) return; v.playbackRate = Math.max(0.5, Math.min(2, sg.dur / Math.max(0.5, t.dur))); v.play(); a.play();
-      return new Promise(function (ok) { a.onended = function () { v.pause(); v.playbackRate = 1; ok(); }; }); });
+    stopAll(); var tok = playTok, a = new Audio(URL.createObjectURL(t.blob)), sg = cur.segments[i]; window._ta = a; a.volume = 0; $('vbadge').textContent = 'YOUR TAKE · LINE ' + (i + 1);
+    v.muted = true;
+    return Promise.all([bounds(t), pic ? seek(sg.start) : null]).then(function (r) {
+      if (tok !== playTok) return;
+      var b = r[0], len = Math.max(0.5, b[1] - b[0]); a.currentTime = b[0];
+      if (pic) { v.playbackRate = Math.max(0.5, Math.min(2, sg.dur / len)); v.play(); }
+      a.play();
+      return new Promise(function (ok) {
+        var end = function () { if (!a) return; a.pause(); a = null; if (tok === playTok) { v.pause(); v.playbackRate = 1; ok(); } };
+        a.onended = end;
+        (function f() { if (!a || tok !== playTok) return; var x = a.currentTime; a.volume = Math.max(0, Math.min(1, (x - b[0]) / 0.06, (b[1] - x) / 0.15)); if (x >= b[1]) return end(); requestAnimationFrame(f); })();
+      });
+    });
   }
   function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   $('playAll').addEventListener('click', function () {
@@ -232,13 +503,44 @@
 
   // ---------- mic + recording ----------
   $('mic').addEventListener('click', function () { getMic().catch(function () {}); });
+  var BT = /airpods|bluetooth|hands-?free|buds|beats/i, BUILTIN = /built-?in|macbook|imac|studio display/i, micSrc = null;
+  function openMic(id) {
+    var base = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 };
+    if (!id) return navigator.mediaDevices.getUserMedia({ audio: base });
+    return navigator.mediaDevices.getUserMedia({ audio: Object.assign({ deviceId: { exact: id } }, base) }).catch(function () { return navigator.mediaDevices.getUserMedia({ audio: base }); });
+  }
+  function micLabel(s) { var t = s.getAudioTracks()[0]; return (t && t.label) || ''; }
+  // Headphone mics sound thin. If the browser picked one and the computer has its own mic, use that instead.
+  function betterMic(s) {
+    if (localStorage.getItem('ttg-mic') || !BT.test(micLabel(s))) return s;
+    return navigator.mediaDevices.enumerateDevices().then(function (d) {
+      var b = d.filter(function (x) { return x.kind === 'audioinput' && BUILTIN.test(x.label) && !BT.test(x.label); })[0];
+      if (!b) return s;
+      return openMic(b.deviceId).then(function (n) { s.getTracks().forEach(function (t) { t.stop(); }); return n; });
+    });
+  }
+  function useMic(s) {
+    if (stream && stream !== s) stream.getTracks().forEach(function (t) { t.stop(); });
+    if (micSrc) micSrc.disconnect();
+    stream = s; micSrc = ac.createMediaStreamSource(s); micSrc.connect(an);
+    var on = micLabel(s); $('micInfo').textContent = BT.test(on) ? 'Headphone mics sound thin. Pick your computer\u2019s mic and keep the headphones on for listening.' : on ? '' : 'Mic is on.';
+    navigator.mediaDevices.enumerateDevices().then(function (d) {
+      var m = d.filter(function (x) { return x.kind === 'audioinput' && x.label && x.deviceId !== 'default' && x.deviceId !== 'communications'; }), p = $('micPick'); p.innerHTML = '';
+      var id = s.getAudioTracks()[0].getSettings().deviceId;
+      m.forEach(function (x) { var o = document.createElement('option'); o.value = x.deviceId; o.textContent = x.label; if (x.deviceId === id || on.indexOf(x.label) >= 0) o.selected = true; p.appendChild(o); });
+      p.hidden = !m.length;
+    });
+  }
+  $('micPick').addEventListener('change', function () {
+    var id = $('micPick').value; if (rec) stopRec();
+    openMic(id).then(function (s) { localStorage.setItem('ttg-mic', id); useMic(s); }).catch(function () { warn('That microphone could not be opened. Pick another one.'); });
+  });
   function getMic() {
     if (stream) return Promise.resolve(stream);
     if (!navigator.mediaDevices || !window.MediaRecorder) { warn('This browser can\u2019t record. On iPhone open this page in Safari (not inside Instagram); on desktop use Chrome or Safari.'); return Promise.reject(); }
-    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }).then(function (s) {
-      stream = s; $('mic').textContent = 'Mic on'; $('mic').disabled = true;
-      var tr = s.getAudioTracks()[0]; $('micInfo').textContent = tr && tr.label ? tr.label : 'Mic is on.';
-      ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(s).connect(an);
+    return openMic(localStorage.getItem('ttg-mic')).then(betterMic).then(function (s) {
+      $('mic').textContent = 'Mic on'; $('mic').disabled = true;
+      ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 1024; useMic(s);
       var buf = new Float32Array(an.fftSize);
       (function meter() { an.getFloatTimeDomainData(buf); var pk = 0; for (var j = 0; j < buf.length; j++) pk = Math.max(pk, Math.abs(buf[j]));
         var db = 20 * Math.log10(pk || 1e-6); $('lvl').style.width = Math.max(0, Math.min(100, (db + 60) / 60 * 100)) + '%';

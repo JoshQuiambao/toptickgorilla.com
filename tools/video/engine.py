@@ -118,7 +118,7 @@ class Video:
         im = Image.new('RGB', (W * S, H * S), BG); d = ImageDraw.Draw(im)
         s = self.s
         # header
-        d.text((60 * S, 34 * S), '// ' + s['num'], font=F_NUM, fill=ORANGE, anchor='lm')
+        if s['num']: d.text((60 * S, 34 * S), '// ' + s['num'], font=F_NUM, fill=ORANGE, anchor='lm')
         d.text((60 * S, 76 * S), s['name'].upper(), font=F_TITLE, fill=TXT, anchor='lm')
         x = 60 * S
         for tag in s['tags']:
