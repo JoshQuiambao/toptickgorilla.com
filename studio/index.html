@@ -31,7 +31,7 @@
   .tipsbox { margin:6px 0 14px; }
   .vid { position:relative; border-radius:12px; overflow:hidden; background:#000; aspect-ratio:16/9; }
   .vid video { width:100%; height:100%; display:block; }
-  .vid .badge { position:absolute; left:10px; top:10px; padding:5px 10px; border-radius:999px; background:rgba(10,7,16,.8); font:700 11px 'JetBrains Mono',monospace; color:var(--white); }
+  .vid .badge { position:absolute; right:10px; top:10px; padding:5px 10px; border-radius:999px; background:rgba(10,7,16,.8); font:700 11px 'JetBrains Mono',monospace; color:var(--white); }
   .vid .cd { position:absolute; inset:0; display:none; align-items:center; justify-content:center; font:400 120px Anton,sans-serif; color:#fff; background:rgba(10,7,16,.5); }
   .vid.rec { outline:3px solid #E11D48; }
   .vid.rec .badge { background:#E11D48; }
@@ -69,6 +69,24 @@
   .gate-box { width:min(360px,100%); display:flex; flex-direction:column; gap:12px; }
   .gate-box input { padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg2); color:var(--white); font:500 16px 'JetBrains Mono',monospace; }
   .gate-box input:focus { outline:none; border-color:var(--purple); }
+  .board { margin:0 0 16px; }
+  .board-h { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; margin-bottom:8px; }
+  .board-h b { font:400 24px/1.2 Anton,Impact,sans-serif; color:var(--white); letter-spacing:.02em; }
+  .track { height:8px; border-radius:999px; background:var(--line2); overflow:hidden; margin-bottom:12px; }
+  .track i { display:block; height:100%; width:0; background:#00FF88; transition:width .5s; }
+  .chips { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; }
+  .chip { display:flex; flex-direction:column; gap:2px; text-align:left; padding:9px 11px; border-radius:10px; border:1px solid var(--line2); background:var(--bg); color:var(--white); font:500 13px/1.35 'DM Sans',sans-serif; cursor:pointer; }
+  .chip small { font:700 11px 'JetBrains Mono',monospace; letter-spacing:.03em; color:var(--muted); }
+  .chip:hover, .chip:focus-visible { border-color:var(--gold); outline:none; }
+  .chip.cur { box-shadow:0 0 0 2px var(--gold); }
+  .chip.live { border-color:rgba(0,255,136,.5); background:rgba(0,255,136,.06); } .chip.live small { color:#00FF88; }
+  .chip.part { border-color:rgba(249,115,22,.6); } .chip.part small { color:var(--gold); }
+  .chip.ready { border-color:var(--yel); } .chip.ready small { color:var(--yel); }
+  .chip.sent { border-color:var(--purple); } .chip.sent small { color:var(--purple); }
+  .liveon { display:none; margin:10px 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(0,255,136,.5); background:rgba(0,255,136,.07); color:var(--white); font-size:14px; }
+  .liveon a { color:#00FF88; font-weight:700; }
+  select { max-width:100%; }
+  @media (max-width:560px) { .chips { grid-template-columns:1fr 1fr; max-height:250px; overflow:auto; } }
   @media (min-width:900px) { .vidwrap { display:grid; grid-template-columns:560px 1fr; gap:6px 16px; align-items:end; } .vidwrap .meter, .vidwrap .small { grid-column:2; } }
 </style>
 </head>
@@ -87,6 +105,11 @@
   <div class="kick">TopTickGorilla · private</div>
   <h1>VO Studio<span>.</span></h1>
   <p class="lede">Record your own voice over the Playbook and Library videos, one line at a time. Your takes stay in this browser until you download them. When a video is done, download the takes and send the file to Claude to cut the new video.</p>
+  <div class="panel board" id="board">
+    <div class="board-h"><b id="bCount"></b><span class="small" id="bNote" role="status"></span></div>
+    <div class="track" aria-hidden="true"><i id="bBar"></i></div>
+    <div class="chips" id="chips"></div>
+  </div>
   <div class="bar">
     <select id="pick" aria-label="Video"></select>
     <button class="btn" id="mic">Turn on the mic</button>
@@ -94,6 +117,7 @@
     <span class="small" id="micInfo">Mic is off.</span>
   </div>
   <div class="warn" id="warn"></div>
+  <div class="liveon" id="liveOn"></div>
 
 <div class="vidwrap">
       <div class="vid" id="vid"><video id="v" playsinline preload="auto"></video><span class="badge" id="vbadge">B-ROLL</span><div class="cd" id="cd">3</div></div>
@@ -425,11 +449,38 @@
   var groups = {};
   Object.keys(VIDEOS).forEach(function (k) { var g = VIDEOS[k].group, o = document.createElement('option'); if (!groups[g]) { groups[g] = document.createElement('optgroup'); groups[g].label = g; $('pick').appendChild(groups[g]); }
     o.value = k; o.textContent = VIDEOS[k].name; groups[g].appendChild(o); });
+
+  // ---------- progress board: done.json says which videos are live in Josh's voice, takes in this browser say the rest ----------
+  var DONE = {}, OLD = { 'setup-02': 'setup-02-volume' }, IDS = Object.keys(VIDEOS).filter(function (k) { return !OLD[k]; }), HAVE = {}, SENT = {};
+  function loadDone() { return fetch('done.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { DONE = d; $('bNote').textContent = ''; }).catch(function () { $('bNote').textContent = 'Couldn\u2019t check for updates. Trying again in a minute.'; }); }
+  function loadHave() { return dbp.then(function (d) { return new Promise(function (ok) { var t = d.transaction(['takes', 'state'], 'readonly'), h = {}, n = {}, a = t.objectStore('takes').getAllKeys(), c = t.objectStore('state').openCursor();
+    c.onsuccess = function () { var q = c.result; if (q) { if (q.value && q.value.sent) n[q.key] = q.value.sent; q.continue(); } };
+    t.oncomplete = function () { a.result.forEach(function (id) { var m = String(id).split(':'); (h[m[0]] = h[m[0]] || { lines: {}, last: 0 }).lines[m[1]] = 1; h[m[0]].last = Math.max(h[m[0]].last, +m[2] || 0); }); HAVE = h; SENT = n; ok(); }; t.onerror = function () { ok(); }; }); }); }
+  function status(k) {
+    var all = VIDEOS[k].segments.length, h = HAVE[k], n = h ? Object.keys(h.lines).length : 0;
+    if (DONE[k]) return ['live', '\u2713 LIVE, YOUR VOICE'];
+    if (n >= all && SENT[k] >= h.last) return ['sent', 'DOWNLOADED, SEND TO CLAUDE'];
+    if (n >= all) return ['ready', 'READY TO DOWNLOAD'];
+    return n ? ['part', n + ' OF ' + all + ' LINES'] : ['', 'NOT STARTED'];
+  }
+  function board() {
+    var live = IDS.filter(function (k) { return DONE[k]; }).length, box = $('chips'), had = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.vid : null; box.innerHTML = '';
+    $('bCount').textContent = live + ' OF ' + IDS.length + ' VIDEOS DONE'; $('bBar').style.width = live / IDS.length * 100 + '%';
+    IDS.forEach(function (k) { var st = status(k), b = document.createElement('button'), sm = document.createElement('small'); b.type = 'button'; b.className = 'chip ' + st[0] + (k === curId ? ' cur' : ''); b.dataset.vid = k; b.textContent = VIDEOS[k].name.replace(' (new script)', ''); sm.textContent = st[1]; b.appendChild(sm);
+      if (k === curId) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () { load(k); }); box.appendChild(b); if (k === had) b.focus({ preventScroll: true }); });
+    Array.prototype.forEach.call($('pick').options, function (o) { var k = o.value; o.textContent = (DONE[k] || OLD[k] ? '\u2713 ' : '') + VIDEOS[k].name + (OLD[k] ? ' (old script, replaced)' : DONE[k] ? ' (live)' : ''); });
+    var d = DONE[curId] || DONE[OLD[curId]], el = $('liveOn'); el.style.display = d ? 'block' : 'none';
+    if (d) { el.textContent = 'Done: this one is on the site in your voice. You can still re-record any line. '; var a = document.createElement('a'); a.href = d.video; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Watch it'; el.appendChild(a); }
+  }
+  function refresh() { return Promise.all([loadDone(), loadHave()]).then(board); }
+  setInterval(function () { if (!document.hidden && !document.body.classList.contains('locked')) refresh(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !document.body.classList.contains('locked')) refresh(); });
   $('pick').addEventListener('change', function () { load($('pick').value); });
 
   function load(id) {
     if (rec) stopRec(); stopAll(); $('vbadge').textContent = 'B-ROLL';
-    curId = id; cur = VIDEOS[id]; v.src = cur.video; v.muted = true;
+    curId = id; cur = VIDEOS[id]; $('pick').value = id; localStorage.setItem('ttg-studio-last', id); v.src = cur.video; v.muted = true;
     Promise.all([getState(id), allTakes(id)]).then(function (r) { S = r[0] || { texts: {}, keep: {} }; TAKES = r[1] || []; render(); });
   }
 
@@ -467,6 +518,7 @@
     var done = cur.segments.filter(function (_, i) { return kept(i); }).length;
     $('prog').textContent = done + ' of ' + cur.segments.length + ' lines recorded';
     $('footInfo').textContent = done === cur.segments.length ? 'All lines done. Download and send to Claude.' : (cur.segments.length - done) + ' lines to go';
+    loadHave().then(board);
   }
 
   // ---------- playback ----------
@@ -539,6 +591,11 @@
     if (micSrc) micSrc.disconnect();
     stream = s; micSrc = ac.createMediaStreamSource(s); micSrc.connect(an);
     var on = micLabel(s); $('micInfo').textContent = BT.test(on) ? 'Headphone mics sound thin. Pick your computer\u2019s mic and keep the headphones on for listening.' : on ? '' : 'Mic is on.';
+    listMics();
+  }
+  // Also runs when a mic connects or disconnects, so AirPods show up without a refresh.
+  function listMics() {
+    if (!stream) return; var s = stream, on = micLabel(s);
     navigator.mediaDevices.enumerateDevices().then(function (d) {
       var m = d.filter(function (x) { return x.kind === 'audioinput' && x.label && x.deviceId !== 'default' && x.deviceId !== 'communications'; }), p = $('micPick'); p.innerHTML = '';
       var id = s.getAudioTracks()[0].getSettings().deviceId;
@@ -546,6 +603,7 @@
       p.hidden = !m.length;
     });
   }
+  if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', listMics);
   $('micPick').addEventListener('change', function () {
     var id = $('micPick').value; if (rec) stopRec();
     openMic(id).then(function (s) { localStorage.setItem('ttg-mic', id); useMic(s); }).catch(function () { warn('That microphone could not be opened. Pick another one.'); });
@@ -613,6 +671,7 @@
   $('dl').addEventListener('click', function () {
     var lines = cur.segments.map(function (sg, i) { return { i: i, t: kept(i) }; }).filter(function (x) { return x.t; });
     if (!lines.length) { alert('Record at least one line first.'); return; }
+    var sentId = curId; S.sent = Date.now(); putState(sentId, S).then(loadHave).then(board);
     Promise.all(lines.map(function (x) { return x.t.blob.arrayBuffer(); })).then(function (bufs) {
       var files = [], man = { video: curId, name: cur.name, exported: new Date().toISOString(), lines: [] };
       cur.segments.forEach(function (sg, i) {
@@ -633,7 +692,7 @@
   // ---------- passcode gate (keeps casual visitors out; nothing here is uploaded anywhere) ----------
   var HASH = '67e5fd59eaa4047c159e2b1caf3d60d4309f0ba8b40ae9ae93f0f3ef1c7d8d28', SALT = 'ttg-studio-v1:';
   function sha(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + t)).then(function (b) { return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }); }
-  function unlock() { document.body.classList.remove('locked'); load(Object.keys(VIDEOS)[0]); }
+  function unlock() { document.body.classList.remove('locked'); refresh().then(function () { var last = localStorage.getItem('ttg-studio-last'); load(VIDEOS[last] && !DONE[last] && !OLD[last] ? last : IDS.filter(function (k) { return !DONE[k]; })[0] || IDS[0]); }); }
   if (localStorage.getItem('ttg-studio') === HASH) unlock();
   $('gateForm').addEventListener('submit', function (e) {
     e.preventDefault(); var t = $('gateIn').value.trim();

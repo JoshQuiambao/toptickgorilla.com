@@ -51,3 +51,6 @@ Candles follow the site convention: purple bullish, orange bearish.
 
 When a video on the site switches to your own voice, keep the AI cut as `videos/<id>-ai.mp4` and point
 the studio at it: the studio's line timings and "Hear AI line" belong to the AI cut.
+
+Then add the video to `studio/done.json` (`"<studio id>": { "on": "YYYY-MM-DD", "video": "../videos/<id>.mp4" }`).
+The studio's progress board reads that file, so it marks the video done as soon as the change is live.
