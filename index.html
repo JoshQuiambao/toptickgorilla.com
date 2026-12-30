@@ -13,7 +13,7 @@
 </script>
   
 <title>Free Futures Trading Tools &amp; Price Action Guide | TopTickGorilla</title>
-<meta name="description" content="Free futures trading hub for every level: live ES, NQ, gold and oil key levels, economic calendar, a 50-page field guide, setup videos and a daily quiz. No sign-up.">
+<meta name="description" content="Free futures trading hub for every level: daily ES, NQ, gold and oil key levels, economic calendar, a 50-page field guide, setup videos and a daily quiz. No sign-up.">
 <meta name="author" content="Joshua Quiambao">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://toptickgorilla.com/">
@@ -21,7 +21,7 @@
 <!-- Open Graph: link previews on Instagram, WhatsApp, iMessage, Discord, X -->
 <meta property="og:site_name" content="TopTickGorilla">
 <meta property="og:title" content="TopTickGorilla: Free Futures Trading Tools &amp; Price Action Guide">
-<meta property="og:description" content="Live key levels, economic calendar, a 50-page field guide, setup videos and a daily quiz. 100% free, no sign-up, built by a full-time futures trader.">
+<meta property="og:description" content="Daily key levels, economic calendar, a 50-page field guide, setup videos and a daily quiz. 100% free, no sign-up, built by a full-time futures trader.">
 <meta property="og:url" content="https://toptickgorilla.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@bandypelosi">
 <meta name="twitter:title" content="TopTickGorilla: Free Futures Trading Tools &amp; Price Action Guide">
-<meta name="twitter:description" content="Live key levels, economic calendar, a 50-page field guide, setup videos and a daily quiz. 100% free, no sign-up.">
+<meta name="twitter:description" content="Daily key levels, economic calendar, a 50-page field guide, setup videos and a daily quiz. 100% free, no sign-up.">
 <meta name="twitter:image" content="https://toptickgorilla.com/icons/og-image.jpg">
 <meta name="twitter:image:alt" content="TopTickGorilla: free futures trading tools, price action guide and setups for every level">
 
@@ -134,7 +134,7 @@
           "name": "What is the 8AM ORB bot?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An open-source opening-range breakout bot for futures. You can fork it free on GitHub and read every line. It's shared for learning; test it on a simulator, and trading it live is at your own risk."
+            "text": "Clanker is Joshua's own opening-range breakout bot for futures. An early version of the code is free to read on GitHub. That version enters on the breakout, while this site teaches the retest of the middle after 9:30. It's for learning only, so don't run it with real money. The replay and daily results here show the rules, not live trades from the bot."
           }
         },
         {
@@ -1015,6 +1015,9 @@
   .qz-near { margin:16px auto 0; max-width:480px; font-size:14px; line-height:1.55; color:var(--text); }
   .qz-near b { color:var(--gold); }
   @media (max-width:600px) { .qz-win { padding:18px; } .qz-win h3 { font-size:26px; } .qz-form { grid-template-columns:1fr 92px; } }
+  .hx-legend .hx-sim { border:1px solid rgba(253,224,71,.55); color:#FDE047; border-radius:4px; padding:0 5px; font-size:10px; letter-spacing:.08em; }
+  #dashOverlay.active ~ #a2hs { display:none; }
+  .qz-foot a { color:#C084FC; text-underline-offset:3px; } .qz-foot a:hover { color:var(--white); }
   .qz-foot { margin-top:14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); line-height:1.6; }
   @media (max-width:600px) {
     .qz-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1260,7 +1263,7 @@
   a.dash-logo:hover, a.dash-logo:focus-visible { opacity:.8; }
   .dash-subtitle { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; border-left:1px solid var(--border); padding-left:14px; }
   .dash-header-right { display:flex; align-items:center; gap:20px; }
-  .live-badge { display:flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--green); letter-spacing:0.1em; text-transform:uppercase; }
+  .live-badge { display:flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:10px; color:#FDE047; letter-spacing:0.1em; text-transform:uppercase; }
   .live-dot { width:6px; height:6px; background:var(--green); border-radius:50%; animation:pulse 1.5s infinite; }
   .dash-time { font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--white); }
   .close-btn { width:34px; height:34px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:16px;  display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
@@ -2423,7 +2426,7 @@
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
-    <button class="open-dashboard-btn" onclick="openDash()"><div class="btn-dot"></div><span>Live Dashboard</span></button>
+    <button class="open-dashboard-btn" onclick="openDash()"><div class="btn-dot"></div><span>Market Dashboard</span></button>
     <div class="nav-status" id="navTime">--:-- ET</div>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">&#9776;</button>
   </div>
@@ -2503,7 +2506,7 @@
       </div>
       <div class="hx-lgw" id="hxLgw">
         <button type="button" class="hx-legend" id="hxLeg" aria-expanded="false" aria-controls="hxLp">
-          <b>NQ · 1m</b><span id="hxTime">--:-- ET</span>
+          <b>NQ · 1m</b><span class="hx-sim">SIM</span><span id="hxTime">--:-- ET</span>
           <span>O <i id="hxO">--</i></span><span>H <i id="hxH">--</i></span><span>L <i id="hxL">--</i></span><span>C <i id="hxC">--</i></span>
           <span class="hx-lq"><em>?</em>What's this<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span>
         </button>
@@ -2527,11 +2530,11 @@
                     <g class="lb"><line x1="94" x2="112" y1="158" y2="158"/><text x="116" y="162" id="hxLpBotT">O <tspan id="hxLpBot">--</tspan></text></g>
                     <g class="lb"><line x1="74" x2="112" y1="200" y2="200"/><text x="116" y="204">L <tspan id="hxLpL">--</tspan></text></g>
                   </svg>
-                  <figcaption id="hxLpCap">The latest candle, live from the line above.</figcaption>
+                  <figcaption id="hxLpCap">The latest candle from the line above.</figcaption>
                 </figure>
               </div>
               <div class="hx-lp-foot">
-                <span class="hx-lp-tip">On a computer, hover any candle on the chart to read it. Prices on this site are delayed and for learning only.</span>
+                <span class="hx-lp-tip">On a computer, hover any candle on the chart to read it. This chart is a simulation that starts from NQ's last close, so don't trade off it.</span>
                 <span class="hx-lp-cta"><a href="#trade" onclick="openDesk(); return false;">Practice on the Paper Desk &rarr;</a><a href="#journal">Read the Field Guide &rarr;</a></span>
               </div>
             </div>
@@ -2790,7 +2793,7 @@
       <div class="setup-tags">
         <span class="tag gold">SMC</span>
         <span class="tag">1H / 15m</span>
-        <span class="tag cyan">HIGH PROB</span>
+        <span class="tag cyan">LONG / SHORT</span>
       </div>
     </div>
     <div class="setup-card">
@@ -2856,7 +2859,7 @@
       <div class="setup-tags">
         <span class="tag gold">ICT</span>
         <span class="tag">4H / 15m</span>
-        <span class="tag cyan">HIGH PROB</span>
+        <span class="tag cyan">LONG / SHORT</span>
       </div>
     </div>
   </div>
@@ -2878,10 +2881,10 @@
     <div class="clk-intro reveal">
       <div class="section-label">Tech · Clanker</div>
       <h2 class="section-title clk-title">My bot trades the open.<br><span>I just watch.</span></h2>
-      <p class="clk-lede">Clanker is my fully automated <a href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot" target="_blank" rel="noopener">8AM Opening Range Breakout bot</a>. Built from scratch, it connects straight to Rithmic, watches every tick from 8:00, locks the range at 8:15 and only fires bracket orders once the breakout's confluences confirm after the New York bell. Every trade is logged to CSV and synced to my journal. Risk is hardcoded: it can't revenge trade, can't overtrade, and shuts itself off at the daily loss limit.</p>
+      <p class="clk-lede">Clanker is my fully automated <a href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot/tree/master" target="_blank" rel="noopener">8AM Opening Range Breakout bot</a>. Built from scratch, it connects straight to Rithmic, watches every tick from 8:00, locks the range at 8:15 and only fires bracket orders once the breakout's confluences confirm after the New York bell. Every trade is logged to CSV and synced to my journal. Risk is hardcoded: it can't revenge trade, can't overtrade, and shuts itself off at the daily loss limit.</p>
     </div>
     <div class="clk-ctas reveal">
-      <a class="clk-btn clk-btn-main" href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Fork it on GitHub</a>
+      <a class="clk-btn clk-btn-main" href="https://github.com/JoshQuiambao/8am-ORB-Trading-Bot/tree/master" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Read the code on GitHub</a>
       <a class="clk-btn clk-btn-ghost" href="#clkReplay"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#C084FC"/></svg>Replay a trade</a>
     </div>
   </div>
@@ -2889,7 +2892,7 @@
   <div class="clk-grid" id="clkReplay">
     <div class="clk-card reveal">
       <div class="clk-cardtop">
-        <span class="clk-phase">MESM6 ×6 · <b id="clkPhase">BUILDING RANGE 08:00-08:15</b></span>
+        <span class="clk-phase">MES ×6 · <b id="clkPhase">BUILDING RANGE 08:00-08:15</b></span>
         <span class="clk-toggle">
           <button type="button" class="clk-pill on" data-scen="0" aria-pressed="true">LONG</button>
           <button type="button" class="clk-pill" data-scen="1" aria-pressed="false">SHORT</button>
@@ -2906,7 +2909,7 @@
     </div>
 
     <div class="clk-term reveal">
-      <div class="clk-termbar"><i style="background:#F97316"></i><i style="background:#C084FC"></i><i style="background:#00FF88"></i><span>orb_strategy.py · live</span></div>
+      <div class="clk-termbar"><i style="background:#F97316"></i><i style="background:#C084FC"></i><i style="background:#00FF88"></i><span>orb_strategy.py · example</span></div>
       <div class="clk-termbody" id="clkTerm" aria-live="off"></div>
     </div>
   </div>
@@ -3552,17 +3555,6 @@
       <div class="ml-msg" id="mlMsg" role="status"></div>
       <div class="ml-fine">See the <a href="/privacy/">privacy policy</a>.</div>
     </div>
-    <div class="pl" id="poll">
-      <div class="pl-tag">// One question &middot; anonymous</div>
-      <h3>Would you pay for a <span>members&rsquo; tier?</span></h3>
-      <p>Everything here stays free for at least the next year. If a members&rsquo; tier ever happened, extras on top, the free tools still free, would you pay for it? Your answer shapes what gets built.</p>
-      <div class="pl-step" id="plAsk">
-        <div class="pl-opts" role="group" aria-label="Your answer"><button type="button" data-a="yes">Yes</button><button type="button" data-a="maybe">Maybe</button><button type="button" data-a="no">No, keep it free</button></div>
-        <div id="plPrice" hidden><div class="pl-sub">What would feel fair a month? (optional)</div><div class="pl-prices" role="group" aria-label="Monthly price"><button type="button" data-p="5">$5</button><button type="button" data-p="10">$10</button><button type="button" data-p="20">$20</button><button type="button" data-p="30">$30+</button><button type="button" data-p="">Skip</button></div></div>
-      </div>
-      <div class="pl-step" id="plDone" hidden><div class="pl-sub" id="plTotal"></div><div class="pl-res" id="plRes"></div><button type="button" class="pl-again" id="plAgain">Change my answer</button></div>
-      <div class="pl-msg" id="plMsg" role="status"></div>
-    </div>
   </div>
 </section>
 
@@ -3812,7 +3804,7 @@
     var s = data && data.symbols && data.symbols[sym];
     if (!s || !s.days.length) { $('orbdDate').textContent = 'No sessions yet'; $('orbdNote').textContent = 'The first results post at 8:15 AM ET on the next trading day.'; return; }
     var d = s.days[sel] || s.days[0], b = BADGE[d.status] || ['', d.status.toUpperCase()];
-    $('orbdDate').textContent = nice(d.date) + ' · ' + sym + (sel === 0 && d.status !== 'no_trade' && /live|broke|waiting|building/.test(d.status) ? ' · LIVE' : '');
+    $('orbdDate').textContent = nice(d.date) + ' · ' + sym + (sel === 0 && d.status !== 'no_trade' && /live|broke|waiting|building/.test(d.status) ? ' · IN PROGRESS' : '');
     var badge = $('orbdBadge'); badge.hidden = false; badge.className = 'orbd-badge ' + b[0];
     badge.textContent = d.status === 'flat' && d.r != null ? 'FLAT ' + (d.r >= 0 ? '+' : '') + d.r + 'R' : b[1];
     $('orbdChart').innerHTML = chart(d);
@@ -3973,7 +3965,7 @@
     <details><summary>Is the market data real-time?</summary><p>No. Prices on the site run on a delay, and the key levels update daily. That's fine for learning, planning and practice, but don't use it to place real trades.</p></details>
     <details><summary>What is the Paper Desk?</summary><p>Free paper trading on real CME futures prices (delayed). You start with a $50,000 practice account, place market, limit and stop orders with a stop and target, and can climb the public leaderboard. No real money is involved.</p></details>
     <details><summary>How do I win a free live trading session?</summary><p>Score 7/10 or better on the Daily 10 quiz. A form unlocks so you can claim your session. One free session per person. A new Daily 10 drops every day at midnight ET.</p></details>
-    <details><summary>What is the 8AM ORB bot?</summary><p>An open-source opening-range breakout bot for futures. You can fork it free on GitHub and read every line. It's shared for learning; test it on a simulator, and trading it live is at your own risk.</p></details>
+    <details><summary>What is the 8AM ORB bot?</summary><p>Clanker is Joshua's own opening-range breakout bot for futures. An early version of the code is free to read on GitHub. That version enters on the breakout, while this site teaches the retest of the middle after 9:30. It's for learning only, so don't run it with real money. The replay and daily results here show the rules, not live trades from the bot.</p></details>
     <details><summary>Who runs TopTickGorilla?</summary><p>Joshua Quiambao, a full-time futures trader. The site is built to give traders at every level the tools and lessons he uses, for free.</p></details>
     <details><summary>Is this financial advice?</summary><p>No. Everything here is educational. Futures trading involves substantial risk of loss and isn't right for everyone. Past results don't guarantee future results.</p></details>
   </div>
@@ -4005,7 +3997,7 @@
 })();
 </script>
 <!-- DASHBOARD OVERLAY -->
-<div class="dashboard-overlay" id="dashOverlay" role="dialog" aria-modal="true" aria-label="Live market dashboard">
+<div class="dashboard-overlay" id="dashOverlay" role="dialog" aria-modal="true" aria-label="Market dashboard">
   <div class="dash-panel">
     <div class="dash-header">
       <div class="dash-header-left">
@@ -4013,7 +4005,7 @@
         <div class="dash-subtitle">Market Dashboard</div>
       </div>
       <div class="dash-header-right">
-        <div class="live-badge"><div class="live-dot"></div>Live</div>
+        <div class="live-badge" title="Prices run on a delay. Key levels update daily.">Delayed data</div>
         <div class="dash-time" id="dashTime">--:--:-- ET</div>
         <button type="button" class="close-btn" onclick="closeDash()" aria-label="Close dashboard">&#10005;</button>
       </div>
@@ -4232,7 +4224,7 @@
         <div class="dash-section dash-desk" id="dashDesk">
           <div class="dash-section-title">// Paper Desk &middot; ES &amp; Gold</div>
   <div class="pd-app pd-term" id="pdApp">
-    <div class="pd-soon" id="pdSoon" hidden><b>The desk is warming up.</b><span id="pdSoonTxt">Live prices are being connected. Check back soon.</span></div>
+    <div class="pd-soon" id="pdSoon" hidden><b>The desk is warming up.</b><span id="pdSoonTxt">Prices are being connected. Check back soon.</span></div>
     <div class="pd-acctbar">
       <div class="pd-who"><span class="pd-av" id="pdAv" aria-hidden="true">G</span><div class="pd-who-t"><span class="pd-name" id="pdName">Guest trader</span><span class="pd-rank" id="pdRank">PAPER TRADER</span></div></div>
       <div class="pd-stat"><small>Balance</small><b class="pd-bal" id="pdBal">$50,000.00</b></div>
@@ -5022,7 +5014,7 @@
     prevV=step.v;
     phaseEl.textContent=vw.tf+'m · '+txt(step.ph); phaseEl.className=done?'done':trig?'trig':'';
     // terminal
-    var L=[[0,'# 8AM ORB · MES · Rithmic',D],[0,'>> STRATEGY STARTING',O],[0,'   symbol MESM6 x6   range = 08:00 15m candle',W],[0,'   entry mid retest, 9:30 bell or later · 2R',W],[0,'   both sides break before entry = no trade',W],[0,'[ok] connected · subscribed MESM6',G],
+    var L=[[0,'# 8AM ORB · MES · Rithmic',D],[0,'>> STRATEGY STARTING',O],[0,'   symbol MES x6   range = 08:00 15m candle',W],[0,'   entry mid retest, 9:30 bell or later · 2R',W],[0,'   both sides break before entry = no trade',W],[0,'[ok] connected · subscribed MES',G],
       [1,'ORB  high '+f(lv.H)+'  low '+f(lv.L)+' · LOCKED',P],[2,'[tf] 15m -> 5m · mid '+f(lv.mid)+' marked',P],[3,'>> broke the '+(isL?'high':'low')+' · no entries before the bell',O],[3,'[tf] 5m -> 1m · waiting for 9:30',P],[4,'[bell] 9:30 NY open · limit '+dir.toLowerCase()+' @ mid '+f(lv.mid),O],
       [5,'>> '+dir+' FILLED @ '+f(lv.entry)+' · mid retest',O],[5,'   stop '+f(lv.stop)+'   target '+f(lv.target)+' (2R)',W],[6,'[tf] 1m -> 5m · managing the trade',P],[7,'[$$] TRADE CLOSED · WIN · +$540.00',G]];
     var want=L.filter(function(r){ return r[0]<=step.ev; });
@@ -5520,10 +5512,10 @@
   }
   function status(){
     var f=feed[sym], el=$('pdStatus'), D=dclock();
-    el.classList.toggle('live',f.open); app.classList.toggle('is-live',!!f.open); var lag=f.now&&f.wall?(f.wall-f.now)/60000:(f.delay||15), lagTxt=lag<60?Math.max(f.delay||15,Math.round(lag))+' min':(lag<90?'1 hr':Math.round(lag/60)+' hrs'); el.querySelector('span').textContent=f.open?'Live \u00b7 '+lagTxt+' delayed':(mOpen(D)?'No trading now':'Market closed');
+    el.classList.toggle('live',f.open); app.classList.toggle('is-live',!!f.open); var lag=f.now&&f.wall?(f.wall-f.now)/60000:(f.delay||15), lagTxt=lag<60?Math.max(f.delay||15,Math.round(lag))+' min':(lag<90?'1 hr':Math.round(lag/60)+' hrs'); el.querySelector('span').textContent=f.open?'Prices '+lagTxt+' behind':(mOpen(D)?'No trading now':'Market closed');
     var c=$('pdClosed'); c.hidden=f.open||!f.now;
     if(!f.open&&f.now){ var no=nextOpen(D+60e3), left=no?no-D:0, h=Math.floor(left/3600e3), m=Math.floor(left%3600e3/60e3);
-      $('pdClosedT').textContent=mOpen(D)?'No live prices right now':'Market closed';
+      $('pdClosedT').textContent=mOpen(D)?'No prices right now':'Market closed';
       $('pdClosedS').textContent=mOpen(D)?'CME may be on a holiday schedule. Showing the last session.':'Showing the last session. The desk reopens in '+(h?h+'h ':'')+m+'m (CME Globex: Sunday 6 PM to Friday 5 PM ET).'; }
     ticketState();
   }
@@ -5753,12 +5745,12 @@
   function tlabel(t){ if(tf<=60) return hhmm(t); var w=new Date(t+off(t)); if(tf===240) return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][w.getUTCDay()]+' '+(w.getUTCHours()<10?'0':'')+w.getUTCHours()+'h'; var d=new Date(t+off(t)+216e5); return MON[d.getUTCMonth()]+' '+d.getUTCDate(); }
   function draw(){
     if(!W) size(); var x=ctx, f=feed[sym], S=SY[sym]; x.setTransform(DPR,0,0,DPR,0,0); x.clearRect(0,0,W,H);
-    if(!f.loaded){ x.fillStyle=MUT; x.font='600 13px "JetBrains Mono", monospace'; x.textAlign='center'; x.fillText('Loading prices\u2026',W/2,H/2); geo=null; return; }
+    if(!f.loaded){ x.fillStyle=MUT; x.font='600 13px "JetBrains Mono", monospace'; x.textAlign='center'; x.fillText('Loading prices\u2026 first load can take 15 seconds',W/2,H/2); geo=null; return; }
     var D=f.open?dclock():f.now, cs=candles(sym,D), slot=Math.max(3,Math.min(30,(W<500?8:10)+zoom)), n=Math.max(10,Math.floor((W-AX-8)/slot)), end=cs.length;
     if(view.endT!=null){ var lo2=0, hi2=cs.length; while(lo2<hi2){ var md=(lo2+hi2)>>1; if(cs[md].t<=view.endT) lo2=md+1; else hi2=md; } end=Math.max(Math.min(n,cs.length),lo2); if(end>=cs.length){ end=cs.length; view.endT=null; } }
     var vs=cs.slice(Math.max(0,end-n),end), p=myPos(), px=lastPx(); $('pdLive').hidden=view.endT==null;
     if(end-n<=2&&tf!==0) loadOlder();
-    var note='', Hk=hist[sym]||{}; if(tf===0&&(!f.tk||f.tk.bars.length<3)) note='Building 1000-tick bars from live trades…'; else if(oldBusy&&end-n<=2) note='Loading older bars…'; else if(end-n<=0&&oldDone[sym]&&oldDone[sym][srcFor(tf)]) note='Start of the data (June 2010).'; else if((tfNeed[tf]||[]).some(function(s){ return !(Hk[s]&&Hk[s].bars); })) note='Loading history…';
+    var note='', Hk=hist[sym]||{}; if(tf===0&&(!f.tk||f.tk.bars.length<3)) note='Building 1000-tick bars from trades…'; else if(oldBusy&&end-n<=2) note='Loading older bars…'; else if(end-n<=0&&oldDone[sym]&&oldDone[sym][srcFor(tf)]) note='Start of the data (June 2010).'; else if((tfNeed[tf]||[]).some(function(s){ return !(Hk[s]&&Hk[s].bars); })) note='Loading history…';
     var ne=$('pdNote'); ne.hidden=!note; if(note&&ne.textContent!==note) ne.textContent=note;
     if(!vs.length){ geo=null; handles(null); return; }
     var hi=-Infinity, lo=Infinity; vs.forEach(function(c){ if(c.h>hi) hi=c.h; if(c.l<lo) lo=c.l; });
