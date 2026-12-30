@@ -110,9 +110,29 @@ class Video:
         self.lo, self.hi = lo - pad, hi + pad
         self.x0, self.x1, self.y0, self.y1 = 60 * S, 1130 * S, 138 * S, 560 * S
         self.slot = (self.x1 - self.x0) / n
+        self.vol = setup.get('volume')   # optional: one number per candle, drawn as bars under the chart
+        if self.vol:
+            assert len(self.vol) == n, 'one volume per candle'
+            self.y1, self.v0, self.v1 = 440 * S, 462 * S, 556 * S
 
     def X(self, i): return self.x0 + (i + .5) * self.slot
     def Y(self, p): return self.y0 + (self.hi - p) / (self.hi - self.lo) * (self.y1 - self.y0)
+
+    def VY(self, v): return self.v1 - v / (max(self.vol) * 1.12) * (self.v1 - self.v0)
+
+    def volume(self, d, shown, notes):
+        d.line([(self.x0, self.v0 - 8 * S), (self.x1, self.v0 - 8 * S)], fill=LINE, width=S)
+        d.text((1222 * S, self.v0 + 6 * S), 'VOLUME', font=F_AX, fill=MUTED, anchor='rm')
+        bw = self.slot * .62; full = int(shown); part = shown - full
+        for i in range(min(len(self.c), full + (1 if part > 0 else 0))):
+            v = self.vol[i] * (ease(part) if i == full else 1); x = self.X(i)
+            col = mix(UP if self.c[i][3] >= self.c[i][0] else DN, .75)
+            d.rectangle([x - bw / 2, min(self.VY(v), self.v1 - 2 * S), x + bw / 2, self.v1], fill=col)
+        for a, al in notes:
+            if a['type'] == 'ghost':      # what-if bars: outlined volumes over the real ones
+                col = mix(COLORS[a.get('color', 'red')], al)
+                for k, v in enumerate(a['v']):
+                    x = self.X(a['i1'] + k); d.rectangle([x - bw / 2, self.VY(v * ease(al)), x + bw / 2, self.v1], outline=col, width=2 * S)
 
     def frame(self, t, shown, notes, caption, outro):
         im = Image.new('RGB', (W * S, H * S), BG); d = ImageDraw.Draw(im)
@@ -141,6 +161,7 @@ class Video:
                 d.rectangle([xa, ya, xb, yb], fill=mix(col, .16 * al))
                 if a['type'] == 'box':
                     d.rectangle([xa, ya, xb, yb], outline=mix(col, .9 * al), width=2 * S)
+        if self.vol: self.volume(d, shown, notes)
         # candles
         full = int(shown); part = shown - full
         for i in range(min(len(self.c), full + (1 if part > 0 else 0))):
@@ -183,6 +204,11 @@ class Video:
                 tip = y + (-4 if up else 4) * S; s6 = 7 * S
                 d.polygon([(x, tip), (x - s6, tip + (s6 if up else -s6) * 1.3), (x + s6, tip + (s6 if up else -s6) * 1.3)], fill=mix(col, al))
                 text_box(d, (x, ty), a['text'], F_LBL, BG, mix(col, al, BG), anchor='mm')
+            elif a['type'] == 'vol':      # label over the volume bars i1..i2
+                xa, xb = self.X(a['i1']) - self.slot / 2, self.X(a['i2']) + self.slot / 2
+                y = self.VY(a.get('v') or max(self.vol[a['i1']:a['i2'] + 1])) - 7 * S
+                d.line([(xa, y), (xb, y)], fill=mix(col, al), width=2 * S)
+                text_box(d, ((xa + xb) / 2, y - 15 * S), a['text'], F_LBL, BG, mix(col, al, BG), anchor='mm')
             elif a['type'] == 'mark':
                 x = self.X(a['i']); y = self.Y(a['y'])
                 d.text((x, y), a['text'], font=F_MARK, fill=mix(col, al), anchor='mm')
