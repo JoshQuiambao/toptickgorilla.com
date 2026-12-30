@@ -34,6 +34,10 @@ narration from Piper TTS or from your own recorded takes, encoded with ffmpeg.
      (format in `vo_render.py`) so the captions match.
 3. Make the thumbnail: frame scaled to 640 wide, cropped to 640x285, saved as `videos/setup-02.jpg`.
 
+**Note:** the current `videos/setup-02.mp4` was not made with these scripts. It is the widescreen cut of the 8AM ORB
+reel (one real 15-minute candle beside a 1-minute chart, Josh's own voice). Running `vo_render.py` for setup-02 would
+put the older chart back.
+
 Candles follow the site convention: purple bullish, orange bearish.
 
 When a video on the site switches to your own voice, keep the AI cut as `videos/<id>-ai.mp4` and point
