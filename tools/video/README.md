@@ -21,6 +21,15 @@ narration from Piper TTS or from your own recorded takes, encoded with ffmpeg.
 - `voice.py`: turns recorded lines into one clean, continuous voice track
 - `vo_render.py`: re-renders a video from a VO Studio export
 
+## Lesson animations (`anim/`): what the site uses now
+Every setup and lesson video except the 8AM ORB is drawn by `anim/lesson.html`, in the same style as the ORB video.
+- `anim/specs.py`: headline per line, lower pane (volume, a second market, account tiles, checklist, big number), clocks, arrows
+- `anim/timing.json`: when each line and word is spoken; `anim/build.py` turns it all into `lessons.js`
+- `node anim/render.js <out dir> <audio dir> setup-03 learn-10 ...` writes the video and its thumbnail
+  (needs Playwright with Chromium, and ffmpeg). The audio dir holds `<id>.mp4` or `<id>.wav`.
+
+`engine.py` still makes the AI narration and an older-looking chart; do not put its video output on the site.
+
 ## Your own voice (VO Studio)
 1. Open `https://toptickgorilla.com/studio/` in Safari or Chrome (not inside Instagram),
    record each line, then **Download takes**. You get `vo-setup-02-YYYY-MM-DD.zip`:
@@ -42,3 +51,6 @@ Candles follow the site convention: purple bullish, orange bearish.
 
 When a video on the site switches to your own voice, keep the AI cut as `videos/<id>-ai.mp4` and point
 the studio at it: the studio's line timings and "Hear AI line" belong to the AI cut.
+
+Then add the video to `studio/done.json` (`"<studio id>": { "on": "YYYY-MM-DD", "video": "../videos/<id>.mp4" }`).
+The studio's progress board reads that file, so it marks the video done as soon as the change is live.
