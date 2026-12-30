@@ -1,6 +1,6 @@
 {
   "session": "2026-12-29",
-  "overnight_complete": false,
+  "overnight_complete": true,
   "instruments": {
     "ES": {
       "pdh": 7498.0,
@@ -51,7 +51,7 @@
       "prev_session": "2026-12-28"
     }
   },
-  "updated": "2026-12-29T16:56-05:00",
-  "data_through": "2026-12-29T08:56-05:00",
+  "updated": "2026-12-29T21:33-05:00",
+  "data_through": "2026-12-29T13:33-05:00",
   "source": "Databento CME Globex (GLBX.MDP3), front-month by volume"
 }
