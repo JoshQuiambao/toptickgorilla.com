@@ -28,6 +28,8 @@ Every setup and lesson video except the 8AM ORB is drawn by `anim/lesson.html`, 
 - `node anim/render.js <out dir> <audio dir> setup-03 learn-10 ...` writes the video and its thumbnail
   (needs Playwright with Chromium, and ffmpeg). The audio dir holds `<id>.mp4` or `<id>.wav`.
 
+- `anim/story.html` is the 9:16 Dead Cat Bounce story. It runs on a 130 BPM grid, and `window.SFX` lists every hit for the sound mix.
+
 `engine.py` still makes the AI narration and an older-looking chart; do not put its video output on the site.
 
 ## Your own voice (VO Studio)

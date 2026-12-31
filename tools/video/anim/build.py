@@ -1,6 +1,7 @@
 """Combine the lesson scripts, specs.py and timing.json into lessons.js, which lesson.html draws.
 
 timing.json: for each video, its length and, per narration line, [start, length, [[word heard, second], ...]].
+"text" is there when the recorded words differ from the script: captions show what is said.
 When a video gets a new recording, replace its entry there, run this, then render.js.
 """
 import copy,difflib,json,os,random,re,sys
@@ -11,7 +12,7 @@ from learn import LEARN
 D={};WD={}
 for k,v in json.load(open(os.path.join(HERE,'timing.json'))).items():
     kind,n=k.split('-')[:2];q=SETUPS[n] if kind=='setup' else LEARN['L'+n]
-    D[k]=dict(candles=q['candles'],dur=v['dur'],segments=[dict(g,start=a,dur=b) for g,(a,b,_) in zip(q['segments'],v['lines'])])
+    D[k]=dict(candles=q['candles'],dur=v['dur'],segments=[dict(g,start=a,dur=b,text=v['text'][i] if 'text' in v else g['text']) for i,(g,(a,b,_)) in enumerate(zip(q['segments'],v['lines']))])
     for i,l in enumerate(v['lines']):WD[(k,i)]=l[2]
 norm=lambda w:re.sub(r'[^a-z0-9]','',w.lower())
 def words(k,i,s):
