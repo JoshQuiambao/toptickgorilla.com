@@ -102,7 +102,7 @@
           "name": "Is TopTickGorilla really free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Everything on the site is free: the dashboard, key levels, the Paper Desk, the Daily 10 quiz, the Field Guide and the setup videos. No sign-up, no card, no paywall."
+            "text": "Yes. Everything on the site is free through 2027: the dashboard, key levels, the Paper Desk, the Daily 10 quiz, the Field Guide and the setup videos. No sign-up, no card."
           }
         },
         {
@@ -2106,6 +2106,7 @@
   .pd-name-box input { width:100%; min-height:48px; padding:0 14px; border-radius:10px; border:1px solid #2E2340; background:#0A0710; color:var(--white); font:600 16px 'JetBrains Mono',monospace; }
   .pd-name-err { min-height:1.4em; margin:6px 0; font-size:13px; color:#F97316; }
   .pd-name-act { display:grid; grid-template-columns:1fr 1.4fr; gap:8px; }
+  .pd-simnote { margin:0; padding:10px 14px 12px; font-size:12px; line-height:1.5; color:var(--muted); }
   .pd-fine { max-width:900px; margin:16px 0 0; font-size:12px; line-height:1.6; color:var(--muted); }
   /* ===== PAPER DESK: trading terminal ===== */
   .pd-term { --b:#221A30; --b2:#2E2340; --bg0:#08060D; --bg1:#0E0A16; --bg2:#140F1E; padding:0 !important; border-radius:14px; overflow:hidden; background:var(--bg0); }
@@ -2554,7 +2555,7 @@
         <button type="button" class="hx-btn hx-trade" id="hxTrade" aria-label="Trade Now: open the Paper Desk"><canvas class="hxt-cv" aria-hidden="true"></canvas><span class="hxt-tick" aria-hidden="true"><i></i>NQ <b id="hxtPx">--</b></span><span class="hxt-side" aria-hidden="true" id="hxtSide">BUY MKT</span><span class="hxt-lbl" id="hxtLbl">Trade Now</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
         <a href="#journal" class="hx-btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Free Resources</span></a>
       </div>
-      <div class="hx-stats">6+ yrs in markets · GC/ES primary · 80x funded accounts · copy trading tech</div>
+      <div class="hx-stats">6+ yrs in markets · GC/ES primary · full-time futures trader</div>
     </div>
 
     <aside class="hx-dom" aria-hidden="true">
@@ -2723,9 +2724,9 @@
 <!-- PAPER DESK: paper trade ES and Gold on delayed real CME prices (server: workers/paper-desk) -->
 <section id="desk" class="pd">
   <div class="sa" aria-hidden="true"><canvas></canvas></div>
-  <div class="section-label">Practice trading &middot; 100% free</div>
+  <div class="section-label">Practice trading &middot; Free through 2027</div>
   <h2 class="section-title">The Paper Desk<span>.</span></h2>
-  <p class="pd-lede"><b>Trade real futures prices with fake money.</b> Find out if your strategy works before it costs you a dime.</p>
+  <p class="pd-lede"><b>Trade delayed futures prices with fake money.</b> Find out if your strategy works before it costs you a dime.</p>
   <p class="pd-sub">No sign-up &middot; No card &middot; Tap a card to learn</p>
   <div class="pdx-grid">
     <div class="pdx" style="--i:0">
@@ -3514,9 +3515,9 @@
         <div class="qz-win" id="qWin" hidden>
           <div class="qz-win-tag">YOU UNLOCKED IT &middot; <span id="qWinScore"></span></div>
           <h3>A free live trading session <span>with me.</span></h3>
-          <p>You know your stuff. Now watch it work with real money on the line. Sit in with a full-time futures trader running 80+ funded accounts, and see exactly how a professional trades a session.</p>
+          <p>You know your stuff. Now watch it work with real money on the line. Sit in with a full-time futures trader and see how a session is planned and traded.</p>
           <ul class="qz-perks">
-            <li><b>Free signals for the session.</b> Entries, stops and targets called live as I take them.</li>
+            <li><b>Watch me trade.</b> I explain my entries, stops and targets as I take them. It's for learning, not for copying.</li>
             <li><b>Why I took the trade.</b> The levels, the setup, the confluence, and the trades I pass on.</li>
             <li><b>The psychology of it.</b> Sitting through a drawdown, waiting for your price, taking a loss without tilting.</li>
             <li><b>Risk like a pro.</b> How I size, where my stop goes, and when I'm done for the day.</li>
@@ -3679,8 +3680,8 @@
     <div class="about-cards reveal">
       <div class="about-card">
         <div class="card-icon">📊</div>
-        <div class="card-title">80x Funded Accounts</div>
-        <div class="card-desc">Lucid Trading, TopStep, & Tradeify. Prop capital lets me scale a proven edge without risking my own money. I copy trade every account from one lead: same entry, same stop, same plan across all 80. GC, ES, NQ & micros, disciplined risk every session.</div>
+        <div class="card-title">Prop Firm Accounts</div>
+        <div class="card-desc">Lucid Trading, TopStep, & Tradeify. I trade several prop firm accounts from one lead: same entry, same stop, same plan. GC, ES, NQ & micros, with set risk every session. Most prop firm evaluations aren't passed.</div>
       </div>
       <div class="about-card">
         <div class="card-icon">📈</div>
@@ -3961,7 +3962,7 @@
   <div class="faq-in">
     <div class="faq-tag">// Questions</div>
     <h2 id="faqH">Straight <span>answers.</span></h2>
-    <details><summary>Is TopTickGorilla really free?</summary><p>Yes. Everything on the site is free: the dashboard, key levels, the Paper Desk, the Daily 10 quiz, the Field Guide and the setup videos. No sign-up, no card, no paywall.</p></details>
+    <details><summary>Is TopTickGorilla really free?</summary><p>Yes. Everything on the site is free through 2027: the dashboard, key levels, the Paper Desk, the Daily 10 quiz, the Field Guide and the setup videos. No sign-up, no card.</p></details>
     <details><summary>Is the market data real-time?</summary><p>No. Prices on the site run on a delay, and the key levels update daily. That's fine for learning, planning and practice, but don't use it to place real trades.</p></details>
     <details><summary>What is the Paper Desk?</summary><p>Free paper trading on real CME futures prices (delayed). You start with a $50,000 practice account, place market, limit and stop orders with a stop and target, and can climb the public leaderboard. No real money is involved.</p></details>
     <details><summary>How do I win a free live trading session?</summary><p>Score 7/10 or better on the Daily 10 quiz. A form unlocks so you can claim your session. One free session per person. A new Daily 10 drops every day at midnight ET.</p></details>
@@ -3980,7 +3981,7 @@
   </div>
   <div class="ft-name" id="ftName" role="img" aria-label="Joshua Quiambao"><span class="w ft-first">JOSHUA</span><span class="w ft-last">QUIAMBAO</span></div>
   <div class="ft-bar" aria-hidden="true"></div>
-  <div class="ft-tag">FULL-TIME FUTURES TRADER <i>&middot;</i> 80X FUNDED <i>&middot;</i> BUILDER OF CLANKER</div>
+  <div class="ft-tag">FULL-TIME FUTURES TRADER <i>&middot;</i> BUILDER OF CLANKER</div>
   <div class="ft-bottom"><span>&copy; 2026 TOPTICKGORILLA. ALL RIGHTS RESERVED.</span><span>NOT FINANCIAL ADVICE. FUTURES TRADING INVOLVES SUBSTANTIAL RISK OF LOSS.</span></div>
 </footer>
 <script>
@@ -4342,7 +4343,7 @@
         <div class="pd-btabs" role="group" aria-label="Period" data-for="lb"><button type="button" class="on" data-p="day">Today</button><button type="button" data-p="week">This week</button></div>
         <button type="button" class="pd-reset" id="pdReset" hidden data-for="tr">Reset account</button>
       </div>
-      <div class="pd-bpane" data-b="lb"><ol class="pd-lb" id="pdLb"><li class="pd-empty">No trades yet today. Be the first on the board.</li></ol><div class="pd-mine" id="pdMine"></div></div>
+      <div class="pd-bpane" data-b="lb"><ol class="pd-lb" id="pdLb"><li class="pd-empty">No trades yet today. Be the first on the board.</li></ol><div class="pd-mine" id="pdMine"></div><p class="pd-simnote">Simulated results. These are practice trades on delayed prices with fake money. Simulated results have limits, and they don&rsquo;t show that any account will or is likely to make similar profits or losses.</p></div>
       <div class="pd-bpane" data-b="pos" hidden><ol class="pd-pl" id="pdPosList"><li class="pd-empty">No open positions.</li></ol></div>
       <div class="pd-bpane" data-b="ord" hidden><ol class="pd-pl pd-ol" id="pdOrdList"><li class="pd-empty">No working orders or alerts. Right-click the chart (or press and hold on a phone) to place one.</li></ol></div>
       <div class="pd-bpane" data-b="tr" hidden><ol class="pd-tr" id="pdTr"><li class="pd-empty">Your fills, stops and targets show up here.</li></ol></div>
