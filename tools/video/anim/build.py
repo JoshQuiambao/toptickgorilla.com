@@ -47,7 +47,7 @@ def fix(c):return [[o,max(h,o,cl),min(l,o,cl),cl] for o,h,l,cl in c]
 def vols(c,seed):
     r=random.Random(seed);g=[b[1]-b[2] for b in c];m=max(g);return [round(min(1,.12+.8*(x/m)**.9*(.85+.3*r.random())),3) for x in g]
 hd=lambda h:(h[0][:-2],'= '+h[1],h[2]) if h[0].endswith(' =') else h
-S['setup-01-ai']=S['setup-01']
+S['setup-01-ai']=S['setup-01'];S['setup-03-ai']=S['setup-03']
 out={};tot=hits=0
 for k,d in D.items():
     sp=S[k];segs=d['segments'];assert len(sp['h'])==len(segs),(k,len(sp['h']),len(segs))
